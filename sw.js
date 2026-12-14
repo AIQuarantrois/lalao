@@ -1,6 +1,6 @@
 /* Hors ligne : tout le jeu est mis en cache au premier lancement.
    Changer V à chaque nouvelle version publiée pour forcer la mise à jour. */
-const V='lalao-v3';
+const V='lalao-v4';
 const SHELL=['./','index.html','manifest.webmanifest','fonts/andika-400.woff2','fonts/andika-700.woff2','icons/icon-192.png','icons/icon-512.png','voix.json'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));

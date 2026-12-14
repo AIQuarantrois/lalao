@@ -1,8 +1,8 @@
 {
   "name": "Lalao",
   "short_name": "Lalao",
-  "description": "Jeu de lecture et de calcul pour jeunes enfants, en malagasy",
-  "lang": "mg",
+  "description": "Jeu de lecture, de calcul et d'écriture pour jeunes enfants",
+  "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

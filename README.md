@@ -1,12 +1,14 @@
 # Lalao
 
-Jeu éducatif hors ligne pour jeunes enfants (5-6 ans), en malagasy. Trois activités :
+Jeu éducatif hors ligne pour jeunes enfants (5-6 ans). Disponible en **français** et en **anglais**. Le malagasy est prêt dans le code mais masqué, en attendant son ouverture.
 
-- **Lire** : l'enfant entend un son et touche la bonne lettre ou syllabe.
-- **Compter** : il voit des objets (cadre de dix), les touche un à un, puis choisit le chiffre.
-- **Écrire** : il regarde le tracé, le suit, puis copie seul et compare au modèle.
+Trois activités, avec un sélecteur de langue (FR / EN) sur l'accueil :
 
-Chaque activité progresse par étapes : l'étape suivante s'ouvre quand tous les éléments de l'étape en cours sont maîtrisés.
+- **Lire** : l'enfant entend un son et touche la bonne lettre ou syllabe. En français, la voix dit la syllabe (« ma », « pa »). En anglais, elle dit un mot-clé (« sun ») et l'enfant choisit la lettre par laquelle il commence, car une voix de synthèse prononce mal un son isolé.
+- **Compter** : il voit des objets (cadre de dix), les touche un à un en entendant le nombre, puis choisit le chiffre.
+- **Écrire** : il regarde le tracé, le suit dans l'ordre, puis copie seul et compare au modèle.
+
+Chaque activité progresse par étapes : l'étape suivante s'ouvre quand tous les éléments de l'étape en cours sont maîtrisés. La progression est séparée par langue.
 
 C'est un site statique : un seul `index.html`, sans dépendance, sans serveur, sans compte, sans collecte de données. Il s'installe sur Android comme une application (PWA) et fonctionne ensuite sans connexion.
 
@@ -18,21 +20,26 @@ C'est un site statique : un seul `index.html`, sans dépendance, sans serveur, s
 | `sw.js` | Service worker : met le jeu en cache pour le hors-ligne |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
 | `fonts/` | Police Andika (SIL Open Font License) |
-| `voix.json` | *(facultatif)* pack de voix chargé au premier lancement |
+| `vercel.json` | En-têtes pour le service worker et le manifeste |
+| `voix.json` | *(facultatif)* pack de voix enregistrées, chargé au premier lancement |
 
-## Ajouter ou modifier le contenu
+## Voix
 
-Les sons, nombres et signes à écrire sont définis en haut du script de `index.html` (objet `RAW`). Les tracés des lettres et chiffres sont dans l'objet `GL` (cadre de 100 x 120).
+Par ordre de priorité, le jeu utilise :
 
-## Enregistrer les voix
+1. une **voix enregistrée** (espace adulte), si elle existe ;
+2. la **voix de l'appareil** (synthèse intégrée à Android), dans la langue choisie ;
+3. un **bip de test**, si aucune voix n'est disponible.
 
-Sans voix enregistrée, le jeu joue des bips de test.
+La qualité de la voix de l'appareil dépend du téléphone. Si l'espace adulte indique « aucune voix trouvée », installer les données vocales dans les réglages Android (Synthèse vocale).
 
-1. Ouvrir le jeu installé, puis appui long (1,2 s) sur la roue dentée de l'accueil : espace adulte.
-2. Enregistrer chaque son avec « Enregistrer », ou « Importer » un fichier audio.
-3. Pour diffuser les voix sur d'autres appareils : « Exporter le pack de voix », puis placer le fichier téléchargé sous le nom `voix.json` à la racine de ce dépôt. Il se charge au premier lancement de chaque appareil.
+Pour enregistrer ses propres voix : appui long (1,2 s) sur la roue dentée de l'accueil, puis « Enregistrer » ou « Importer ». « Exporter le pack de voix » crée un fichier à placer ici sous le nom `voix.json` pour le diffuser sur tous les appareils. Les voix sont rangées par langue.
 
-Les voix restent sinon dans le navigateur de l'appareil où elles ont été enregistrées.
+## Modifier le contenu
+
+Tout est en haut du script de `index.html`, dans l'objet `LANGS` : sons à lire, mots de nombres, lettres à écrire. Les tracés sont dans l'objet `GL` (cadre de 100 x 120).
+
+**Ouvrir le malagasy :** passer `enabled:false` à `enabled:true` dans `LANGS.mg`.
 
 ## Déploiement
 
@@ -44,5 +51,6 @@ Après une modification, changer le nom du cache (`V`) dans `sw.js` pour que les
 
 - Les tracés d'écriture sont en script (bâtons et ronds). À valider avec la méthode enseignée à l'école.
 - L'ordre des sons est une hypothèse de départ, à ajuster d'après les tests avec des enfants.
+- En anglais, l'activité de lecture travaille le son initial des mots, pas encore les sons isolés.
 - La copie libre n'est pas notée automatiquement : l'enfant compare lui-même avec le modèle.
-- Testé en simulation. Pas encore testé sur un téléphone Android réel ni avec des enfants.
+- Testé en simulation seulement. Pas encore testé sur un téléphone Android réel ni avec des enfants, en particulier la qualité des voix de l'appareil.

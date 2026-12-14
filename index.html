@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jeu de lecture malagasy</title>
-<meta name="claude:search" content="A children's learning game in Malagasy with three activities: matching heard sounds to letters and syllables, counting objects in a ten-frame then choosing the numeral, and writing letters and digits by watching, tracing and copying. Large tappable tiles, short rounds of ten, hints after mistakes, and a woven-cloth progress map that fills as sounds and numbers are mastered. An adult area records voices and shows results per item. Also called a phonics and counting game.">
+<title>Lalao</title>
+<meta name="claude:search" content="A children's learning game in French and English with three activities: matching a heard sound or word to a letter or syllable, counting objects in a ten-frame then choosing the numeral, and writing letters and digits by watching, tracing and copying. Large tappable tiles, short rounds, hints after mistakes, and a progress map that fills as items are mastered. A language switch sits on the home screen and an adult area records voices and shows results. Also called a phonics, counting and handwriting game.">
 <meta name="theme-color" content="#12332b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -37,7 +37,7 @@ svg{display:block}
 .go svg{width:52%;height:auto}
 .go:active{transform:translateY(8px);box-shadow:0 2px 0 var(--td)}
 .map{display:flex;flex-direction:column;gap:6px;align-items:center}
-.mrow{display:flex;gap:4px}
+.mrow{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:104px}
 .mc{width:22px;height:22px;border-radius:7px;border:2px solid var(--mute);display:grid;place-items:center;font-weight:700;font-size:11px;line-height:1;color:transparent;background:var(--card)}
 .mc.lock{background:#dce8e2;border-color:#c3d3cb}
 .mc.seen{color:var(--ink);border-color:var(--ink)}
@@ -46,6 +46,11 @@ svg{display:block}
 #gear{width:48px;height:48px;border-radius:50%;border:2px solid var(--mute);background:transparent;display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;overflow:hidden}
 #gear.holding::after{content:"";position:absolute;inset:0;background:var(--gold);opacity:.45;animation:fill 1.2s linear forwards;transform-origin:bottom}
 @keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+.foot{align-self:stretch;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.langs{display:flex;gap:8px}
+.chip{min-width:56px;height:44px;border-radius:12px;border:2px solid var(--mute);background:transparent;font-weight:700;font-size:16px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* Jeu */
 .game{flex:1;display:flex;flex-direction:column;gap:18px;--tc:var(--red);--td:var(--red-dark)}
@@ -92,7 +97,7 @@ svg{display:block}
 .end h1{font-size:56px}
 .stars{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:340px;min-height:44px}
 .fresh{display:flex;flex-direction:column;gap:10px;align-items:center;font-weight:700}
-.fresh .mrow{flex-wrap:wrap;justify-content:center}
+.fresh .mrow{flex-wrap:wrap;justify-content:center;max-width:none}
 .fresh .mc{width:56px;height:56px;font-size:26px;border-radius:14px}
 .end .row{display:flex;gap:16px;align-items:center}
 .again{width:120px;aspect-ratio:1;border-radius:50%;border:0;background:var(--tc);box-shadow:0 6px 0 rgba(0,0,0,.3);display:grid;place-items:center}
@@ -128,24 +133,58 @@ label.chk input{width:22px;height:22px}
 
 <script>
 /* ---------- Contenu : tout est modifiable ici ---------- */
-const NUM_WORDS=['iray','roa','telo','efatra','dimy','enina','fito','valo','sivy','folo'];
-const RAW={
-  lire:{labels:['Voyelles','m n l r','b t d p','k s v f','h z j g'],
-        stages:[['a','i','o','e'],['ma','na','la','ra'],['ba','ta','da','pa'],['ka','sa','va','fa'],['ha','za','ja','ga']]},
-  compter:{labels:['1 à 3','4 et 5','6 à 8','9 et 10'],
-        stages:[[1,2,3],[4,5],[6,7,8],[9,10]]},
-  ecrire:{labels:['i l t v','1 7 4','o a e d','0 2 3','n r m h','5 6 8 9','b p k s','f j z g'],
-        stages:[['i','l','t','v'],['1','7','4'],['o','a','e','d'],['0','2','3'],['n','r','m','h'],['5','6','8','9'],['b','p','k','s'],['f','j','z','g']]}
+/* Une langue = ses sons à lire, ses mots de nombres, ses lettres à écrire.
+   Pour ouvrir le malagasy : passer enabled:true sur « mg ». */
+const NUM_WORDS_MG=['iray','roa','telo','efatra','dimy','enina','fito','valo','sivy','folo'];
+const COUNT_LABELS=['1 à 3','4 et 5','6 à 8','9 et 10'];
+const COUNT_STAGES=[[1,2,3],[4,5],[6,7,8],[9,10]];
+/* Écriture : mêmes tracés dans toutes les langues, rangés du plus simple au plus complexe. */
+const WRITE_LABELS=['i l t v','1 7 4','o a c e','0 2 3','d u n r','5 6 8 9','m h b p','k s f j','g q y w x z'];
+const WRITE_STAGES=[['i','l','t','v'],['1','7','4'],['o','a','c','e'],['0','2','3'],['d','u','n','r'],['5','6','8','9'],['m','h','b','p'],['k','s','f','j'],['g','q','y','w','x','z']];
+const LANGS={
+  fr:{name:'Français',label:'FR',tts:'fr-FR',zero:'zéro',
+    words:['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'],
+    lire:{labels:['a i o u','ma na la ra','pa ta ba da','sa fa va ca','mi mo mu mé','li lo lu lé'],
+      stages:[['a','i','o','u'],['ma','na','la','ra'],['pa','ta','ba','da'],['sa','fa','va','ca'],['mi','mo','mu','mé'],['li','lo','lu','lé']]},
+    ecrire:{labels:WRITE_LABELS,stages:WRITE_STAGES}},
+  en:{name:'English',label:'EN',tts:'en-US',zero:'zero',kw:true,
+    words:['one','two','three','four','five','six','seven','eight','nine','ten'],
+    /* Anglais : la voix de l'appareil lit mal un son isolé. On prononce un mot-clé : l'enfant choisit la lettre par laquelle il commence. */
+    lire:{labels:['s a t p','i n m d','g o k e','u r h b','f l'],
+      stages:[[['s','sun'],['a','apple'],['t','tiger'],['p','pig']],[['i','igloo'],['n','nest'],['m','moon'],['d','dog']],[['g','goat'],['o','orange'],['k','kite'],['e','egg']],[['u','umbrella'],['r','rabbit'],['h','hat'],['b','ball']],[['f','fish'],['l','lion']]]},
+    ecrire:{labels:WRITE_LABELS,stages:WRITE_STAGES}},
+  mg:{name:'Malagasy',label:'MG',tts:'mg-MG',enabled:false,words:NUM_WORDS_MG,
+    lire:{labels:['Voyelles','m n l r','b t d p','k s v f','h z j g'],
+      stages:[['a','i','o','e'],['ma','na','la','ra'],['ba','ta','da','pa'],['ka','sa','va','fa'],['ha','za','ja','ga']]},
+    ecrire:{labels:['i l t v','1 7 4','o a e d','0 2 3','n r m h','5 6 8 9','b p k s','f j z g'],
+      stages:[['i','l','t','v'],['1','7','4'],['o','a','e','d'],['0','2','3'],['n','r','m','h'],['5','6','8','9'],['b','p','k','s'],['f','j','z','g']]}}
 };
-const SESSION_LEN=10, MASTERY_MIN=3, MASTERY_ACC=0.8;
-const ITEMS=[], TR={};
-for(const key of Object.keys(RAW)){
-  TR[key]={key,stages:RAW[key].stages.map((arr,si)=>({label:RAW[key].labels[si],items:arr.map(v=>{
-    const it=key==='lire'?{id:v,text:v,say:'le son « '+v+' »'}:key==='compter'?{id:'n'+v,text:String(v),n:v,say:'« '+NUM_WORDS[v-1]+' »'}:{id:'w:'+v,glyph:v,text:v,say:''};
-    it.track=key; it.stage=si; ITEMS.push(it); return it;
-  })}))};
+const enabledLangs=()=>Object.keys(LANGS).filter(l=>LANGS[l].enabled!==false);
+let LANG='fr';
+const ITEMS=[], TR={}; let byId={};
+/* (Re)construit les activités de la langue courante. Les identifiants portent la langue : « fr/ma », « en/n3 », « fr/w:i ». */
+function build(){
+  ITEMS.length=0; for(const k of Object.keys(TR)) delete TR[k];
+  const L=LANGS[LANG];
+  const defs={lire:L.lire,compter:{labels:COUNT_LABELS,stages:COUNT_STAGES},ecrire:L.ecrire};
+  for(const key of ['lire','compter','ecrire']){
+    const d=defs[key];
+    TR[key]={key,stages:d.stages.map((arr,si)=>({label:d.labels[si],items:arr.map(v=>{
+      let it;
+      if(key==='lire'){
+        const [text,spk]=Array.isArray(v)?v:[v,v];
+        it={id:LANG+'/'+text,text,spk,say:L.kw?'le mot-clé « '+spk+' » (ou le son isolé)':'le son « '+spk+' »'};
+      }else if(key==='compter'){
+        it={id:LANG+'/n'+v,text:String(v),n:v,spk:L.words[v-1],say:'« '+L.words[v-1]+' »'};
+      }else it={id:LANG+'/w:'+v,glyph:v,text:v,say:''};
+      it.track=key; it.stage=si; ITEMS.push(it); return it;
+    })}))};
+  }
+  byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+  document.documentElement.lang=LANG;
 }
-const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+
+const SESSION_LEN=10, MASTERY_MIN=3, MASTERY_ACC=0.8;
 
 /* ---------- Icônes ---------- */
 const ico={
@@ -167,6 +206,10 @@ Object.assign(ico,{
 let P={hist:{},unlockAll:false,rounds:0};
 try{const s=JSON.parse(localStorage.getItem('jm.p')||'null'); if(s&&s.hist) P=s;}catch(e){}
 P.rounds=P.rounds||0;
+if(!P.v){ /* migration : les anciennes clés (sans langue) étaient du malagasy */
+  const h={}; for(const k of Object.keys(P.hist)) h[k.includes('/')?k:'mg/'+k]=P.hist[k]; P.hist=h; P.v=2;
+}
+if(P.lang&&LANGS[P.lang]&&LANGS[P.lang].enabled!==false) LANG=P.lang;
 function save(){try{localStorage.setItem('jm.p',JSON.stringify(P))}catch(e){}}
 
 const mem=new Map(); let dbp=null; let sons={}; const urls={};
@@ -206,9 +249,10 @@ async function applyPack(o){
   if(!o||!o.voices) throw new Error('Fichier non reconnu');
   let n=0;
   for(const id of Object.keys(o.voices)){
-    if(!byId[id]) continue;
+    const key=id.includes('/')?id:'mg/'+id; /* ancien format = malagasy */
+    if(!LANGS[key.split('/')[0]]) continue;
     const x=o.voices[id], b=b64ToBlob(x.d,x.t);
-    await idbPut(id,b); sons[id]=b; delete urls[id]; n++;
+    await idbPut(key,b); sons[key]=b; delete urls[key]; n++;
   }
   return n;
 }
@@ -239,21 +283,51 @@ function note(freq,t0,dur,vol){
   const t=c.currentTime+t0; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.start(t); o.stop(t+dur+0.05);
 }
-function tone(id){ /* son de test tant qu'aucune voix n'est enregistrée */
-  const i=ITEMS.findIndex(x=>x.id===id);
+function tone(id){ /* bip de secours : ni voix enregistrée, ni voix de l'appareil */
+  const i=Math.max(0,ITEMS.findIndex(x=>x.id===id));
   try{note(147*Math.pow(2,([0,2,4,7,9][i%5]+12*Math.floor(i/5))/12),0,0.5,0.25)}catch(e){}
   return new Promise(r=>setTimeout(r,550));
 }
 function chime(){try{note(660,0,0.25,0.2);note(880,0.14,0.4,0.2)}catch(e){}}
+
+/* Voix de l'appareil (synthèse intégrée au navigateur) : gratuite, hors ligne si les données vocales sont installées. */
+const hasTts=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+function voicesFor(lang){
+  try{const p=LANGS[lang].tts.slice(0,2).toLowerCase(); return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(p))}catch(e){return []}
+}
+function speakTts(text){
+  return new Promise(res=>{
+    if(!hasTts()) return res(false);
+    try{
+      const L=LANGS[LANG], u=new SpeechSynthesisUtterance(text); u.lang=L.tts; u.rate=0.8; u.pitch=1.05;
+      const vs=voicesFor(LANG), v=vs.find(x=>x.lang.toLowerCase()===L.tts.toLowerCase()&&x.localService)||vs.find(x=>x.localService)||vs[0];
+      if(v) u.voice=v;
+      let done=false; const fin=ok=>{if(!done){done=true;res(ok)}};
+      u.onend=()=>fin(true); u.onerror=()=>fin(false);
+      setTimeout(()=>fin(true),4000);
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }catch(e){res(false)}
+  });
+}
 function play(id){
   return new Promise(res=>{
-    if(!sons[id]) return tone(id).then(res);
-    try{
-      const u=urls[id]||(urls[id]=URL.createObjectURL(sons[id]));
-      const a=new Audio(u); a.onended=()=>res(); a.onerror=()=>tone(id).then(res);
-      const p=a.play(); if(p&&p.catch) p.catch(()=>tone(id).then(res));
-    }catch(e){tone(id).then(res)}
+    if(sons[id]){
+      try{
+        const u=urls[id]||(urls[id]=URL.createObjectURL(sons[id]));
+        const a=new Audio(u); a.onended=()=>res(); a.onerror=()=>tone(id).then(res);
+        const p=a.play(); if(p&&p.catch) p.catch(()=>tone(id).then(res));
+      }catch(e){tone(id).then(res)}
+      return;
+    }
+    const it=byId[id];
+    if(it&&it.spk) speakTts(it.spk).then(ok=>ok?res():tone(id).then(res)); else tone(id).then(res);
   });
+}
+function voiceInfo(){
+  if(!hasTts()) return "Aucune synthèse vocale sur cet appareil : des bips de test seront utilisés.";
+  const n=voicesFor(LANG).length;
+  return n? n+' voix « '+LANGS[LANG].name+' » trouvée(s) sur cet appareil.'
+          : 'Aucune voix « '+LANGS[LANG].name+' » trouvée (ou pas encore chargée). Installez les données vocales dans les réglages Android (Synthèse vocale), sinon des bips de test seront utilisés.';
 }
 
 /* ---------- Outils ---------- */
@@ -269,6 +343,10 @@ function mapHtml(t){
     const c=si>=un?'lock':mastered(i.id)?'done':P.hist[i.id]?'seen':'open';
     return `<span class="mc ${c}">${i.text}</span>`}).join('')+'</div>').join('')+'</div>';
 }
+function setLang(l){
+  if(!LANGS[l]||LANGS[l].enabled===false||l===LANG) return;
+  LANG=l; P.lang=l; save(); build(); show('home');
+}
 function home(){
   app.innerHTML=`<section class="home">
     <div class="trio">
@@ -276,9 +354,13 @@ function home(){
       <div class="col" style="--tc:var(--leaf);--td:var(--leaf-dark)"><button class="go" data-t="compter" aria-label="Manisa">1</button>${mapHtml('compter')}</div>
       <div class="col" style="--tc:var(--blue);--td:var(--blue-dark)"><button class="go" data-t="ecrire" aria-label="Manoratra">${ico.pencil}</button>${mapHtml('ecrire')}</div>
     </div>
-    <div class="gearwrap"><button id="gear" aria-label="Espace adulte, appui long">${ico.gear}</button><span>Espace adulte : appui long</span></div>
+    <div class="foot">
+      <div class="langs">${enabledLangs().map(l=>`<button class="chip ${l===LANG?'on':''}" data-lang="${l}" aria-label="${LANGS[l].name}">${LANGS[l].label}</button>`).join('')}</div>
+      <div class="gearwrap"><button id="gear" aria-label="Espace adulte, appui long">${ico.gear}</button><span>Espace adulte : appui long</span></div>
+    </div>
   </section>`;
   document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{ctx();startSession(b.dataset.t)});
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   const g=$('#gear'); let hold=null;
   const stop=()=>{g.classList.remove('holding'); if(hold){clearTimeout(hold);hold=null}};
   g.addEventListener('pointerdown',()=>{g.classList.add('holding');hold=setTimeout(()=>{hold=null;show('studio')},1200)});
@@ -333,7 +415,7 @@ function renderGame(){
   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>choose(b));
   document.querySelectorAll('.fc.fill').forEach(b=>b.onclick=()=>{ /* compter en touchant chaque objet, à voix haute */
     if(b.classList.contains('on')||S.lock) return;
-    S.counted++; b.classList.add('on'); b.dataset.n=S.counted; play('n'+S.counted);
+    S.counted++; b.classList.add('on'); b.dataset.n=S.counted; play(LANG+'/n'+S.counted);
   });
 }
 function choose(btn){
@@ -395,6 +477,12 @@ const GL={
   f:[[...sm([[66,22],[58,16],[48,15],[41,22],[40,35]]),[40,90]],[[26,45],[58,45]]],
   j:[[[50,45],[50,100],...sm([[50,100],[46,110],[36,115],[28,112]]).slice(1)],[[50,22],[50,26]]],
   z:[[[25,45],[75,45],[25,90],[75,90]]],
+  c:[ell(52,67.5,28,22.5,45,315)],
+  u:[sm([[28,45],[28,75],[36,87],[50,90],[64,87],[72,75]]),[[72,45],[72,90]]],
+  q:[ell(46,67.5,26,22.5,50,410),[[72,45],[72,115]]],
+  w:[[[12,45],[30,90],[50,50],[70,90],[88,45]]],
+  x:[[[25,45],[75,90]],[[75,45],[25,90]]],
+  y:[[[24,45],[50,88]],[[76,45],[44,108],...sm([[44,108],[34,115],[26,112]]).slice(1)]],
   '0':[ell(50,52.5,24,38,70,430)],
   '1':[[[35,30],[52,15],[52,90]]],
   '2':[[...sm([[25,32],[30,22],[40,16],[52,15],[64,19],[72,28],[70,40],[60,52],[25,90]]),[75,90]]],
@@ -426,7 +514,7 @@ function finishStroke(){
 }
 function glyphDone(){
   const it=W.item, my=W, g=it.glyph; W.locked=true; chime(); rec(it.id,W.errors===0);
-  setTimeout(()=>{ if(/^[1-9]$/.test(g)) play('n'+g); else if(/^[a-z]$/.test(g)) play(g); },300);
+  setTimeout(()=>{ const L=LANGS[LANG]; if(/^[1-9]$/.test(g)) play(LANG+'/n'+g); else if(g==='0') speakTts(L.zero||'0'); else { const r=byId[LANG+'/'+g]; if(r&&sons[r.id]) play(r.id); else speakTts(g) } },300);
   setTimeout(()=>{ if(W!==my||view!=='write') return; W.step='copy'; W.locked=false; W.ink=[]; },1500);
 }
 function renderWrite(){
@@ -547,13 +635,14 @@ function row(i){
     </div></div>`;
 }
 function studio(){
-  const y=window.scrollY, n=Object.keys(sons).length;
+  const y=window.scrollY, recItems=ITEMS.filter(i=>i.track!=='ecrire'), n=recItems.filter(i=>sons[i.id]).length;
   const trows=ITEMS.map(i=>{const h=P.hist[i.id],a=acc(i.id);
     return `<tr><td><b>${i.text}</b></td><td>${h?h.n:0}</td><td>${h?Math.round(100*h.ok/h.n)+' %':'-'}</td><td>${a===null?'-':Math.round(100*a)+' %'}</td></tr>`}).join('');
   const sec=(t,title)=>`<h2>${title}</h2>`+TR[t].stages.map((s,si)=>`<h3>Étape ${si+1} · ${s.label}</h3>`+s.items.map(row).join('')).join('');
   app.innerHTML=`<section class="adult">
     <header><button class="icon" id="back" aria-label="Retour">${ico.home}</button><h1>Espace adulte</h1></header>
-    <div class="note"><b>Enregistrer les voix.</b> Dites le son tel qu'on l'entend, pas le nom de la lettre. Une seconde environ, lentement, dans un endroit calme, toujours la même voix. ${n}/${ITEMS.length} sons enregistrés ; les autres jouent un bip de test. Pour compter, les mots « iray, roa, telo… » servent aussi quand l'enfant touche chaque objet.</div>
+    <div class="note"><b>Enregistrer les voix.</b> Dites le son tel qu'on l'entend, pas le nom de la lettre. Une seconde environ, lentement, dans un endroit calme, toujours la même voix. ${n}/${recItems.length} sons enregistrés ; les autres jouent un bip de test. Pour compter, les mots « iray, roa, telo… » servent aussi quand l'enfant touche chaque objet.</div>
+    <div class="note">Langue : <b>${LANGS[LANG].name}</b>. ${voiceInfo()} Pour changer de langue, revenez à l'accueil.${LANGS[LANG].kw?' En anglais, la voix de l\'appareil dit un mot-clé ; en enregistrant le son isolé (/s/, /a/…), vous le remplacez.':''}</div>
     <div class="msg" id="msg">${msg}</div>
     ${sec('lire','Lire : sons des lettres')}
     ${sec('compter','Compter : nombres')}
@@ -621,7 +710,13 @@ app.addEventListener('change',async e=>{
 
 /* ---------- Démarrage ---------- */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
-idbAll().then(o=>{sons=o||{}}).catch(()=>{}).then(loadDefaultPack).finally(()=>show('home'));
+async function migrateSons(o){ /* anciennes voix (sans langue) = malagasy */
+  for(const k of Object.keys(o)){ if(!k.includes('/')){ const nk='mg/'+k; await idbPut(nk,o[k]); await idbDel(k); o[nk]=o[k]; delete o[k] } }
+  return o;
+}
+build();
+if(hasTts()) try{speechSynthesis.getVoices()}catch(e){}
+idbAll().then(async o=>{sons=await migrateSons(o||{})}).catch(()=>{}).then(loadDefaultPack).finally(()=>show('home'));
 </script>
 </body>
 </html>
