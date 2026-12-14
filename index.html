@@ -355,7 +355,7 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){view=v;window.scrollTo(0,0);({home,game:renderGame,write:renderWrite,end,studio})[v]()}
+function show(v){view=v;window.scrollTo(0,0);({home,game:renderGame,write:renderWrite,end,studio,guided})[v]()}
 
 /* ---------- Accueil : la carte tissée ---------- */
 function mapHtml(t){
@@ -664,6 +664,7 @@ function studio(){
     <header><button class="icon" id="back" aria-label="Retour">${ico.home}</button><h1>Espace adulte</h1></header>
     <div class="note"><b>Enregistrer les voix.</b> Dites le son tel qu'on l'entend, pas le nom de la lettre. Une seconde environ, lentement, dans un endroit calme, toujours la même voix. ${n}/${recItems.length} sons enregistrés ; les autres jouent un bip de test. Pour compter, les mots « iray, roa, telo… » servent aussi quand l'enfant touche chaque objet.</div>
     <div class="note">Langue : <b>${LANGS[LANG].name}</b>. ${voiceInfo()} Pour changer de langue, revenez à l'accueil.${LANGS[LANG].kw?' En anglais, la voix de l\'appareil dit un mot-clé ; en enregistrant le son isolé (/s/, /a/…), vous le remplacez.':''}</div>
+    <button class="btn" id="gstart" style="background:var(--ink);color:#fff;width:100%;justify-content:center;min-height:56px;font-size:18px">▶ Enregistrement guidé (${LANGS[LANG].name}, ${recItems.length} sons)</button>
     <div class="msg" id="msg">${msg}</div>
     ${sec('lire','Lire : sons des lettres')}
     ${sec('compter','Compter : nombres')}
@@ -682,6 +683,7 @@ function studio(){
   </section>`;
   window.scrollTo(0,y);
   $('#back').onclick=()=>{stopRec();show('home')};
+  $('#gstart').onclick=()=>{G={list:ITEMS.filter(i=>i.track!=='ecrire'),i:Math.max(0,ITEMS.filter(i=>i.track!=='ecrire').findIndex(i=>!sons[i.id])),state:'idle',err:''};show('guided')};
   $('#unl').onchange=e=>{P.unlockAll=e.target.checked;save()};
   $('#reset').onclick=()=>{ if(!confirmReset){confirmReset=true;studio();setTimeout(()=>{confirmReset=false;if(view==='studio')studio()},3500)} else {P.hist={};P.rounds=0;save();confirmReset=false;msg='Progression remise à zéro.';studio()} };
 }
@@ -728,6 +730,59 @@ app.addEventListener('change',async e=>{
     studio();
   }
 });
+
+
+/* ---------- Enregistrement guidé ---------- */
+let G=null, gTimer=null;
+function gStop(){ clearTimeout(gTimer); try{if(mr&&mr.state!=='inactive')mr.stop()}catch(e){} }
+async function gRecord(){
+  const it=G.list[G.i];
+  if(!micOk()){G.err="Micro indisponible ici. Ouvrez l'application installée (pas l'aperçu).";guided();return}
+  try{
+    ctx();
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[]; mr=new MediaRecorder(stream);
+    mr.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
+    mr.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop()); clearTimeout(gTimer);
+      const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      if(blob.size>0){await idbPut(it.id,blob);sons[it.id]=blob;delete urls[it.id];G.state='done';G.err=''}else{G.state='idle'}
+      if(view==='guided') guided(); if(G.state==='done') play(it.id);
+    };
+    mr.start(); G.state='rec'; G.err=''; guided();
+    gTimer=setTimeout(gStop,4000);
+  }catch(err){G.state='idle';G.err="Micro refusé. Autorisez-le dans les réglages du navigateur.";guided()}
+}
+function guided(){
+  const L=G.list, it=L[G.i], n=L.filter(x=>sons[x.id]).length;
+  if(G.i>=L.length){
+    app.innerHTML=`<section class="adult"><header><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><h1>Terminé</h1></header>
+    <div class="note"><b>${n}/${L.length} sons enregistrés.</b> Exportez le pack et envoyez-moi le fichier pour qu'il soit intégré à l'application, ou importez-le sur d'autres appareils.</div>
+    <div class="packs"><button class="btn" id="gexp">Exporter le pack de voix</button><button class="btn" id="gfirst">Revoir depuis le début</button></div><div class="msg">${msg}</div></section>`;
+    $('#back').onclick=()=>show('studio');
+    $('#gfirst').onclick=()=>{G.i=0;G.state='idle';guided()};
+    $('#gexp').onclick=async()=>{try{download('voix-'+LANG+'.json',JSON.stringify(await packObject()));msg='Pack créé.'}catch(e){msg='Export impossible ici.'}guided()};
+    return;
+  }
+  const rec=G.state==='rec', has=!!sons[it.id];
+  app.innerHTML=`<section class="adult" style="text-align:center">
+    <header><button class="icon" id="back" aria-label="Retour">${ico.home}</button><h1>${G.i+1} / ${L.length}</h1></header>
+    <div style="height:8px;background:#dfe9e3;border-radius:6px;margin:4px 0 16px"><div style="height:8px;width:${Math.round(100*G.i/L.length)}%;background:var(--ink);border-radius:6px"></div></div>
+    <div style="font-size:96px;font-weight:700;line-height:1.1">${it.text}</div>
+    <div class="note" style="margin:10px 0"><b>Dites : ${it.say}</b><br>Lentement, bien articulé, environ 1 seconde. Même voix, même distance du micro, lieu calme.</div>
+    ${G.err?`<div class="msg">${G.err}</div>`:''}
+    <button class="btn ${rec?'rec':''}" id="grec" style="width:100%;justify-content:center;min-height:72px;font-size:22px;margin:6px 0">${rec?'■ Arrêter':(has?'● Refaire':'● Enregistrer')}</button>
+    <div style="display:flex;gap:8px;margin:8px 0">
+      <button class="btn" id="gplay" style="flex:1;justify-content:center" ${has&&!rec?'':'disabled'}>▶ Écouter</button>
+      <button class="btn" id="gprev" style="flex:1;justify-content:center" ${G.i>0&&!rec?'':'disabled'}>← Précédent</button>
+      <button class="btn" id="gnext" style="flex:1;justify-content:center;${has?'background:var(--ink);color:#fff':''}" ${rec?'disabled':''}>${has?'Suivant →':'Passer →'}</button>
+    </div></section>`;
+  $('#back').onclick=()=>{gStop();show('studio')};
+  $('#grec').onclick=()=>{ if(rec) gStop(); else gRecord() };
+  $('#gplay').onclick=()=>{ctx();play(it.id)};
+  $('#gprev').onclick=()=>{G.i--;G.state='idle';guided()};
+  $('#gnext').onclick=()=>{G.i++;G.state='idle';guided()};
+}
 
 /* ---------- Démarrage ---------- */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
