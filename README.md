@@ -54,3 +54,7 @@ Après une modification, changer le nom du cache (`V`) dans `sw.js` pour que les
 - En anglais, l'activité de lecture travaille le son initial des mots, pas encore les sons isolés.
 - La copie libre n'est pas notée automatiquement : l'enfant compare lui-même avec le modèle.
 - Testé en simulation seulement. Pas encore testé sur un téléphone Android réel ni avec des enfants, en particulier la qualité des voix de l'appareil.
+
+## Voix pré-enregistrées (FR/EN)
+`audio/` contient des clips générés avec Piper (voir `audio/CREDITS.txt` : FR = CC BY 4.0 SIWIS, EN = domaine public LJ Speech).
+Ordre de lecture : voix enregistrée par l'adulte → clip `audio/` → voix de l'appareil → bip.

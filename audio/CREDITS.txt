@@ -1,0 +1,6 @@
+Voix de synthèse pré-générées avec Piper (https://github.com/rhasspy/piper).
+- Français : modèle fr_FR-siwis-medium, jeu de données SIWIS (Univ. d'Édimbourg), licence CC BY 4.0.
+  https://datashare.is.ed.ac.uk/handle/10283/2353
+- Anglais : modèle en_US-ljspeech-medium, jeu de données LJ Speech, domaine public.
+  https://keithito.com/LJ-Speech-Dataset/
+Clips modifiés : coupe des silences, normalisation du volume, compression MP3.

@@ -1,9 +1,9 @@
 /* Hors ligne : tout le jeu est mis en cache au premier lancement.
    Changer V à chaque nouvelle version publiée pour forcer la mise à jour. */
-const V='lalao-v4';
-const SHELL=['./','index.html','manifest.webmanifest','fonts/andika-400.woff2','fonts/andika-700.woff2','icons/icon-192.png','icons/icon-512.png','voix.json'];
+const V='lalao-v5';
+const SHELL=['./','index.html','manifest.webmanifest','fonts/andika-400.woff2','fonts/andika-700.woff2','icons/icon-192.png','icons/icon-512.png','voix.json','audio/index.json'];
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{}))).then(()=>fetch('audio/index.json').then(r=>r.json()).then(j=>Promise.all(Object.values(j).flatMap(m=>Object.values(m)).map(f=>c.add('audio/'+f).catch(()=>{})))).catch(()=>{}))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));

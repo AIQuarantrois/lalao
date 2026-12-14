@@ -143,17 +143,20 @@ const WRITE_LABELS=['i l t v','1 7 4','o a c e','0 2 3','d u n r','5 6 8 9','m h
 const WRITE_STAGES=[['i','l','t','v'],['1','7','4'],['o','a','c','e'],['0','2','3'],['d','u','n','r'],['5','6','8','9'],['m','h','b','p'],['k','s','f','j'],['g','q','y','w','x','z']];
 const LANGS={
   fr:{name:'Français',label:'FR',tts:'fr-FR',zero:'zéro',
+    ui:{bravo:'Bravo !',new:'Nouveau !',again:'Rejouer',lire:'Lire',compter:'Compter',ecrire:'Écrire',home:'Accueil'},
     words:['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'],
     lire:{labels:['a i o u','ma na la ra','pa ta ba da','sa fa va ca','mi mo mu mé','li lo lu lé'],
       stages:[['a','i','o','u'],['ma','na','la','ra'],['pa','ta','ba','da'],['sa','fa','va','ca'],['mi','mo','mu','mé'],['li','lo','lu','lé']]},
     ecrire:{labels:WRITE_LABELS,stages:WRITE_STAGES}},
   en:{name:'English',label:'EN',tts:'en-US',zero:'zero',kw:true,
+    ui:{bravo:'Great!',new:'New!',again:'Play again',lire:'Read',compter:'Count',ecrire:'Write',home:'Home'},
     words:['one','two','three','four','five','six','seven','eight','nine','ten'],
     /* Anglais : la voix de l'appareil lit mal un son isolé. On prononce un mot-clé : l'enfant choisit la lettre par laquelle il commence. */
     lire:{labels:['s a t p','i n m d','g o k e','u r h b','f l'],
       stages:[[['s','sun'],['a','apple'],['t','tiger'],['p','pig']],[['i','igloo'],['n','nest'],['m','moon'],['d','dog']],[['g','goat'],['o','orange'],['k','kite'],['e','egg']],[['u','umbrella'],['r','rabbit'],['h','hat'],['b','ball']],[['f','fish'],['l','lion']]]},
     ecrire:{labels:WRITE_LABELS,stages:WRITE_STAGES}},
   mg:{name:'Malagasy',label:'MG',tts:'mg-MG',enabled:false,words:NUM_WORDS_MG,
+    ui:{bravo:'Tsara!',new:'Vaovao!',again:'Lalao indray',lire:'Mamaky',compter:'Manisa',ecrire:'Manoratra',home:'Fandraisana'},
     lire:{labels:['Voyelles','m n l r','b t d p','k s v f','h z j g'],
       stages:[['a','i','o','e'],['ma','na','la','ra'],['ba','ta','da','pa'],['ka','sa','va','fa'],['ha','za','ja','ga']]},
     ecrire:{labels:['i l t v','1 7 4','o a e d','0 2 3','n r m h','5 6 8 9','b p k s','f j z g'],
@@ -161,6 +164,7 @@ const LANGS={
 };
 const enabledLangs=()=>Object.keys(LANGS).filter(l=>LANGS[l].enabled!==false);
 let LANG='fr';
+const U=k=>(LANGS[LANG].ui&&LANGS[LANG].ui[k])||LANGS.fr.ui[k]||'';
 const ITEMS=[], TR={}; let byId={};
 /* (Re)construit les activités de la langue courante. Les identifiants portent la langue : « fr/ma », « en/n3 », « fr/w:i ». */
 function build(){
@@ -295,7 +299,24 @@ const hasTts=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!==
 function voicesFor(lang){
   try{const p=LANGS[lang].tts.slice(0,2).toLowerCase(); return speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(p))}catch(e){return []}
 }
+let CLIPS={};
+fetch('audio/index.json').then(r=>r.ok?r.json():{}).then(j=>{CLIPS=j}).catch(()=>{});
 function speakTts(text){
+  return new Promise(res=>{
+    const cf=CLIPS[LANG]&&CLIPS[LANG][text];
+    if(cf){
+      try{
+        try{speechSynthesis.cancel()}catch(e){}
+        const a=new Audio('audio/'+cf); let d=false; const fin=ok=>{if(!d){d=true;if(ok)res(true);else speakDevice(text).then(res)}};
+        a.onended=()=>fin(true); a.onerror=()=>fin(false);
+        const p=a.play(); if(p&&p.catch) p.catch(()=>fin(false));
+        return;
+      }catch(e){}
+    }
+    speakDevice(text).then(res);
+  });
+}
+function speakDevice(text){
   return new Promise(res=>{
     if(!hasTts()) return res(false);
     try{
@@ -350,9 +371,9 @@ function setLang(l){
 function home(){
   app.innerHTML=`<section class="home">
     <div class="trio">
-      <div class="col" style="--tc:var(--red);--td:var(--red-dark)"><button class="go" data-t="lire" aria-label="Mamaky">a</button>${mapHtml('lire')}</div>
-      <div class="col" style="--tc:var(--leaf);--td:var(--leaf-dark)"><button class="go" data-t="compter" aria-label="Manisa">1</button>${mapHtml('compter')}</div>
-      <div class="col" style="--tc:var(--blue);--td:var(--blue-dark)"><button class="go" data-t="ecrire" aria-label="Manoratra">${ico.pencil}</button>${mapHtml('ecrire')}</div>
+      <div class="col" style="--tc:var(--red);--td:var(--red-dark)"><button class="go" data-t="lire" aria-label="${U('lire')}">a</button>${mapHtml('lire')}</div>
+      <div class="col" style="--tc:var(--leaf);--td:var(--leaf-dark)"><button class="go" data-t="compter" aria-label="${U('compter')}">1</button>${mapHtml('compter')}</div>
+      <div class="col" style="--tc:var(--blue);--td:var(--blue-dark)"><button class="go" data-t="ecrire" aria-label="${U('ecrire')}">${ico.pencil}</button>${mapHtml('ecrire')}</div>
     </div>
     <div class="foot">
       <div class="langs">${enabledLangs().map(l=>`<button class="chip ${l===LANG?'on':''}" data-lang="${l}" aria-label="${LANGS[l].name}">${LANGS[l].label}</button>`).join('')}</div>
@@ -405,7 +426,7 @@ function renderGame(){
   const isC=S.track==='compter';
   const frame=isC?'<div class="frame">'+Array.from({length:10},(_,k)=>k<S.target.n?`<button class="fc fill" aria-label="${k+1}"></button>`:'<span class="fc"></span>').join('')+'</div>':'';
   app.innerHTML=`<section class="game ${S.track}">
-    <div class="bar"><button class="icon" id="back" aria-label="Accueil">${ico.home}</button><div class="dots" id="dots">${dotsHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="dots" id="dots">${dotsHtml()}</div></div>
     ${frame}
     <button class="ear" id="ear" aria-label="Écouter">${ico.ear}</button>
     <div class="tiles">${S.options.map(o=>`<button class="tile" data-id="${o.id}">${o.text}</button>`).join('')}</div>
@@ -440,10 +461,10 @@ function choose(btn){
 function end(){
   const t=S.track, fresh=ITEMS.filter(i=>i.track===t&&mastered(i.id)&&!S.m0.has(i.id));
   app.innerHTML=`<section class="end ${t}">
-    <h1>Tsara!</h1>
+    <h1>${U('bravo')}</h1>
     <div class="stars" aria-label="${S.stars} étoiles">${Array.from({length:S.stars},()=>ico.star).join('')}</div>
-    ${fresh.length?`<div class="fresh">Vaovao!<div class="mrow">${fresh.map(i=>`<span class="mc done">${i.text}</span>`).join('')}</div></div>`:''}
-    <div class="row"><button class="icon" id="h" aria-label="Accueil">${ico.home}</button><button class="again" id="again" aria-label="Lalao indray">${ico.play}</button></div>
+    ${fresh.length?`<div class="fresh">${U('new')}<div class="mrow">${fresh.map(i=>`<span class="mc done">${i.text}</span>`).join('')}</div></div>`:''}
+    <div class="row"><button class="icon" id="h" aria-label="${U('home')}">${ico.home}</button><button class="again" id="again" aria-label="${U('again')}">${ico.play}</button></div>
   </section>`;
   $('#h').onclick=()=>show('home'); $('#again').onclick=()=>{ctx();startSession(t)};
 }
@@ -520,7 +541,7 @@ function glyphDone(){
 function renderWrite(){
   const my=W;
   app.innerHTML=`<section class="game ecrire">
-    <div class="bar"><button class="icon" id="back" aria-label="Accueil">${ico.home}</button><div class="dots" id="dots">${dotsHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="dots" id="dots">${dotsHtml()}</div></div>
     <div class="board"><canvas id="cv" aria-label="Zone d'écriture"></canvas></div>
     <div class="wtools"><canvas id="mini" width="96" height="116"></canvas><button class="icon" id="rp" aria-label="Revoir">${ico.replay}</button><button class="icon" id="er" aria-label="Effacer">${ico.erase}</button><button class="icon ok" id="ok" aria-label="Terminé">${ico.check}</button></div>
   </section>`;
