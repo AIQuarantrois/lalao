@@ -52,6 +52,17 @@ svg{display:block}
 .chip{min-width:56px;height:44px;border-radius:12px;border:2px solid var(--mute);background:transparent;font-weight:700;font-size:16px}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
+/* Compagnon et premier lancement */
+.buddy{width:min(40vw,150px)}
+.buddy svg,.pick svg{width:100%;height:auto}
+.setup h1{font-size:28px;text-align:center}
+.picks{display:flex;gap:10px;justify-content:center;width:100%}
+.pick{flex:1;max-width:160px;min-height:120px;border:0;border-radius:24px;background:var(--card);box-shadow:0 8px 0 var(--ink);padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700}
+.pick:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+.pick small{font-size:17px}
+.pick.band{font-size:38px}
+.btn.on{background:var(--ink);color:#fff}
+
 /* Jeu */
 .game{flex:1;display:flex;flex-direction:column;gap:18px;--tc:var(--red);--td:var(--red-dark)}
 .game.compter{--tc:var(--leaf);--td:var(--leaf-dark)}
@@ -143,13 +154,13 @@ const WRITE_LABELS=['i l t v','1 7 4','o a c e','0 2 3','d u n r','5 6 8 9','m h
 const WRITE_STAGES=[['i','l','t','v'],['1','7','4'],['o','a','c','e'],['0','2','3'],['d','u','n','r'],['5','6','8','9'],['m','h','b','p'],['k','s','f','j'],['g','q','y','w','x','z']];
 const LANGS={
   fr:{name:'Français',label:'FR',tts:'fr-FR',zero:'zéro',
-    ui:{bravo:'Bravo !',new:'Nouveau !',again:'Rejouer',lire:'Lire',compter:'Compter',ecrire:'Écrire',home:'Accueil'},
+    ui:{bravo:'Bravo !',new:'Nouveau !',again:'Rejouer',lire:'Lire',compter:'Compter',ecrire:'Écrire',home:'Accueil',age:'Quel âge as-tu ?',years:'ans',friend:'Choisis ton ami !'},
     words:['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'],
     lire:{labels:['a i o u','ma na la ra','pa ta ba da','sa fa va ca','mi mo mu mé','li lo lu lé'],
       stages:[['a','i','o','u'],['ma','na','la','ra'],['pa','ta','ba','da'],['sa','fa','va','ca'],['mi','mo','mu','mé'],['li','lo','lu','lé']]},
     ecrire:{labels:WRITE_LABELS,stages:WRITE_STAGES}},
   en:{name:'English',label:'EN',tts:'en-US',zero:'zero',kw:true,
-    ui:{bravo:'Great!',new:'New!',again:'Play again',lire:'Read',compter:'Count',ecrire:'Write',home:'Home'},
+    ui:{bravo:'Great!',new:'New!',again:'Play again',lire:'Read',compter:'Count',ecrire:'Write',home:'Home',age:'How old are you?',years:'years',friend:'Choose your friend!'},
     words:['one','two','three','four','five','six','seven','eight','nine','ten'],
     /* Anglais : la voix de l'appareil lit mal un son isolé. On prononce un mot-clé : l'enfant choisit la lettre par laquelle il commence. */
     lire:{labels:['s a t p','i n m d','g o k e','u r h b','f l'],
@@ -189,6 +200,19 @@ function build(){
 }
 
 const SESSION_LEN=10, MASTERY_MIN=3, MASTERY_ACC=0.8;
+
+/* ---------- Moteur commun : tranches d'âge ---------- */
+/* Chaque activité déclare ses tranches et le nombre d'étapes ouvertes à chacune. Une tranche absente = activité masquée.
+   Provisoire : les 8-10 ans ont pour l'instant le même contenu que les 5-7 ans. */
+const BANDS=['2-4','5-7','8-10'];
+const ACTIVITIES={
+  lire:{'5-7':Infinity,'8-10':Infinity},
+  compter:{'2-4':1,'5-7':Infinity,'8-10':Infinity},
+  ecrire:{'5-7':Infinity,'8-10':Infinity}
+};
+const maxStages=t=>ACTIVITIES[t][P.band]||0;
+const bandTracks=()=>Object.keys(ACTIVITIES).filter(t=>maxStages(t)>0);
+const stagesOf=t=>TR[t].stages.slice(0,maxStages(t));
 
 /* ---------- Icônes ---------- */
 const ico={
@@ -274,7 +298,7 @@ function acc(id){const h=P.hist[id]; return h&&h.last.length? h.last.reduce((a,b
 function mastered(id){const h=P.hist[id]; return !!(h&&h.last.length>=MASTERY_MIN&&acc(id)>=MASTERY_ACC)}
 function stageMastered(t,si){return TR[t].stages[si].items.every(i=>mastered(i.id))}
 function unlocked(t){
-  const L=TR[t].stages.length; if(P.unlockAll) return L;
+  const L=Math.min(TR[t].stages.length,maxStages(t)); if(P.unlockAll) return L;
   let n=1; while(n<L&&stageMastered(t,n-1)) n++; return n;
 }
 
@@ -357,10 +381,99 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 let S=null, view='home';
 function show(v){view=v;window.scrollTo(0,0);({home,game:renderGame,write:renderWrite,end,studio,guided})[v]()}
 
+/* ---------- Compagnons (dessins provisoires, repris de la maquette) ---------- */
+const PETS={lemur:'Lémy',cham:'Caméo',zebu:'Zébo'};
+function eyeP(x,y,r,mood){
+  if(mood==='sleep') return `<path d="M${x-r} ${y} Q${x} ${y+r*.9} ${x+r} ${y}" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#1b1b1b"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.38}" fill="#fff"/>`;
+}
+function mouth(mood,y=100){
+  if(mood==='sleep') return `<path d="M92 ${y} Q100 ${y+4} 108 ${y}" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/>`;
+  if(mood==='cheer'||mood==='happy') return `<path d="M84 ${y-4} Q100 ${y+22} 116 ${y-4} Z" fill="#7a1f2b" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round"/><path d="M92 ${y+9} Q100 ${y+17} 108 ${y+9} Q100 ${y+5} 92 ${y+9}" fill="#ff8aa0"/>`;
+  if(mood==='oops') return `<path d="M90 ${y+2} Q100 ${y+9} 110 ${y+2}" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/>`;
+  return `<path d="M88 ${y} Q100 ${y+10} 112 ${y}" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/>`;
+}
+function brows(mood){return mood==='oops'?`<path d="M72 62 L88 66 M128 62 L112 66" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" fill="none"/>`:''}
+function cheeks(){return `<ellipse cx="68" cy="96" rx="8" ry="5" fill="#ff8aa0" opacity=".55"/><ellipse cx="132" cy="96" rx="8" ry="5" fill="#ff8aa0" opacity=".55"/>`}
+function arms(c,dark){return `<ellipse class="arm l" cx="52" cy="150" rx="11" ry="26" fill="${c}" transform="rotate(14 52 150)"/><ellipse class="arm r" cx="148" cy="150" rx="11" ry="26" fill="${c}" transform="rotate(-14 148 150)"/>`}
+function feet(c){return `<ellipse cx="76" cy="203" rx="22" ry="11" fill="${c}"/><ellipse cx="124" cy="203" rx="22" ry="11" fill="${c}"/>`}
+
+function creature(kind,mood='idle'){
+  let g='';
+  if(kind==='lemur'){
+    const body='#9fa6ab',belly='#f4efe6';
+    g=`<g class="tail"><path d="M150 180 C200 170 205 110 172 78" fill="none" stroke="#f6f2ea" stroke-width="22" stroke-linecap="round"/><path d="M150 180 C200 170 205 110 172 78" fill="none" stroke="#2a2d30" stroke-width="22" stroke-dasharray="13 13" /></g>
+    <g class="body">
+      ${feet('#6e757a')}
+      <ellipse cx="100" cy="148" rx="52" ry="58" fill="${body}"/><ellipse cx="100" cy="158" rx="34" ry="42" fill="${belly}"/>
+      ${arms(body)}
+      <circle cx="60" cy="48" r="16" fill="${body}"/><circle cx="140" cy="48" r="16" fill="${body}"/><circle cx="60" cy="48" r="8" fill="#f4b6c0"/><circle cx="140" cy="48" r="8" fill="#f4b6c0"/>
+      <circle cx="100" cy="80" r="46" fill="${body}"/>
+      <ellipse cx="100" cy="92" rx="34" ry="30" fill="${belly}"/>
+      <ellipse cx="78" cy="76" rx="15" ry="19" fill="#2a2d30" transform="rotate(18 78 76)"/><ellipse cx="122" cy="76" rx="15" ry="19" fill="#2a2d30" transform="rotate(-18 122 76)"/>
+      <g class="eyes">${mood==='sleep'?`<path d="M70 78 Q79 86 88 78 M112 78 Q121 86 130 78" fill="none" stroke="#f4efe6" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="79" cy="77" r="9" fill="#ffd34d"/><circle cx="121" cy="77" r="9" fill="#ffd34d"/><circle cx="79" cy="77" r="5" fill="#1b1b1b"/><circle cx="121" cy="77" r="5" fill="#1b1b1b"/><circle cx="81" cy="75" r="1.8" fill="#fff"/><circle cx="123" cy="75" r="1.8" fill="#fff"/>`}</g>
+      <ellipse cx="100" cy="92" rx="9" ry="6.5" fill="#2a2d30"/>
+      ${mouth(mood,102)}${brows(mood)}
+    </g>`;
+  }else if(kind==='cham'){
+    const body='#7fc86a',dark='#4fa24a',belly='#d8f0a8';
+    g=`<g class="tail"><path d="M148 188 C196 196 214 150 184 140 C164 134 156 156 174 160" fill="none" stroke="${body}" stroke-width="18" stroke-linecap="round"/></g>
+    <g class="cham body">
+      ${feet(dark)}
+      <ellipse cx="100" cy="148" rx="52" ry="58" fill="${body}"/><ellipse cx="100" cy="160" rx="32" ry="42" fill="${belly}"/>
+      <circle cx="74" cy="130" r="7" fill="#ffd04a"/><circle cx="126" cy="170" r="6" fill="#ff8aa0"/><circle cx="130" cy="124" r="5" fill="#6ec5ff"/><circle cx="72" cy="176" r="5" fill="#ffd04a"/>
+      ${arms(body)}
+      <path d="M62 52 L74 22 L88 46 L100 14 L112 46 L126 22 L138 52 Z" fill="${dark}"/>
+      <ellipse cx="100" cy="86" rx="52" ry="42" fill="${body}"/>
+      <ellipse cx="100" cy="100" rx="38" ry="24" fill="${belly}"/>
+      <circle cx="66" cy="62" r="23" fill="${body}" stroke="${dark}" stroke-width="3"/><circle cx="134" cy="62" r="23" fill="${body}" stroke="${dark}" stroke-width="3"/>
+      <g class="eyes"><circle cx="66" cy="62" r="15" fill="#fff"/><circle cx="134" cy="62" r="15" fill="#fff"/>${mood==='sleep'?`<path d="M54 62 Q66 72 78 62 M122 62 Q134 72 146 62" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="68" cy="63" r="8" fill="#1b1b1b"/><circle cx="136" cy="63" r="8" fill="#1b1b1b"/><circle cx="71" cy="60" r="3" fill="#fff"/><circle cx="139" cy="60" r="3" fill="#fff"/>`}</g>
+      ${mouth(mood,104)}${cheeks().replace(/cy="96"/g,'cy="104"')}
+    </g>`;
+  }else{
+    const body='#b5795a',dark='#8e5a42',cream='#f3dcc3';
+    g=`<g class="tail"><path d="M148 170 C176 176 184 196 176 214" fill="none" stroke="${dark}" stroke-width="7" stroke-linecap="round"/><ellipse cx="176" cy="216" rx="9" ry="14" fill="#4a2f23"/></g>
+    <g class="body">
+      ${feet(dark)}
+      <ellipse cx="100" cy="148" rx="52" ry="58" fill="${body}"/><ellipse cx="100" cy="160" rx="34" ry="42" fill="${cream}"/>
+      <ellipse cx="100" cy="104" rx="36" ry="30" fill="${dark}"/>
+      ${arms(body)}
+      <ellipse cx="46" cy="70" rx="26" ry="13" fill="${dark}" transform="rotate(22 46 70)"/><ellipse cx="154" cy="70" rx="26" ry="13" fill="${dark}" transform="rotate(-22 154 70)"/>
+      <path d="M68 44 Q54 18 74 12 Q66 28 78 40 Z" fill="${cream}" stroke="#d9bc9b" stroke-width="2"/><path d="M132 44 Q146 18 126 12 Q134 28 122 40 Z" fill="${cream}" stroke="#d9bc9b" stroke-width="2"/>
+      <circle cx="100" cy="82" r="46" fill="${body}"/>
+      <ellipse cx="100" cy="98" rx="30" ry="24" fill="${cream}"/>
+      <ellipse cx="90" cy="94" rx="3.5" ry="5" fill="#8e5a42"/><ellipse cx="110" cy="94" rx="3.5" ry="5" fill="#8e5a42"/>
+      <g class="eyes">${eyeP(76,70,8,mood)}${eyeP(124,70,8,mood)}</g>
+      <path d="M92 66 Q100 52 108 66 Q100 60 92 66" fill="${cream}" opacity="0"/>
+      ${mouth(mood,106)}${cheeks()}${brows(mood)}
+    </g>`;
+  }
+  return `<svg viewBox="-10 -4 220 232" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+}
+const hasProfile=()=>BANDS.includes(P.band)&&!!PETS[P.pet];
+const langChips=()=>`<div class="langs">${enabledLangs().map(l=>`<button class="chip ${l===LANG?'on':''}" data-lang="${l}" aria-label="${LANGS[l].name}">${LANGS[l].label}</button>`).join('')}</div>`;
+const bindLang=()=>document.querySelectorAll('.chip[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+/* Premier lancement : la tranche d'âge, puis le compagnon. */
+function setup(){
+  const age=!BANDS.includes(P.band);
+  app.innerHTML=`<section class="home setup">
+    <h1>${U(age?'age':'friend')}</h1>
+    <div class="picks">${age
+      ?BANDS.map(b=>`<button class="pick band" data-band="${b}">${b.replace('-','–')}<small>${U('years')}</small></button>`).join('')
+      :Object.keys(PETS).map(k=>`<button class="pick" data-pet="${k}">${creature(k)}<small>${PETS[k]}</small></button>`).join('')}</div>
+    <div class="foot">${langChips()}</div>
+  </section>`;
+  document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
+    if(b.dataset.band) P.band=b.dataset.band; else P.pet=b.dataset.pet;
+    save(); ctx(); chime(); show('home');
+  });
+  bindLang();
+}
+
 /* ---------- Accueil : la carte tissée ---------- */
 function mapHtml(t){
   const un=unlocked(t);
-  return '<div class="map" aria-hidden="true">'+TR[t].stages.map((s,si)=>'<div class="mrow">'+s.items.map(i=>{
+  return '<div class="map" aria-hidden="true">'+stagesOf(t).map((s,si)=>'<div class="mrow">'+s.items.map(i=>{
     const c=si>=un?'lock':mastered(i.id)?'done':P.hist[i.id]?'seen':'open';
     return `<span class="mc ${c}">${i.text}</span>`}).join('')+'</div>').join('')+'</div>';
 }
@@ -368,20 +481,22 @@ function setLang(l){
   if(!LANGS[l]||LANGS[l].enabled===false||l===LANG) return;
   LANG=l; P.lang=l; save(); build(); show('home');
 }
+const LOOK={lire:['red','a'],compter:['leaf','1'],ecrire:['blue',ico.pencil]};
 function home(){
+  if(!hasProfile()) return setup();
+  const tracks=bandTracks();
   app.innerHTML=`<section class="home">
-    <div class="trio">
-      <div class="col" style="--tc:var(--red);--td:var(--red-dark)"><button class="go" data-t="lire" aria-label="${U('lire')}">a</button>${mapHtml('lire')}</div>
-      <div class="col" style="--tc:var(--leaf);--td:var(--leaf-dark)"><button class="go" data-t="compter" aria-label="${U('compter')}">1</button>${mapHtml('compter')}</div>
-      <div class="col" style="--tc:var(--blue);--td:var(--blue-dark)"><button class="go" data-t="ecrire" aria-label="${U('ecrire')}">${ico.pencil}</button>${mapHtml('ecrire')}</div>
+    <div class="buddy" role="img" aria-label="${PETS[P.pet]}">${creature(P.pet)}</div>
+    <div class="trio" style="grid-template-columns:repeat(${tracks.length},1fr)">${tracks.map(t=>{const [c,g]=LOOK[t];
+      return `<div class="col" style="--tc:var(--${c});--td:var(--${c}-dark)"><button class="go" data-t="${t}" aria-label="${U(t)}">${g}</button>${mapHtml(t)}</div>`}).join('')}
     </div>
     <div class="foot">
-      <div class="langs">${enabledLangs().map(l=>`<button class="chip ${l===LANG?'on':''}" data-lang="${l}" aria-label="${LANGS[l].name}">${LANGS[l].label}</button>`).join('')}</div>
+      ${langChips()}
       <div class="gearwrap"><button id="gear" aria-label="Espace adulte, appui long">${ico.gear}</button><span>Espace adulte : appui long</span></div>
     </div>
   </section>`;
   document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{ctx();startSession(b.dataset.t)});
-  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+  bindLang();
   const g=$('#gear'); let hold=null;
   const stop=()=>{g.classList.remove('holding'); if(hold){clearTimeout(hold);hold=null}};
   g.addEventListener('pointerdown',()=>{g.classList.add('holding');hold=setTimeout(()=>{hold=null;show('studio')},1200)});
@@ -662,6 +777,9 @@ function studio(){
   const sec=(t,title)=>`<h2>${title}</h2>`+TR[t].stages.map((s,si)=>`<h3>Étape ${si+1} · ${s.label}</h3>`+s.items.map(row).join('')).join('');
   app.innerHTML=`<section class="adult">
     <header><button class="icon" id="back" aria-label="Retour">${ico.home}</button><h1>Espace adulte</h1></header>
+    <h2>Enfant</h2>
+    <div class="packs" role="group" aria-label="Tranche d'âge">${BANDS.map(b=>`<button class="btn ${P.band===b?'on':''}" aria-pressed="${P.band===b}" data-act="band" data-id="${b}">${b.replace('-','–')} ans</button>`).join('')}</div>
+    <div class="packs" role="group" aria-label="Compagnon">${Object.keys(PETS).map(k=>`<button class="btn ${P.pet===k?'on':''}" aria-pressed="${P.pet===k}" data-act="pet" data-id="${k}">${PETS[k]}</button>`).join('')}</div>
     <div class="note"><b>Enregistrer les voix.</b> Dites le son tel qu'on l'entend, pas le nom de la lettre. Une seconde environ, lentement, dans un endroit calme, toujours la même voix. ${n}/${recItems.length} sons enregistrés ; les autres jouent un bip de test. Pour compter, les mots « iray, roa, telo… » servent aussi quand l'enfant touche chaque objet.</div>
     <div class="note">Langue : <b>${LANGS[LANG].name}</b>. ${voiceInfo()} Pour changer de langue, revenez à l'accueil.${LANGS[LANG].kw?' En anglais, la voix de l\'appareil dit un mot-clé ; en enregistrant le son isolé (/s/, /a/…), vous le remplacez.':''}</div>
     <button class="btn" id="gstart" style="background:var(--ink);color:#fff;width:100%;justify-content:center;min-height:56px;font-size:18px">▶ Enregistrement guidé (${LANGS[LANG].name}, ${recItems.length} sons)</button>
@@ -695,7 +813,8 @@ function download(name,text){
 app.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]'); if(!b||view!=='studio') return;
   const id=b.dataset.id, act=b.dataset.act;
-  if(act==='play'){ctx();play(id)}
+  if(act==='band'||act==='pet'){P[act]=id;save();studio()}
+  else if(act==='play'){ctx();play(id)}
   else if(act==='del'){await idbDel(id);delete sons[id];delete urls[id];msg='';studio()}
   else if(act==='export'){
     if(!Object.keys(sons).length){msg='Aucune voix à exporter.';studio();return}
