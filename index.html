@@ -31,16 +31,9 @@ svg{display:block}
 
 /* Accueil */
 .home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-.col{display:flex;flex-direction:column;align-items:center;gap:18px}
-.go{width:min(28vw,150px);aspect-ratio:1;border-radius:50%;border:0;background:var(--tc);color:#fff;box-shadow:0 10px 0 var(--td);display:grid;place-items:center;font-weight:700;font-size:clamp(46px,15vw,80px);line-height:1}
-.go svg{width:52%;height:auto}
 .go:active{transform:translateY(8px);box-shadow:0 2px 0 var(--td)}
-.map{display:flex;flex-direction:column;gap:6px;align-items:center}
 .mrow{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:104px}
 .mc{width:22px;height:22px;border-radius:7px;border:2px solid var(--mute);display:grid;place-items:center;font-weight:700;font-size:11px;line-height:1;color:transparent;background:var(--card)}
-.mc.lock{background:#dce8e2;border-color:#c3d3cb}
-.mc.seen{color:var(--ink);border-color:var(--ink)}
 .mc.done{background:var(--tc);border-color:var(--tc);color:#fff}
 .gearwrap{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;color:#5d776c}
 #gear{width:48px;height:48px;border-radius:50%;border:2px solid var(--mute);background:transparent;display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;overflow:hidden}
@@ -53,8 +46,29 @@ svg{display:block}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* Compagnon et premier lancement */
-.buddy{width:min(40vw,150px)}
-.buddy svg,.pick svg{width:100%;height:auto}
+.pick svg,.pick img{width:100%;height:110px;object-fit:contain}
+/* Accueil : le monde (livre illustré) */
+body.world{background:#e8772e url(img/monde-foret.webp) center bottom/cover no-repeat fixed}
+body.world .lamba{display:none}
+body.world #app{min-height:100%}
+.setup h1{background:#fff8e9;border:3px solid var(--ink);border-radius:20px;padding:8px 18px}
+.scene{justify-content:flex-end;gap:2vh}
+.signs{display:flex;justify-content:center;gap:12px;width:100%;margin-bottom:auto;padding-top:5vh}
+.sign{flex:1;max-width:130px;min-height:150px;background:var(--tc);color:#fff;box-shadow:0 8px 0 var(--td);font-weight:700;line-height:1;border:4px solid var(--ink);border-radius:22px;padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;position:relative;font-size:56px;margin-bottom:34px}
+.sign::after{content:"";position:absolute;top:100%;left:50%;width:14px;height:36px;margin-left:-7px;background:#8a5527;border:3px solid var(--ink);border-top:0;border-radius:0 0 5px 5px;z-index:-1}
+.sign .glyph{height:64px;display:grid;place-items:center}
+.sign .glyph svg{width:52px;height:52px}
+.sign small{font-size:16px}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:96px}
+.steps i{width:10px;height:10px;border-radius:50%;border:2px solid #ffffffb0}
+.steps i.open{background:#ffffff70;border-color:#fff}
+.steps i.done{background:var(--gold);border-color:var(--ink)}
+.buddy{height:min(32vh,260px);display:flex;justify-content:center}
+.buddy img,.buddy svg{height:100%;width:auto}
+.scene .chip,.scene #gear{background:#fff8e9;border-color:var(--ink)}
+.scene .chip.on{background:var(--ink)}
+.scene .gearwrap{align-self:flex-end;color:var(--ink);font-weight:700}
+.scene .gearwrap span{background:#fff8e9;border-radius:8px;padding:0 6px}
 .setup h1{font-size:28px;text-align:center}
 .picks{display:flex;gap:10px;justify-content:center;width:100%}
 .pick{flex:1;max-width:160px;min-height:120px;border:0;border-radius:24px;background:var(--card);box-shadow:0 8px 0 var(--ink);padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700}
@@ -379,7 +393,7 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){view=v;window.scrollTo(0,0);({home,game:renderGame,write:renderWrite,end,studio,guided})[v]()}
+function show(v){view=v;window.scrollTo(0,0);document.body.classList.toggle('world',v==='home');({home,game:renderGame,write:renderWrite,end,studio,guided})[v]()}
 
 /* ---------- Compagnons (dessins provisoires, repris de la maquette) ---------- */
 const PETS={lemur:'Lémy',cham:'Caméo',zebu:'Zébo'};
@@ -460,7 +474,7 @@ function setup(){
     <h1>${U(age?'age':'friend')}</h1>
     <div class="picks">${age
       ?BANDS.map(b=>`<button class="pick band" data-band="${b}">${b.replace('-','–')}<small>${U('years')}</small></button>`).join('')
-      :Object.keys(PETS).map(k=>`<button class="pick" data-pet="${k}">${creature(k)}<small>${PETS[k]}</small></button>`).join('')}</div>
+      :Object.keys(PETS).map(k=>`<button class="pick" data-pet="${k}">${petHtml(k)}<small>${PETS[k]}</small></button>`).join('')}</div>
     <div class="foot">${langChips()}</div>
   </section>`;
   document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
@@ -470,26 +484,28 @@ function setup(){
   bindLang();
 }
 
-/* ---------- Accueil : la carte tissée ---------- */
-function mapHtml(t){
-  const un=unlocked(t);
-  return '<div class="map" aria-hidden="true">'+stagesOf(t).map((s,si)=>'<div class="mrow">'+s.items.map(i=>{
-    const c=si>=un?'lock':mastered(i.id)?'done':P.hist[i.id]?'seen':'open';
-    return `<span class="mc ${c}">${i.text}</span>`}).join('')+'</div>').join('')+'</div>';
-}
+/* ---------- Accueil : le monde ---------- */
 function setLang(l){
   if(!LANGS[l]||LANGS[l].enabled===false||l===LANG) return;
   LANG=l; P.lang=l; save(); build(); show('home');
 }
 const LOOK={lire:['red','a'],compter:['leaf','1'],ecrire:['blue',ico.pencil]};
+/* Compagnons dont la planche est découpée ; les autres gardent leur dessin provisoire. */
+const ART={lemur:'img/lemy.webp'};
+const petHtml=k=>ART[k]?`<img src="${ART[k]}" alt="">`:creature(k);
+/* Un point par étape : plein = réussie, clair = ouverte, vide = à venir. */
+function stepsHtml(t){
+  const un=unlocked(t);
+  return '<span class="steps" aria-hidden="true">'+stagesOf(t).map((s,si)=>`<i class="${s.items.every(i=>mastered(i.id))?'done':si<un?'open':''}"></i>`).join('')+'</span>';
+}
 function home(){
   if(!hasProfile()) return setup();
   const tracks=bandTracks();
-  app.innerHTML=`<section class="home">
-    <div class="buddy" role="img" aria-label="${PETS[P.pet]}">${creature(P.pet)}</div>
-    <div class="trio" style="grid-template-columns:repeat(${tracks.length},1fr)">${tracks.map(t=>{const [c,g]=LOOK[t];
-      return `<div class="col" style="--tc:var(--${c});--td:var(--${c}-dark)"><button class="go" data-t="${t}" aria-label="${U(t)}">${g}</button>${mapHtml(t)}</div>`}).join('')}
+  app.innerHTML=`<section class="home scene">
+    <div class="signs">${tracks.map(t=>{const [c,g]=LOOK[t];
+      return `<button class="go sign" data-t="${t}" aria-label="${U(t)}" style="--tc:var(--${c});--td:var(--${c}-dark)"><span class="glyph">${g}</span><small>${U(t)}</small>${stepsHtml(t)}</button>`}).join('')}
     </div>
+    <div class="buddy" role="img" aria-label="${PETS[P.pet]}">${petHtml(P.pet)}</div>
     <div class="foot">
       ${langChips()}
       <div class="gearwrap"><button id="gear" aria-label="Espace adulte, appui long">${ico.gear}</button><span>Espace adulte : appui long</span></div>
