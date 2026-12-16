@@ -65,8 +65,9 @@ body.world #app{min-height:100%}
 .steps i.done{background:var(--gold);border-color:var(--ink)}
 .buddy{height:min(32vh,260px);display:flex;justify-content:center}
 .buddy img,.buddy svg{height:100%;width:auto}
-.scene .chip,.scene #gear{background:#fff8e9;border-color:var(--ink)}
-.scene .chip.on{background:var(--ink)}
+.setup .foot{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));justify-content:center}
+.setup .chip,.scene .chip,.scene #gear{background:#fff8e9;border-color:var(--ink)}
+.setup .chip.on,.scene .chip.on{background:var(--ink)}
 .scene .gearwrap{align-self:flex-end;color:var(--ink);font-weight:700}
 .scene .gearwrap span{background:#fff8e9;border-radius:8px;padding:0 6px}
 .setup h1{font-size:28px;text-align:center}
