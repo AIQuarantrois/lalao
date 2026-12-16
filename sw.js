@@ -1,6 +1,6 @@
 /* Hors ligne : tout le jeu est mis en cache au premier lancement.
    Changer V à chaque nouvelle version publiée pour forcer la mise à jour. */
-const V='lalao-v14';
+const V='lalao-v15';
 const SHELL=['./','index.html','manifest.webmanifest','fonts/andika-400.woff2','fonts/andika-700.woff2','icons/icon-192.png','icons/icon-512.png','img/monde-foret.webp','img/monde-foret-flou.webp','img/ui-carte.webp','img/ui-bulle.webp','img/ui-bouton.webp','img/lemy.webp','img/lemy-cheer.webp','img/lemy-oops.webp','voix.json','audio/index.json'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{}))).then(()=>fetch('audio/index.json').then(r=>r.json()).then(j=>Promise.all(Object.values(j).flatMap(m=>Object.values(m)).map(f=>c.add('audio/'+f).catch(()=>{})))).catch(()=>{}))).then(()=>self.skipWaiting()));
