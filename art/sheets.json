@@ -1,0 +1,245 @@
+[
+ {
+  "id": "perso-lemy-1",
+  "group": "Compagnons",
+  "title": "Lémy – stade 1 (baby)",
+  "file": "perso-lemy-1.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Lémy, a ring-tailed lemur: soft grey fur, white belly, white face with black eye patches around big amber-yellow eyes, small black nose, pink inner ears, long tail with alternating black and white rings. BABY version: very big head, tiny round body, extra fluffy and soft, about 2.5 heads tall. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "A",
+  "tip": "Une conversation ChatGPT par personnage : faites d'abord le stade 1, puis demandez les stades 2 et 3 dans la même conversation."
+ },
+ {
+  "id": "perso-lemy-2",
+  "group": "Compagnons",
+  "title": "Lémy – stade 2 (child)",
+  "file": "perso-lemy-2.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Lémy, a ring-tailed lemur: soft grey fur, white belly, white face with black eye patches around big amber-yellow eyes, small black nose, pink inner ears, long tail with alternating black and white rings. CHILD version: playful proportions, about 3.5 heads tall, same colours and markings. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing.  Keep the design EXACTLY identical to the earlier images of this character in this conversation (same face, colours, markings).",
+  "prio": "A",
+  "tip": "Dans la même conversation que le stade 1."
+ },
+ {
+  "id": "perso-lemy-3",
+  "group": "Compagnons",
+  "title": "Lémy – stade 3 (grown)",
+  "file": "perso-lemy-3.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Lémy, a ring-tailed lemur: soft grey fur, white belly, white face with black eye patches around big amber-yellow eyes, small black nose, pink inner ears, long tail with alternating black and white rings. GROWN-UP version of the same character, taller and confident, about 4 heads tall, still cute and friendly, never scary. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing.  Keep the design EXACTLY identical to the earlier images of this character in this conversation (same face, colours, markings).",
+  "prio": "A",
+  "tip": "Dans la même conversation que le stade 1."
+ },
+ {
+  "id": "perso-cameo-1",
+  "group": "Compagnons",
+  "title": "Caméo – stade 1 (baby)",
+  "file": "perso-cameo-1.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Caméo, a chameleon: bright leaf-green body with small orange, yellow and blue spots, cream belly, big round independently-turning eyes with green eyelids, three small soft crest spikes on the head, a tightly curled tail, tiny round feet. BABY version: very big head, tiny round body, extra fluffy and soft, about 2.5 heads tall. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "B",
+  "tip": "Une conversation ChatGPT par personnage : faites d'abord le stade 1, puis demandez les stades 2 et 3 dans la même conversation."
+ },
+ {
+  "id": "perso-cameo-2",
+  "group": "Compagnons",
+  "title": "Caméo – stade 2 (child)",
+  "file": "perso-cameo-2.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Caméo, a chameleon: bright leaf-green body with small orange, yellow and blue spots, cream belly, big round independently-turning eyes with green eyelids, three small soft crest spikes on the head, a tightly curled tail, tiny round feet. CHILD version: playful proportions, about 3.5 heads tall, same colours and markings. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing.  Keep the design EXACTLY identical to the earlier images of this character in this conversation (same face, colours, markings).",
+  "prio": "B",
+  "tip": "Dans la même conversation que le stade 1."
+ },
+ {
+  "id": "perso-cameo-3",
+  "group": "Compagnons",
+  "title": "Caméo – stade 3 (grown)",
+  "file": "perso-cameo-3.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Caméo, a chameleon: bright leaf-green body with small orange, yellow and blue spots, cream belly, big round independently-turning eyes with green eyelids, three small soft crest spikes on the head, a tightly curled tail, tiny round feet. GROWN-UP version of the same character, taller and confident, about 4 heads tall, still cute and friendly, never scary. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing.  Keep the design EXACTLY identical to the earlier images of this character in this conversation (same face, colours, markings).",
+  "prio": "B",
+  "tip": "Dans la même conversation que le stade 1."
+ },
+ {
+  "id": "perso-zebo-1",
+  "group": "Compagnons",
+  "title": "Zébo – stade 1 (baby)",
+  "file": "perso-zebo-1.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Zébo, a young zebu (Malagasy humped cattle) calf: warm brown coat, cream muzzle, belly and inner ears, a small soft hump on the shoulders, floppy ears, two small cream horns, a short tail with a dark tuft. BABY version: very big head, tiny round body, extra fluffy and soft, about 2.5 heads tall. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "B",
+  "tip": "Une conversation ChatGPT par personnage : faites d'abord le stade 1, puis demandez les stades 2 et 3 dans la même conversation."
+ },
+ {
+  "id": "perso-zebo-2",
+  "group": "Compagnons",
+  "title": "Zébo – stade 2 (child)",
+  "file": "perso-zebo-2.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Zébo, a young zebu (Malagasy humped cattle) calf: warm brown coat, cream muzzle, belly and inner ears, a small soft hump on the shoulders, floppy ears, two small cream horns, a short tail with a dark tuft. CHILD version: playful proportions, about 3.5 heads tall, same colours and markings. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing.  Keep the design EXACTLY identical to the earlier images of this character in this conversation (same face, colours, markings).",
+  "prio": "B",
+  "tip": "Dans la même conversation que le stade 1."
+ },
+ {
+  "id": "perso-zebo-3",
+  "group": "Compagnons",
+  "title": "Zébo – stade 3 (grown)",
+  "file": "perso-zebo-3.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Character: Zébo, a young zebu (Malagasy humped cattle) calf: warm brown coat, cream muzzle, belly and inner ears, a small soft hump on the shoulders, floppy ears, two small cream horns, a short tail with a dark tuft. GROWN-UP version of the same character, taller and confident, about 4 heads tall, still cute and friendly, never scary. Draw SIX separate illustrations of the SAME character in a grid of 3 columns x 2 rows, equal size. Full body unless stated: (1) standing relaxed facing the viewer, gentle smile; (2) jumping with both arms up, cheering, mouth open, very happy; (3) head tilted slightly, kind encouraging smile, one hand open as if saying 'try again, you can do it'; (4) waving hello with one hand; (5) sleeping curled up with eyes closed, peaceful; (6) head-only round avatar portrait, smiling. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing.  Keep the design EXACTLY identical to the earlier images of this character in this conversation (same face, colours, markings).",
+  "prio": "B",
+  "tip": "Dans la même conversation que le stade 1."
+ },
+ {
+  "id": "monde-foret",
+  "group": "Mondes (fonds)",
+  "title": "Monde : Allée des baobabs",
+  "file": "monde-foret.png",
+  "prompt": "Vertical 9:16 game background, Allée des baobabs: avenue of giant baobab trees at golden morning light, red dirt path, small bushes, warm sky. STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO characters, NO animals in the foreground. Keep the lower third calm and uncluttered: a clear flat ground area at the bottom center where a mascot will stand. Horizon at about 55% of the height. Full-bleed scene (do NOT use a magenta background). Bright daylight.",
+  "prio": "B",
+  "tip": "Format vertical 9:16. Pas de fond magenta ici."
+ },
+ {
+  "id": "monde-riziere",
+  "group": "Mondes (fonds)",
+  "title": "Monde : Terraced rice fields",
+  "file": "monde-riziere.png",
+  "prompt": "Vertical 9:16 game background, Terraced rice fields: bright green stepped paddies on a hillside, a small wooden bridge, palm trees, blue sky with soft clouds. STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO characters, NO animals in the foreground. Keep the lower third calm and uncluttered: a clear flat ground area at the bottom center where a mascot will stand. Horizon at about 55% of the height. Full-bleed scene (do NOT use a magenta background). Bright daylight.",
+  "prio": "B",
+  "tip": "Format vertical 9:16. Pas de fond magenta ici."
+ },
+ {
+  "id": "monde-plage",
+  "group": "Mondes (fonds)",
+  "title": "Monde : Tropical beach",
+  "file": "monde-plage.png",
+  "prompt": "Vertical 9:16 game background, Tropical beach: turquoise lagoon, white sand, coconut palms, a small traditional outrigger pirogue far away, soft waves. STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO characters, NO animals in the foreground. Keep the lower third calm and uncluttered: a clear flat ground area at the bottom center where a mascot will stand. Horizon at about 55% of the height. Full-bleed scene (do NOT use a magenta background). Bright daylight.",
+  "prio": "B",
+  "tip": "Format vertical 9:16. Pas de fond magenta ici."
+ },
+ {
+  "id": "monde-plateaux",
+  "group": "Mondes (fonds)",
+  "title": "Monde : Highlands",
+  "file": "monde-plateaux.png",
+  "prompt": "Vertical 9:16 game background, Highlands: rolling red-earth hills, small terracotta-brick houses with tiled roofs far away, eucalyptus and jacaranda trees, fresh blue sky. STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO characters, NO animals in the foreground. Keep the lower third calm and uncluttered: a clear flat ground area at the bottom center where a mascot will stand. Horizon at about 55% of the height. Full-bleed scene (do NOT use a magenta background). Bright daylight.",
+  "prio": "B",
+  "tip": "Format vertical 9:16. Pas de fond magenta ici."
+ },
+ {
+  "id": "objets-01",
+  "group": "Objets à collectionner",
+  "title": "Planche 01 : Fruits and nature treats",
+  "file": "objets-01.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Fruits and nature treats. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) lychee, (2) mango, (3) banana bunch, (4) pineapple, (5) papaya, (6) coconut, (7) jackfruit, (8) orange, (9) vanilla pods, (10) baobab fruit, (11) guava, (12) starfruit. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "B",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-02",
+  "group": "Objets à collectionner",
+  "title": "Planche 02 : Food and kitchen",
+  "file": "objets-02.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Food and kitchen. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) bowl of rice, (2) cooking pot, (3) round fried bread, (4) coffee cup, (5) wooden spoon, (6) woven basket, (7) teapot, (8) grilled fish on a stick, (9) corn cob, (10) cassava root, (11) spice jar, (12) fruit juice glass. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "B",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-03",
+  "group": "Objets à collectionner",
+  "title": "Planche 03 : Flowers and plants",
+  "file": "objets-03.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Flowers and plants. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) hibiscus, (2) frangipani, (3) orchid, (4) ylang-ylang flower, (5) palm tree, (6) baobab sapling in a pot, (7) cactus, (8) mushroom, (9) four-leaf clover, (10) sunflower, (11) bamboo, (12) fern. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "B",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-04",
+  "group": "Objets à collectionner",
+  "title": "Planche 04 : Small animals (not lemur, chameleon or zebu)",
+  "file": "objets-04.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Small animals (not lemur, chameleon or zebu). Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) frog, (2) butterfly, (3) red fody bird, (4) gecko, (5) bee, (6) snail, (7) crab, (8) tortoise, (9) little fish, (10) ladybug, (11) dragonfly, (12) firefly. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-05",
+  "group": "Objets à collectionner",
+  "title": "Planche 05 : Music and toys",
+  "file": "objets-05.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Music and toys. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) valiha (bamboo tube zither), (2) drum, (3) small guitar, (4) wooden flute, (5) maracas, (6) beach ball, (7) kite, (8) spinning top, (9) jigsaw puzzle piece, (10) marbles, (11) jump rope, (12) teddy bear. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-06",
+  "group": "Objets à collectionner",
+  "title": "Planche 06 : Hats (front view, to be worn on a head)",
+  "file": "objets-06.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Hats (front view, to be worn on a head). Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) straw hat, (2) top hat, (3) golden crown, (4) baseball cap, (5) flower crown, (6) headband with a bow, (7) wide sun hat, (8) explorer hat, (9) party hat, (10) beret, (11) chef hat, (12) wizard hat. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-07",
+  "group": "Objets à collectionner",
+  "title": "Planche 07 : Clothes and accessories",
+  "file": "objets-07.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Clothes and accessories. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) colourful lamba shawl, (2) bow tie, (3) round glasses, (4) backpack, (5) rain boots, (6) superhero cape, (7) gold medal on ribbon, (8) seashell necklace, (9) bracelet, (10) umbrella, (11) sunglasses, (12) woolly scarf. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-08",
+  "group": "Objets à collectionner",
+  "title": "Planche 08 : Houses and places",
+  "file": "objets-08.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Houses and places. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) small hut with a straw roof, (2) camping tent, (3) tree house, (4) water well, (5) wooden bridge, (6) fountain, (7) windmill, (8) lighthouse, (9) lantern, (10) signpost without writing, (11) bench, (12) garden fence. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-09",
+  "group": "Objets à collectionner",
+  "title": "Planche 09 : Transport",
+  "file": "objets-09.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Transport. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) outrigger pirogue, (2) brightly painted minibus, (3) zebu cart, (4) bicycle, (5) hot-air balloon, (6) rowing boat, (7) airplane, (8) little train, (9) rocket, (10) helicopter, (11) scooter, (12) sailboat. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-10",
+  "group": "Objets à collectionner",
+  "title": "Planche 10 : Sky and landscape decorations",
+  "file": "objets-10.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Sky and landscape decorations. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) rainbow, (2) fluffy cloud, (3) smiling sun, (4) crescent moon, (5) shining star, (6) big rock, (7) waterfall, (8) three seashells, (9) crystal, (10) mountain, (11) small pond, (12) stack of pebbles. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-11",
+  "group": "Objets à collectionner",
+  "title": "Planche 11 : Treasures and rewards",
+  "file": "objets-11.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: Treasures and rewards. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) trophy, (2) gold medal, (3) sparkling gem, (4) treasure chest, (5) golden key, (6) magic wand, (7) rolled treasure map, (8) compass, (9) telescope, (10) closed storybook, (11) golden feather, (12) crown jewel. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "objets-12",
+  "group": "Objets à collectionner",
+  "title": "Planche 12 : School and discovery",
+  "file": "objets-12.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: School and discovery. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, all at the same visual scale (about 70% of the cell), front or 3/4 view, no characters: (1) pencil, (2) notebook, (3) abacus, (4) ruler without numbers, (5) globe, (6) wax crayons, (7) scissors, (8) school bag, (9) paint palette, (10) magnifying glass, (11) paper plane, (12) microscope. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "C",
+  "tip": "12 objets par image. Si un objet est raté, redemandez la planche en entier."
+ },
+ {
+  "id": "ui-01",
+  "group": "Interface et comptage",
+  "title": "Récompenses et icônes",
+  "file": "ui-01.png",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: game rewards and interface icons. Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, same visual scale: (1) gold star, (2) green seed sprout, (3) closed red gift box with ribbon, (4) open gift box with sparkles, (5) heart, (6) small trophy, (7) sparkle burst, (8) sun medal, (9) balloon, (10) confetti burst, (11) pennant flag, (12) golden key. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "prio": "A",
+  "tip": "Sert dans le jeu tout de suite."
+ },
+ {
+  "id": "compter-01",
+  "group": "Interface et comptage",
+  "title": "Objets à compter",
+  "file": "compter-01.png",
+  "prio": "A",
+  "prompt": "STYLE (identical for every image of this project): kawaii flat-vector children's-book illustration, thick soft rounded outline in dark green-brown (#17382C), bright warm saturated colors, simple cel shading with one soft highlight, big glossy expressive eyes, friendly and cute, inspired by Madagascar. NO text, NO letters, NO numbers, NO watermark, NO drop shadows, NO scenery. Theme: simple countable objects for a counting game (very simple shapes, instantly recognisable, bold colours). Draw TWELVE different single objects in a grid of 4 columns x 3 rows, each centered in its own cell, same visual scale: (1) apple, (2) ball, (3) fish, (4) star, (5) flower, (6) leaf, (7) butterfly, (8) duck, (9) cookie, (10) balloon, (11) seashell, (12) mango. Background: perfectly flat solid magenta (#FF00FF), exactly the same magenta everywhere. Leave wide empty magenta margins between drawings so each can be cut out cleanly; nothing touches the image edges or another drawing. ",
+  "tip": "Utilisés pour apprendre à compter de 1 à 10."
+ }
+]
