@@ -77,35 +77,43 @@ body.world #app{min-height:100%}
 .pick.band{font-size:38px}
 .btn.on{background:var(--ink);color:#fff}
 
-/* Jeu */
-.game{flex:1;display:flex;flex-direction:column;gap:18px;--tc:var(--red);--td:var(--red-dark)}
+/* Jeu : écran clair, barre de progression, le compagnon donne la consigne */
+body.play{background:#fff}
+body.play .lamba{display:none}
+body.play #app{min-height:100%}
+.game{flex:1;display:flex;flex-direction:column;gap:14px;--tc:var(--red);--td:var(--red-dark)}
 .game.compter{--tc:var(--leaf);--td:var(--leaf-dark)}
 .game.ecrire{--tc:var(--blue);--td:var(--blue-dark)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--mute)}
-.dot.done{background:var(--tc);border-color:var(--tc)}
-.dot.star{background:var(--gold);border-color:var(--gold)}
-.dot.now{border-color:var(--tc)}
-.ear{align-self:center;width:min(44vw,180px);aspect-ratio:1;border-radius:50%;border:0;background:var(--ink);display:grid;place-items:center;box-shadow:0 8px 0 #000}
-.ear svg{width:46%;height:auto}
-.compter .ear{width:min(26vw,104px);box-shadow:0 6px 0 #000}
-.ear:active{transform:translateY(6px);box-shadow:0 2px 0 #000}
+.bar{display:flex;align-items:center;gap:12px}
+.bar .icon{width:56px;height:56px;flex:none;background:transparent;box-shadow:none}
+.prog{flex:1;height:18px;border-radius:9px;background:#e6ece9;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:9px;background:var(--tc);box-shadow:inset 0 5px 0 #ffffff55;transition:width .4s}
+.prompt{display:flex;align-items:center;gap:14px}
+.mate{flex:none;width:clamp(96px,30vw,140px);height:clamp(110px,19vh,170px);display:flex;justify-content:center;align-items:flex-end}
+.mate img,.mate svg{max-width:100%;max-height:100%;width:auto;height:auto}
+.mate svg{width:100%;height:100%}
+.ear{flex:1;min-height:96px;border:3px solid #dbe4e0;border-bottom-width:7px;border-radius:26px;background:#fff;display:grid;place-items:center;position:relative}
+.ear::before{content:"";position:absolute;left:-11px;top:50%;width:16px;height:16px;margin-top:-8px;background:#fff;border-left:3px solid #dbe4e0;border-bottom:3px solid #dbe4e0;transform:rotate(45deg)}
+.ear span{width:72px;height:72px;border-radius:50%;background:var(--tc);display:grid;place-items:center}
+.ear svg{width:58%;height:auto}
+.ear:active{transform:translateY(4px);border-bottom-width:3px}
 .ear.pulse{animation:pulse .5s ease}
 @keyframes pulse{50%{transform:scale(1.07)}}
+.praise{position:fixed;left:0;right:0;bottom:0;background:#d7ffb8;color:#3f7a00;font-size:34px;font-weight:700;text-align:center;padding:22px 16px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
 .frame{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:340px;margin:0 auto}
 .fc{aspect-ratio:1;border-radius:12px;border:3px solid var(--mute);background:var(--card);display:grid;place-items:center;padding:0}
 .fc.fill{cursor:pointer;border-color:var(--ink)}
 .fc.fill::after{content:"";width:68%;aspect-ratio:1;border-radius:50%;background:var(--gold);border:3px solid var(--ink);display:grid;place-items:center}
 .fc.on::after{content:attr(data-n);background:var(--red);color:#fff;font-weight:700;font-size:clamp(18px,6vw,26px);line-height:1}
-.tiles{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:14px;align-content:center}
-.tile{aspect-ratio:1;border:0;border-radius:26px;background:var(--card);box-shadow:0 8px 0 var(--ink);font-weight:700;font-size:clamp(52px,17vw,92px);line-height:1;display:grid;place-items:center;transition:background .2s,color .2s}
-.tile:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
-.tile.right{background:var(--leaf);color:#fff;animation:pulse .5s ease}
-.tile.wrong{opacity:.28;animation:shake .35s ease;box-shadow:0 2px 0 var(--ink);transform:translateY(6px)}
-.tile.hint{animation:hint .8s ease 3;box-shadow:0 8px 0 var(--gold)}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;align-content:center;padding-bottom:12vh}
+.tile{aspect-ratio:4/5;border:3px solid #dbe4e0;border-bottom-width:9px;border-radius:24px;background:#fff;font-weight:700;font-size:clamp(52px,17vw,92px);line-height:1;display:grid;place-items:center;transition:background .2s,color .2s}
+.tile:active{transform:translateY(5px);border-bottom-width:4px}
+.tile.right{background:#d7ffb8;border-color:#58a700;color:#3f7a00;animation:pulse .5s ease}
+.tile.wrong{background:#f1f3f2;color:#a9b8b1;animation:shake .35s ease;border-bottom-width:3px;transform:translateY(6px)}
+.tile.hint{animation:hint .8s ease 3;border-color:var(--gold);background:#fff7dc}
 @keyframes shake{25%{translate:-7px 0}75%{translate:7px 0}}
-@keyframes hint{50%{transform:scale(1.1)}}
+@keyframes hint{50%{transform:scale(1.08)}}
 
 [hidden]{display:none!important}
 .board{display:flex;justify-content:center}
@@ -393,7 +401,7 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){view=v;window.scrollTo(0,0);document.body.classList.toggle('world',v==='home');({home,game:renderGame,write:renderWrite,end,studio,guided})[v]()}
+function show(v){view=v;window.scrollTo(0,0);document.body.classList.toggle('world',v==='home');document.body.classList.toggle('play',v==='game'||v==='write');({home,game:renderGame,write:renderWrite,end,studio,guided})[v]()}
 
 /* ---------- Compagnons (dessins provisoires, repris de la maquette) ---------- */
 const PETS={lemur:'Lémy',cham:'Caméo',zebu:'Zébo'};
@@ -491,8 +499,9 @@ function setLang(l){
 }
 const LOOK={lire:['red','a'],compter:['leaf','1'],ecrire:['blue',ico.pencil]};
 /* Compagnons dont la planche est découpée ; les autres gardent leur dessin provisoire. */
-const ART={lemur:'img/lemy.webp'};
-const petHtml=k=>ART[k]?`<img src="${ART[k]}" alt="">`:creature(k);
+const ART={lemur:{idle:'img/lemy.webp',cheer:'img/lemy-cheer.webp',oops:'img/lemy-oops.webp'}};
+const petHtml=(k,mood='idle')=>ART[k]?`<img src="${ART[k][mood]}" alt="">`:creature(k,mood);
+const mood=m=>{const e=$('#mate'); if(e) e.innerHTML=petHtml(P.pet,m)};
 /* Un point par étape : plein = réussie, clair = ouverte, vide = à venir. */
 function stepsHtml(t){
   const un=unlocked(t);
@@ -549,17 +558,14 @@ function nextRound(){
   setTimeout(()=>{if(view==='game'&&S.target===target) play(target.id)},350);
   if(P.rounds<2) S.timer=setTimeout(hintTile,2200); /* démonstration pour les tout premiers tours */
 }
-function dotsHtml(){
-  return Array.from({length:S.len},(_,k)=>{
-    const f=S.flags[k]; return `<span class="dot ${f==='s'?'star':f==='d'?'done':k===S.n?'now':''}"></span>`}).join('');
-}
+function progHtml(){return `<i style="width:${Math.round(100*S.n/S.len)}%"></i>`}
 function renderGame(){
   const isC=S.track==='compter';
   const frame=isC?'<div class="frame">'+Array.from({length:10},(_,k)=>k<S.target.n?`<button class="fc fill" aria-label="${k+1}"></button>`:'<span class="fc"></span>').join('')+'</div>':'';
   app.innerHTML=`<section class="game ${S.track}">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="dots" id="dots">${dotsHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div></div>
+    <div class="prompt"><div class="mate" id="mate">${petHtml(P.pet)}</div><button class="ear" id="ear" aria-label="Écouter"><span>${ico.ear}</span></button></div>
     ${frame}
-    <button class="ear" id="ear" aria-label="Écouter">${ico.ear}</button>
     <div class="tiles">${S.options.map(o=>`<button class="tile" data-id="${o.id}">${o.text}</button>`).join('')}</div>
   </section>`;
   $('#back').onclick=()=>{clearTimeout(S.timer);show('home')};
@@ -579,12 +585,14 @@ function choose(btn){
     btn.classList.add('right'); chime();
     if(!S.missed){rec(target.id,true);S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
     P.rounds++; save();
-    S.n++; $('#dots').innerHTML=dotsHtml();
+    S.n++; $('#prog').innerHTML=progHtml();
+    mood('cheer'); $('.game').insertAdjacentHTML('beforeend',`<div class="praise" role="status">${U('bravo')}</div>`);
     setTimeout(()=>{if(view==='game'&&S.target===target) play(target.id)},380); /* on réentend le son avec la bonne réponse */
     setTimeout(nextRound,1700);
   }else{
     if(!S.missed){S.missed=true;rec(target.id,false)}
     btn.classList.add('wrong'); btn.disabled=true;
+    mood('oops'); setTimeout(()=>{if(S.target===target&&!S.lock) mood('idle')},1400);
     setTimeout(()=>play(target.id),450);
     clearTimeout(S.timer); S.timer=setTimeout(hintTile,1400); /* indice après une erreur */
   }
@@ -672,7 +680,7 @@ function glyphDone(){
 function renderWrite(){
   const my=W;
   app.innerHTML=`<section class="game ecrire">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="dots" id="dots">${dotsHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div></div>
     <div class="board"><canvas id="cv" aria-label="Zone d'écriture"></canvas></div>
     <div class="wtools"><canvas id="mini" width="96" height="116"></canvas><button class="icon" id="rp" aria-label="Revoir">${ico.replay}</button><button class="icon" id="er" aria-label="Effacer">${ico.erase}</button><button class="icon ok" id="ok" aria-label="Terminé">${ico.check}</button></div>
   </section>`;

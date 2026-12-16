@@ -6,7 +6,9 @@ const {spawn}=require('child_process');
 const root=path.resolve(__dirname,'..');
 const JOBS=[
   {src:'monde-foret-v3.png',out:'monde-foret.webp',width:720,q:0.72},
-  {src:'perso-lemy-1.png',out:'lemy.webp',cell:[0,0],height:420,q:0.85}  /* case 1 : debout */
+  {src:'perso-lemy-1.png',out:'lemy.webp',cell:[0,0],height:420,q:0.85},  /* case 1 : debout */
+  {src:'perso-lemy-1.png',out:'lemy-cheer.webp',cell:[1,0],height:420,q:0.85}, /* case 2 : bravo */
+  {src:'perso-lemy-1.png',out:'lemy-oops.webp',cell:[2,0],height:420,q:0.85}   /* case 3 : essaie encore */
 ];
 const browser=['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe','/usr/bin/google-chrome'].find(f=>fs.existsSync(f));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
