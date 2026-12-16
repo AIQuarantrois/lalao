@@ -6,9 +6,13 @@ const {spawn}=require('child_process');
 const root=path.resolve(__dirname,'..');
 const JOBS=[
   {src:'monde-foret-v3.png',out:'monde-foret.webp',width:720,q:0.72},
+  {src:'monde-foret-v3.png',out:'monde-foret-flou.webp',width:360,q:0.6,blur:2}, /* derrière les jeux */
   {src:'perso-lemy-1.png',out:'lemy.webp',cell:[0,0],height:420,q:0.85},  /* case 1 : debout */
   {src:'perso-lemy-1.png',out:'lemy-cheer.webp',cell:[1,0],height:420,q:0.85}, /* case 2 : bravo */
   {src:'perso-lemy-1.png',out:'lemy-oops.webp',cell:[2,0],height:420,q:0.85}   /* case 3 : essaie encore */
+  ,{src:'ui-bois-v1.png',out:'ui-carte.webp',rect:[20,100,720,820],width:320,q:0.85}
+  ,{src:'ui-bois-v1.png',out:'ui-bulle.webp',rect:[745,75,765,390],width:520,q:0.85}
+  ,{src:'ui-bois-v1.png',out:'ui-bouton.webp',rect:[890,480,490,495],width:220,q:0.85}
 ];
 const browser=['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe','/usr/bin/google-chrome'].find(f=>fs.existsSync(f));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -19,8 +23,9 @@ async function traiter(j){
   const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
   let sx=0,sy=0,sw=im.width,sh=im.height;
   if(j.cell){sw=im.width/3; sh=im.height/2; sx=j.cell[0]*sw; sy=j.cell[1]*sh;}
+  if(j.rect) [sx,sy,sw,sh]=j.rect;
   let c=canvas(sw,sh), g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
-  if(j.cell){
+  if(j.cell||j.rect){
     /* Fond magenta approximatif : transparence progressive, puis on retire le reflet magenta des bords. */
     const d=g.getImageData(0,0,sw,sh), p=d.data; let x0=sw,y0=sh,x1=0,y1=0;
     for(let i=0;i<p.length;i+=4){
@@ -32,7 +37,8 @@ async function traiter(j){
     const t=canvas(x1-x0+1,y1-y0+1); t.getContext('2d').drawImage(c,-x0,-y0); c=t;
   }
   const k=j.width?j.width/c.width:j.height/c.height, o=canvas(Math.round(c.width*k),Math.round(c.height*k));
-  const og=o.getContext('2d'); og.imageSmoothingQuality='high'; og.drawImage(c,0,0,o.width,o.height);
+  const og=o.getContext('2d'); og.imageSmoothingQuality='high'; if(j.blur) og.filter='blur('+j.blur+'px)';
+  const b=(j.blur||0)*3; og.drawImage(c,-b,-b,o.width+2*b,o.height+2*b); /* débord : évite un liseré transparent */
   return {w:o.width,h:o.height,data:o.toDataURL('image/webp',j.q).split(',')[1]};
 }
 
