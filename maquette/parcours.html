@@ -68,6 +68,12 @@ h1{font-size:52px;padding:0 24px;margin-top:12px}
 .ligne .mangue{width:100%;max-width:72px;height:78px}
 #arbre{min-height:80px}
 #corbeille{min-height:112px;background:#8a5a2b;border:4px solid #3d1c05;border-radius:12px 12px 44px 44px}
+.panneau{width:100%;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.panneau h2{font-size:24px}
+.choixaide{width:100%;min-height:68px;text-align:left;padding:8px 12px;border:3px solid #c99a5b;border-radius:14px;background:#fff8e9;font-size:19px;line-height:1.25}
+.choixaide small{display:block;font-size:14px}
+.choixaide[aria-checked=true]{border-color:#2f7d1c;background:#e3f6d8;box-shadow:0 0 0 3px #2f7d1c}
+.adulte{display:flex;flex-direction:column;align-items:center;font-size:12px;background:#fff8e9cc;border-radius:10px;padding:2px 6px}
 .doigt{position:absolute;font-size:46px;pointer-events:none;animation:tape 1s ease-in-out infinite;z-index:2}
 @keyframes tape{50%{translate:0 -14px}}
 @keyframes souffle{50%{scale:1.035}}
@@ -158,6 +164,9 @@ const ART={idle:'../img/lemy.webp',salut:'../img/lemy-wave.webp',montre:'../img/
 let maitrise=0, dernierRappel=-1;
 const RAPPELS=['C’est bon ? Touche le bouton vert !','Tu as fini ? Le bouton vert !','Quand tu veux, le bouton vert !'];
 function rappel(){ let i; do{ i=Math.floor(Math.random()*RAPPELS.length) }while(i===dernierRappel); dernierRappel=i; return RAPPELS[i] }
+/* Réglage adulte de l'aide : 'auto' (s'efface), 'toujours', 'une' (une seule fois). */
+let aide='auto', explique=false;
+const AIDES=[['auto','Automatique','L’aide diminue quand l’enfant réussit.'],['toujours','Toujours','La consigne à chaque défi, un rappel à chaque hésitation.'],['une','Une seule fois','La consigne la première fois, puis le haut-parleur.']];
 let ami='lemur', ecran=0, tour=0, muet=false, ac=null;
 let gen=0; /* change à chaque écran : arrête les scénarios en cours */
 
@@ -231,9 +240,24 @@ function age(){
   app.querySelectorAll('.carte').forEach(c=>c.onclick=()=>{ pop(); c.classList.add('choisi'); setTimeout(()=>aller(4),600) });
 }
 
+function reglages(){
+  gen++; try{speechSynthesis.cancel()}catch(e){}
+  $('#num').textContent='MAQUETTE · Espace adulte';
+  app.innerHTML='<div class="bois panneau" role="radiogroup" aria-label="Aide pour le bouton vert"><h2>Espace adulte</h2><div>Aide pour le bouton vert</div>'+AIDES.map(([k,t,d])=>'<button class="choixaide" role="radio" data-aide="'+k+'" aria-checked="'+(k===aide)+'">'+t+'<small>'+d+'</small></button>').join('')+'<button class="rond vert" id="fermer" aria-label="Fermer">✓</button></div>';
+  app.querySelectorAll('.choixaide').forEach(b=>b.onclick=()=>{ aide=b.dataset.aide; maitrise=0; explique=false; pop(); app.querySelectorAll('.choixaide').forEach(x=>x.setAttribute('aria-checked',x===b)) });
+  $('#fermer').onclick=()=>aller(4);
+}
+function boutonAdulte(){
+  const place=app.querySelector('.bas span:last-child');
+  place.innerHTML='<span class="adulte"><button class="rond" id="adulte" aria-label="Espace adulte, appui long"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>appui long</span>';
+  const b=$('#adulte'); let t=null;
+  const stop=()=>{ if(t){ clearTimeout(t); t=null; dire('Pour les grands : appuie longtemps.') } };
+  b.onpointerdown=()=>{ t=setTimeout(()=>{ t=null; reglages() },1200) };
+  b.onpointerup=stop; b.onpointerleave=stop; b.oncontextmenu=e=>e.preventDefault();
+}
 function accueil(){
   app.innerHTML='<div class="bois bulle" id="bulle"></div><div class="rangee">'+[['a','Lire'],['1','Compter'],['✏️','Écrire']].map(([i,t])=>'<button class="bois carte'+(t==='Compter'?' appel':'')+'" data-t="'+t+'"><big>'+i+'</big>'+t+'</button>').join('')+'</div><div class="ressort"></div>'+perso('montre','38%');
-  barreRetour(2);
+  barreRetour(2); boutonAdulte();
   dire('J’ai faim ! On compte mes mangues ?');
   app.querySelectorAll('.carte').forEach(c=>c.onclick=()=>{
     if(c.dataset.t!=='Compter'){ pop(); dire('Bientôt ! Aujourd’hui, on compte.'); return }
@@ -256,7 +280,11 @@ function mission(g){
   $('#quitter').onclick=()=>aller(4); const complet=d.t==='donne'?d.dit+' Touche-les. Quand tu as fini, touche le bouton vert !':d.dit;
   $('#redire').onclick=()=>dire(complet);
   const jeu=$('#jeu'), ici=()=>g===gen;
-  dire(d.t==='donne'&&maitrise===0?complet:d.dit);
+  const premiere=!explique; if(d.t==='donne') explique=true;
+  /* niveau d'aide : 0 = tout montrer, 1 = rappel si hésitation, 2 = main tardive, 3 = rien. Le nombre demandé est toujours dit. */
+  const niveau=()=>aide==='toujours'?0:aide==='une'?(premiere?0:3):Math.min(maitrise,2);
+  dire(d.t==='donne'&&niveau()===0?complet:d.dit);
+  if(aide==='toujours'&&d.t!=='donne'){ let t; const relance=()=>{ clearTimeout(t); t=setTimeout(()=>{ if(g===gen&&!fini) dire(d.dit) },7000) }; $('#jeu').addEventListener('pointerdown',relance); relance() }
   const sansDoigt=()=>app.querySelectorAll('.doigt').forEach(x=>x.remove());
   function doigt(el){ sansDoigt(); const r=el.getBoundingClientRect(), z=app.getBoundingClientRect(), h=document.createElement('span'); h.className='doigt'; h.textContent='👆';
     h.style.cssText='left:'+(r.left-z.left+r.width/2-23)+'px;top:'+(r.top-z.top+r.height-16)+'px'; app.appendChild(h) }
@@ -294,8 +322,10 @@ function mission(g){
       calme(); valider.classList.toggle('appel',panier.children.length>0);
       if(!panier.children.length) return;
       const apres=(ms,f)=>minuteurs.push(setTimeout(()=>{ if(ici()&&!fini) f() },ms));
-      if(maitrise===0) apres(2500,()=>doigt(valider));
-      apres(maitrise<2?6000:8000,()=>{ doigt(valider); if(maitrise<2) dire(rappel()) });
+      const n=niveau(); if(n===3) return;
+      if(n===0) apres(2500,()=>doigt(valider));
+      if(aide==='une') return;
+      apres(n<2?6000:8000,()=>{ doigt(valider); if(n<2) dire(rappel()) });
     }
     jeu.querySelectorAll('.mangue').forEach(m=>m.onclick=()=>{ if(fini) return; sansDoigt(); eteindre(); const la=m.parentElement===arbre; (la?panier:arbre).appendChild(m); pop(); const k=panier.children.length; if(k) dire(MOTS[k],true); attends() });
     $('#vider').onclick=()=>{ if(fini) return; sansDoigt(); eteindre(); [...panier.children].forEach(m=>arbre.appendChild(m)); pop(); attends(); dire('On recommence ! '+d.dit) };
@@ -306,7 +336,7 @@ function mission(g){
       doigt(ou[ou.length-1]);
       if(fautes>1) ou.slice(0,Math.abs(k-d.n)).forEach(m=>m.classList.add('indice'));
     };
-    if(maitrise===0) doigt(arbre.children[0]);
+    if(niveau()===0) doigt(arbre.children[0]);
   }else{
     jeu.innerHTML='<div class="rangee">'+d.n.map(n=>'<button class="bois tas2" data-v="'+n+'" aria-label="tas">'+('<span class="mangue">'+MANGUE+'</span>').repeat(n)+'</button>').join('')+'</div>';
     const max=Math.max(...d.n);
