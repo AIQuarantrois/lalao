@@ -7,6 +7,7 @@ Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminan
 - Ajouts : panier avec reprise et vidage, retour, bouton vert dont l'aide s'efface, espace adulte (appui long) avec trois réglages (automatique, toujours, une seule fois).
 - Transitions parlées à chaque changement d'écran et après chaque réussite (`DIT` dans la maquette : 28 moments, 118 phrases, à enregistrer un jour avec une vraie voix). Poussé sur la branche.
 - Retours appliqués (local, non poussé) : moins de « moi », plus de « touche », « le plus de mangues », panier en osier dessiné, relances sans geste (deux au plus), triangle ▶ recentré ; 136 phrases.
+- Proposition de banque de mots dans docs/MOTS.md, **à valider** : le lot 1 (8 fruits, 8 animaux) utilise des planches déjà décrites dans art/sheets.json.
 - Idées à cadrer : banque de mots (fruits et animaux de Madagascar) pour des jeux écouter/lire/écrire, progression syllabique inspirée de la méthode Boscher (sans en copier le contenu).
 - À valider par le responsable avant tout code dans le jeu. Voix de l'appareil, mangues dessinées dans la maquette (provisoires).
 
