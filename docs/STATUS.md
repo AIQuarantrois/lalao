@@ -5,7 +5,7 @@ Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminan
 ## 2026-12-17 (Claude, session locale) — branche `etape-1-socle-moteur`
 Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus vide).
 - Fait sur la branche : tranches d'âge (2-4, 5-7, 8-10) et choix du compagnon; accueil, écran de jeu et style bois; Lémy (3 poses) et décor intégrés en WebP; `tools/decoupe.js` (découpe des images); `docs/FICHE.md` (v0.1, à valider). Cache `lalao-v15`.
-- Fait aujourd'hui : `origin/main` fusionné dans la branche, en local. **Rien n'est poussé.**
+- Fait aujourd'hui : `origin/main` fusionné dans la branche, puis branche poussée sur GitHub (`main` inchangé).
 - Partiel : les 2-4 ans n'ont que Compter 1 à 3; les autres compagnons sont des dessins provisoires.
 - Reste (phase 1) : jetons de design, découpage en modules, contenu en fichiers de données, banc de perf. Aucun test automatisé.
 - Non vérifié : jeu non relancé après la fusion, performance jamais mesurée dans ce journal, validation des planches de Lémy non consignée.
