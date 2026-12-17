@@ -1,4 +1,6 @@
-# Banque de mots — proposition à valider
+# Banque de mots
+
+**Lot 1 validé par le responsable le 2026-12-17.** Le reste est une proposition.
 
 Un mot = une image, un nom FR avec son article, un nom EN, des syllabes, des sons enregistrés. La même banque sert à tous les jeux.
 
