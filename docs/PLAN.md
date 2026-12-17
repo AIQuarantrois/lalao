@@ -3,13 +3,14 @@
 Dernière mise à jour : 2026-12-17. Tout agent (Claude, Codex) lit ce fichier et `docs/STATUS.md` avant d'agir.
 
 ## 1. Mission
-Application d'apprentissage de la lecture, de l'écriture et du calcul pour enfants de **2 à 10 ans**, capable de rivaliser avec les meilleures apps du domaine (Khan Academy Kids, GraphoGame, Teach Your Monster to Read, Duolingo ABC) en UI, UX, pédagogie et performance. Projet à but non lucratif, budget minimal, hors ligne, sans compte, sans donnée envoyée.
+Application d'apprentissage de la lecture, de l'écriture et du calcul pour enfants de **2 à 10 ans**, capable de rivaliser avec les meilleures apps du domaine (Khan Academy Kids, GraphoGame, Teach Your Monster to Read, Duolingo ABC) en UI, UX, pédagogie et performance. Projet à but non lucratif, budget minimal, **hors ligne ET en ligne** (PWA offline-first : tout fonctionne sans réseau; le réseau ne sert qu'aux mises à jour et à des fonctions optionnelles), sans compte, sans donnée d'enfant envoyée.
 
 ## 2. Décisions prises (ne pas les rediscuter sans raison)
-- **Langues** : français et anglais d'abord. Le malgache s'ouvre après validation (`LANGS.mg.enabled:true`).
+- **Langues** : trois langues (français, anglais, malgache). Le malgache est préparé dans le code mais reste **caché** tant que le français et l'anglais ne sont pas validés (`LANGS.mg.enabled:true` pour l'ouvrir).
+- **En ligne** : toute fonction réseau est optionnelle, ne transmet aucune donnée d'enfant et n'est jamais nécessaire pour jouer.
 - **Âges** : trois parcours construits ensemble sur un moteur commun : 2-4 (sons, formes, quantités ≤ 5, motricité fine, tout en images et en voix), 5-7 (lecture de syllabes/mots simples, écriture de lettres/chiffres, calcul ≤ 20), 8-10 (lecture fluide, orthographe, phrases, additions/soustractions/tables, problèmes simples).
 - **Engagement** : « irrésistible mais qui s'arrête ». Interdits : série à ne pas perdre, notification de rappel, coffre aléatoire conditionnel, tristesse du compagnon en cas d'absence, pub, achat, compte. Fin de session douce après 6-8 min.
-- **Compagnons** (l'enfant en choisit un au début, modifiable) : Lémy (lémurien), Caméo (caméléon), Zébo (zébu). Trois stades de croissance (bébé, enfant, adulte) liés à la maîtrise, pas au temps. 5 états : repos, fête, encouragement, salut, dodo.
+- **Compagnons** (l'enfant en choisit un au début, modifiable) : Lémy (lémurien), Caméo (caméléon), Zébo (zébu), Fosy (fosa, dessiné mignon et jamais menaçant), Kely (tortue radiée). Noms provisoires. La tortue n'a pas de bras : les poses sont adaptées (pattes avant levées, tête rentrée pour dormir). Trois stades de croissance (bébé, enfant, adulte) liés à la maîtrise, pas au temps. 5 états : repos, fête, encouragement, salut, dodo.
 - **Mondes** : 4 décors malgaches (allée des baobabs, rizières, plage, hauts plateaux), débloqués par étapes de maîtrise.
 - **Collection** : environ 150 objets (12 par planche), en cadeau de fin de session.
 - **Illustrations** : style kawaii plat, contours doux vert-brun (#17382C), fond magenta #FF00FF à retirer. Générées avec Codex (gpt-image) depuis `art/sheets.json`; pas d'API payante. Canva ne sert qu'aux essais.
@@ -47,10 +48,18 @@ Règles de coordination : une seule session écrit à la fois dans le dossier; c
 Principe : **livrer en tranches verticales** (un jeu complet de bout en bout, puis élargir), jamais 27 planches et 3 parcours à moitié finis.
 
 ## 6. Risques (par gravité)
-1. **Volume** : 3 tranches d'âge × 2 langues × ~150 objets × 9 poses × voix. Atténuation : moteur commun, contenu en données, jalons jouables à chaque phase.
+1. **Volume** : 3 tranches d'âge × 2 langues × 5 personnages × 3 stades × 6 poses × ~150 objets × voix. Atténuation : moteur commun, contenu en données, jalons jouables à chaque phase.
 2. **Aucune validation par des enfants** : « classe mondiale » est invérifiable sans test. Atténuation : protocole de test dès la tranche verticale.
 3. **Voix humaines absentes** : le jeu de lecture dépend du son. Atténuation : mode guidé prêt; Piper provisoire.
 4. **Cohérence visuelle** de la génération d'images entre poses et stades. Atténuation : une conversation par personnage, planches de 6 poses, contrôle humain avant intégration.
 
 ## 7. Mesures de succès (locales, sans envoi de données)
 Première réussite < 30 s; session terminée > 80 % du temps; progression par son visible dans l'espace parents; test avant/après sur quelques enfants; retour parental qualitatif.
+
+## 8. Niveaux d'effort recommandés
+| Tâche | Acteur | Effort |
+|---|---|---|
+| Génération des planches (prompts fixes) | Codex | faible à moyen |
+| Architecture, moteur, pédagogie, adaptatif | Claude | élevé |
+| Intégration d'images, tests, corrections ponctuelles | Claude | moyen |
+| Relectures de contenu, petites retouches | Claude / Codex | faible |
