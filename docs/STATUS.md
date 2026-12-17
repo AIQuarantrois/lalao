@@ -3,7 +3,7 @@
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
 ## 2026-12-17 (Claude, session locale) — « Compter » vivant (étape 1)
-- Fait : le compagnon se présente, donne la consigne à voix haute, félicite, fait recommencer (4 variantes par moment, `PHRASES` dans `index.html`, FR et EN); mouvements; Lémy salue (`img/lemy-wave.webp`); le nombre n'est plus dit avant la réponse; le « Bravo » ne cache plus les cartes. Cache `lalao-v16`. **Local, non poussé.**
+- Fait : le compagnon se présente, donne la consigne à voix haute, félicite, fait recommencer (4 variantes par moment, `PHRASES` dans `index.html`, FR et EN); mouvements; Lémy salue (`img/lemy-wave.webp`); le nombre n'est plus dit avant la réponse; le « Bravo » ne cache plus les cartes. Cache `lalao-v16`. Poussé sur la branche (`main` inchangé).
 - Voix : synthèse de l'appareil, provisoire (vraies voix à l'étape 4).
 - Vérifié (navigateur, voix remplacée par un journal) : parties complètes FR et EN; 3 tailles d'écran; une partie de Lire.
 - Non vérifié : rendu réel de la voix sur téléphone, essai avec un enfant.
