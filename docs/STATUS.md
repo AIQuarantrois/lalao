@@ -2,6 +2,16 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-17 (Claude, session locale) — branche `etape-1-socle-moteur`
+Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus vide).
+- Fait sur la branche : tranches d'âge (2-4, 5-7, 8-10) et choix du compagnon; accueil, écran de jeu et style bois; Lémy (3 poses) et décor intégrés en WebP; `tools/decoupe.js` (découpe des images); `docs/FICHE.md` (v0.1, à valider). Cache `lalao-v15`.
+- Fait aujourd'hui : `origin/main` fusionné dans la branche, en local. **Rien n'est poussé.**
+- Partiel : les 2-4 ans n'ont que Compter 1 à 3; les autres compagnons sont des dessins provisoires.
+- Reste (phase 1) : jetons de design, découpage en modules, contenu en fichiers de données, banc de perf. Aucun test automatisé.
+- Non vérifié : jeu non relancé après la fusion, performance jamais mesurée dans ce journal, validation des planches de Lémy non consignée.
+- Attention : `assets-src/` (7 PNG, 14 Mo) et `maquette/style-bois.html` sont **hors Git**, donc absents de GitHub.
+- À corriger : `README.md` annonce 5-6 ans, le plan 2-10 ans.
+
 ## 2026-12-17 (Claude, session cloud) — mise à jour
 - Ajout de Fosy (fosa) et Kely (tortue) : 33 planches dans `art/sheets.json`. Langues : 3, malgache caché. App offline + online (optionnel).
 
