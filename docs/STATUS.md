@@ -8,7 +8,9 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Fait aujourd'hui : `origin/main` fusionné dans la branche, puis branche poussée sur GitHub (`main` inchangé).
 - Partiel : les 2-4 ans n'ont que Compter 1 à 3; les autres compagnons sont des dessins provisoires.
 - Reste (phase 1) : jetons de design, découpage en modules, contenu en fichiers de données, banc de perf. Aucun test automatisé.
-- Non vérifié : jeu non relancé après la fusion, performance jamais mesurée dans ce journal, validation des planches de Lémy non consignée.
+- Vérifié (copie fraîche de GitHub, navigateur 375x812, gestes simulés) : une partie complète de Lire, Compter et Écrire en français, 5-7 ans, sans erreur JS; rechargement hors ligne; `tools/decoupe.js` redonne les mêmes images.
+- Constaté : seuls 3 compagnons sur 5 sont proposés (Fosy et Kely absents).
+- Non vérifié : téléphone réel, son à l'oreille, anglais, 2-4 et 8-10 ans, espace adulte, performance, validation des planches de Lémy non consignée.
 - `assets-src/` (7 PNG, 14 Mo) est maintenant dans Git. Revoir ce stockage avant les 33 planches (poids du dépôt, mise en ligne par Vercel si fusion dans `main`).
 - Attention : `maquette/style-bois.html` est **hors Git**, donc absent de GitHub.
 - À corriger : `README.md` annonce 5-6 ans, le plan 2-10 ans.
