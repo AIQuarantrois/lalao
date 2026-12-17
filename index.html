@@ -94,7 +94,7 @@ body.play #app{min-height:100%}
 .game .icon:active,.end .icon:active,.again:active,.ear:active{transform:scale(.94);box-shadow:none}
 .prog{flex:1;height:30px;padding:4px;border:3px solid var(--trait);border-radius:20px;background:linear-gradient(#fdeec2,#fdeec2) content-box,repeating-linear-gradient(100deg,#f0a12a 0 18px,#d27d17 18px 22px,#f0a12a 22px 37px) border-box}
 .prog i{display:block;height:100%;border-radius:12px;background:#4caf3d;box-shadow:inset 0 4px 0 #ffffff59;transition:width .4s}
-.prompt{display:flex;align-items:center;gap:8px}
+.prompt{display:flex;align-items:center;gap:8px;position:relative}
 .mate{flex:none;width:clamp(96px,30vw,140px);height:clamp(110px,19vh,170px);display:flex;justify-content:center;align-items:flex-end}
 .mate img,.mate svg{max-width:100%;max-height:100%;width:auto;height:auto}
 .mate svg{width:100%;height:100%}
@@ -104,14 +104,27 @@ body.play #app{min-height:100%}
 .ear svg{width:54%;height:auto}
 .ear.pulse{animation:pulse .5s ease}
 @keyframes pulse{50%{transform:scale(1.07)}}
-.praise{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));--ep:22px;color:#2f7d1c;font-size:38px;font-weight:700;text-align:center;padding:2px;animation:up .25s ease-out}
-@keyframes up{from{transform:translateY(130%)}}
+/* Le bravo prend la place de la bulle : il ne cache jamais les réponses. */
+.praise{position:absolute;left:calc(clamp(96px,30vw,140px) + 8px);right:0;top:50%;translate:0 -50%;z-index:1;--ep:22px;color:#2f7d1c;font-size:38px;font-weight:700;text-align:center;padding:2px;animation:pop .25s ease-out}
+@keyframes pop{from{scale:.5;opacity:0}}
+/* Compagnon vivant : il respire doucement, et bouge plus quand il parle. */
+.game.compter .mate img,.game.compter .mate svg{animation:souffle 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes souffle{50%{scale:1.035}}
+.mate.salue{animation:balance .6s ease-in-out 3}
+.mate.montre{animation:hoche .7s ease-in-out 3}
+.mate.fete{animation:saut .55s ease-out 3}
+.mate.doute{animation:balance .8s ease-in-out}
+@keyframes balance{25%{rotate:-7deg}75%{rotate:7deg}}
+@keyframes hoche{50%{translate:0 -8px}}
+@keyframes saut{40%{translate:0 -20px;scale:1.08}}
+.fc.appel::after{animation:pulse .9s ease 3}
+.end .mate{height:130px}
 .frame{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;max-width:340px;margin:0 auto}
 .fc{aspect-ratio:1;border-radius:50%;border:3px dashed #c99a5b;background:transparent;display:grid;place-items:center;padding:0}
 .fc.fill{cursor:pointer;border:0}
 .fc.fill::after{content:"";width:86%;aspect-ratio:1;border-radius:50%;background:var(--gold);border:3px solid var(--trait);box-shadow:inset 0 4px 0 #ffffff80;display:grid;place-items:center}
 .fc.on::after{content:attr(data-n);background:var(--red);color:#fff;font-weight:700;font-size:clamp(18px,6vw,26px);line-height:1}
-.tiles{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;align-content:center;padding-bottom:12vh}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;align-content:center;width:100%;max-width:min(100%,64vh);margin:0 auto;padding-bottom:4vh}
 .tile{aspect-ratio:320/380;border:0;background:url(img/ui-carte.webp) center/100% 100%;color:var(--brun);font-weight:700;font-size:clamp(46px,16vw,92px);line-height:1;display:grid;place-items:center;padding:0;transition:transform .08s}
 .tile:active{transform:scale(.95)}
 .tile.right{color:#2f7d1c;filter:drop-shadow(0 0 12px #3fbf2f) drop-shadow(0 0 4px #3fbf2f);translate:0 -10px}
@@ -231,6 +244,29 @@ function build(){
 }
 
 const SESSION_LEN=10, MASTERY_MIN=3, MASTERY_ACC=0.8;
+
+/* Ce que dit le compagnon, plusieurs variantes par moment. {nom} = son prénom.
+   Voix de l'appareil pour l'instant ; les vraies voix viendront les remplacer. */
+const PHRASES={
+  fr:{
+    hello:['Salut ! Moi, c’est {nom}. On joue ?','Coucou ! C’est {nom}. Tu viens compter avec moi ?','Bonjour ! Je suis {nom}. On y va ?','Te voilà ! {nom} veut jouer avec toi !'],
+    ask:['Touche les ronds et compte avec moi !','Compte les ronds, puis touche le bon nombre.','Combien de ronds ? Touche-les un par un.','À toi ! Compte les ronds.'],
+    next:['Et là, combien ?','Combien, cette fois ?','Regarde bien. Combien ?','On compte encore !'],
+    praise:['Youpi !','Bravo, champion !','Tu as trouvé !','Super !'],
+    retry:['Presque ! Essaie encore.','Oups ! On recompte ensemble ?','Pas tout à fait. Touche les ronds.','Encore un essai, tu vas y arriver !'],
+    help:['Regarde, c’est celui qui brille.','Je t’aide : touche celui qui brille.','Le voilà, il brille !','Suis la lumière !'],
+    end:['Tu as fini ! Bravo !','Quelle belle partie !','Merci d’avoir joué avec moi !','Fini ! Bravo à toi !']
+  },
+  en:{
+    hello:['Hi! I’m {nom}. Shall we play?','Hello! It’s {nom}. Come and count with me!','Hey there! I’m {nom}. Ready?','There you are! {nom} wants to play!'],
+    ask:['Touch the dots and count with me!','Count the dots, then touch the right number.','How many dots? Touch them one by one.','Your turn! Count the dots.'],
+    next:['And now, how many?','How many this time?','Look closely. How many?','Let’s count again!'],
+    praise:['Yay!','Well done, champion!','You found it!','Super!'],
+    retry:['Almost! Try again.','Oops! Shall we count together?','Not quite. Touch the dots.','One more try, you can do it!'],
+    help:['Look, it’s the shiny one.','Let me help: touch the shiny one.','There it is, shining!','Follow the light!'],
+    end:['All done! Well done!','What a great game!','Thanks for playing with me!','Finished! Good for you!']
+  }
+};
 
 /* ---------- Moteur commun : tranches d'âge ---------- */
 /* Chaque activité déclare ses tranches et le nombre d'étapes ouvertes à chacune. Une tranche absente = activité masquée.
@@ -400,6 +436,16 @@ function play(id){
     if(it&&it.spk) speakTts(it.spk).then(ok=>ok?res():tone(id).then(res)); else tone(id).then(res);
   });
 }
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const lastSaid={};
+/* Dit une phrase du compagnon, jamais la même variante deux fois de suite. */
+function say(m){
+  const l=(PHRASES[LANG]||PHRASES.fr)[m]; let i;
+  do{i=Math.floor(Math.random()*l.length)}while(l.length>1&&i===lastSaid[m]);
+  lastSaid[m]=i;
+  return speakTts(l[i].replace('{nom}',PETS[P.pet]||PETS.lemur));
+}
 function voiceInfo(){
   if(!hasTts()) return "Aucune synthèse vocale sur cet appareil : des bips de test seront utilisés.";
   const n=voicesFor(LANG).length;
@@ -509,9 +555,31 @@ function setLang(l){
 }
 const LOOK={lire:['red','a'],compter:['leaf','1'],ecrire:['blue',ico.pencil]};
 /* Compagnons dont la planche est découpée ; les autres gardent leur dessin provisoire. */
-const ART={lemur:{idle:'img/lemy.webp',cheer:'img/lemy-cheer.webp',oops:'img/lemy-oops.webp'}};
+const ART={lemur:{idle:'img/lemy.webp',cheer:'img/lemy-cheer.webp',oops:'img/lemy-oops.webp',wave:'img/lemy-wave.webp',point:'img/lemy-oops.webp'}};
 const petHtml=(k,mood='idle')=>ART[k]?`<img src="${ART[k][mood]}" alt="">`:creature(k,mood);
 const mood=m=>{const e=$('#mate'); if(e) e.innerHTML=petHtml(P.pet,m)};
+const anim=c=>{const e=$('#mate'); if(!e) return; e.classList.remove('salue','montre','fete','doute'); void e.offsetWidth; e.classList.add(c)};
+
+/* ---------- Compter : le compagnon mène le jeu ---------- */
+let greeted=false;
+/* Consigne à voix haute. Elle ne dit jamais le nombre à trouver. S'arrête dès que l'enfant agit. */
+function presente(session,target){
+  const libre=()=>view==='game'&&S===session&&S.target===target&&!S.lock&&!S.counted&&!S.wrongs;
+  if(!libre()) return;
+  const first=S.n===0, hi=first&&!greeted; if(first) greeted=true;
+  if(hi){mood('wave'); anim('salue')}
+  (hi?say('hello'):Promise.resolve()).then(()=>{ if(!libre()) return; mood('point'); anim('montre'); return say(first?'ask':'next') })
+    .then(()=>{ if(libre()) mood('idle') });
+}
+/* Démonstration des premiers tours : ce sont les ronds qui appellent, pas la bonne réponse. */
+function appelRonds(){ if(view==='game'&&!S.lock&&!S.counted) document.querySelectorAll('.fc.fill').forEach(b=>b.classList.add('appel')) }
+/* Bonne réponse : le nombre, puis les félicitations, puis le tour suivant une fois la phrase finie. */
+function fete(session,target){
+  const ici=()=>view==='game'&&S===session&&S.target===target;
+  hush(); anim('fete');
+  const dit=wait(380).then(()=>ici()&&play(target.id)).then(()=>ici()&&say('praise'));
+  Promise.all([wait(1700),Promise.race([dit,wait(6000)])]).then(()=>{ if(ici()) nextRound() });
+}
 /* Un point par étape : plein = réussie, clair = ouverte, vide = à venir. */
 function stepsHtml(t){
   const un=unlocked(t);
@@ -563,10 +631,11 @@ function nextRound(){
   if(S.n>=S.len) return show('end');
   const {target,pool}=pickTarget(S.track);
   const distr=shuffle(pool.filter(i=>i!==target)).slice(0,2);
-  S.target=target; S.last=target.id; S.missed=false; S.lock=false; S.counted=0; S.options=shuffle([target,...distr]);
+  S.target=target; S.last=target.id; S.missed=false; S.wrongs=0; S.lock=false; S.counted=0; S.options=shuffle([target,...distr]);
   show('game');
-  setTimeout(()=>{if(view==='game'&&S.target===target) play(target.id)},350);
-  if(P.rounds<2) S.timer=setTimeout(hintTile,2200); /* démonstration pour les tout premiers tours */
+  const session=S, compte=S.track==='compter';
+  setTimeout(()=>{ if(compte) presente(session,target); else if(view==='game'&&S.target===target) play(target.id) },350);
+  if(P.rounds<2) S.timer=setTimeout(compte?appelRonds:hintTile,2200); /* démonstration pour les tout premiers tours */
 }
 function progHtml(){return `<i style="width:${Math.round(100*S.n/S.len)}%"></i>`}
 function renderGame(){
@@ -578,12 +647,13 @@ function renderGame(){
     ${frame}
     <div class="tiles">${S.options.map(o=>`<button class="tile" data-id="${o.id}">${o.text}</button>`).join('')}</div>
   </section>`;
-  $('#back').onclick=()=>{clearTimeout(S.timer);show('home')};
-  $('#ear').onclick=()=>{const e=$('#ear');e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');play(S.target.id)};
+  $('#back').onclick=()=>{clearTimeout(S.timer);hush();show('home')};
+  $('#ear').onclick=()=>{const e=$('#ear');e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');
+    if(S.track==='compter'){ if(!S.lock){mood('point');anim('montre');say('ask')} } else play(S.target.id)};
   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>choose(b));
   document.querySelectorAll('.fc.fill').forEach(b=>b.onclick=()=>{ /* compter en touchant chaque objet, à voix haute */
     if(b.classList.contains('on')||S.lock) return;
-    S.counted++; b.classList.add('on'); b.dataset.n=S.counted; play(LANG+'/n'+S.counted);
+    hush(); S.counted++; b.classList.add('on'); b.dataset.n=S.counted; play(LANG+'/n'+S.counted);
   });
 }
 function choose(btn){
@@ -596,26 +666,36 @@ function choose(btn){
     if(!S.missed){rec(target.id,true);S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
     P.rounds++; save();
     S.n++; $('#prog').innerHTML=progHtml();
-    mood('cheer'); $('.game').insertAdjacentHTML('beforeend',`<div class="praise" role="status">${U('bravo')}</div>`);
+    mood('cheer'); $('.prompt').insertAdjacentHTML('beforeend',`<div class="bois praise" role="status">${U('bravo')}</div>`);
+    const session=S;
+    if(S.track==='compter') return fete(session,target);
     setTimeout(()=>{if(view==='game'&&S.target===target) play(target.id)},380); /* on réentend le son avec la bonne réponse */
-    const session=S; setTimeout(()=>{if(view==='game'&&S===session) nextRound()},1700); /* rien si l'enfant a quitté entre-temps */
+    setTimeout(()=>{if(view==='game'&&S===session) nextRound()},1700); /* rien si l'enfant a quitté entre-temps */
   }else{
     if(!S.missed){S.missed=true;rec(target.id,false)}
     btn.classList.add('wrong'); btn.disabled=true;
     mood('oops'); setTimeout(()=>{if(S.target===target&&!S.lock) mood('idle')},1400);
+    clearTimeout(S.timer);
+    if(S.track==='compter'){ /* 1re erreur : on recompte. 2e : on montre la réponse. */
+      S.wrongs++; hush(); anim('doute'); say(S.wrongs<2?'retry':'help');
+      if(S.wrongs>1) S.timer=setTimeout(hintTile,1400);
+      return;
+    }
     setTimeout(()=>play(target.id),450);
-    clearTimeout(S.timer); S.timer=setTimeout(hintTile,1400); /* indice après une erreur */
+    S.timer=setTimeout(hintTile,1400); /* indice après une erreur */
   }
 }
 function end(){
   const t=S.track, fresh=ITEMS.filter(i=>i.track===t&&mastered(i.id)&&!S.m0.has(i.id));
   app.innerHTML=`<section class="end ${t}">
+    ${t==='compter'?'<div class="mate fete" id="mate">'+petHtml(P.pet,'cheer')+'</div>':''}
     <h1>${U('bravo')}</h1>
     <div class="stars" aria-label="${S.stars} étoiles">${Array.from({length:S.stars},()=>ico.star).join('')}</div>
     ${fresh.length?`<div class="fresh">${U('new')}<div class="mrow">${fresh.map(i=>`<span class="mc done">${i.text}</span>`).join('')}</div></div>`:''}
     <div class="row"><button class="icon" id="h" aria-label="${U('home')}">${ico.home}</button><button class="again" id="again" aria-label="${U('again')}">${ico.play}</button></div>
   </section>`;
-  $('#h').onclick=()=>show('home'); $('#again').onclick=()=>{ctx();startSession(t)};
+  $('#h').onclick=()=>{hush();show('home')}; $('#again').onclick=()=>{hush();ctx();startSession(t)};
+  if(t==='compter') say('end');
 }
 
 /* ---------- Écrire : regarder, tracer, copier ---------- */

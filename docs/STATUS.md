@@ -2,6 +2,13 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-17 (Claude, session locale) — « Compter » vivant (étape 1)
+- Fait : le compagnon se présente, donne la consigne à voix haute, félicite, fait recommencer (4 variantes par moment, `PHRASES` dans `index.html`, FR et EN); mouvements; Lémy salue (`img/lemy-wave.webp`); le nombre n'est plus dit avant la réponse; le « Bravo » ne cache plus les cartes. Cache `lalao-v16`. **Local, non poussé.**
+- Voix : synthèse de l'appareil, provisoire (vraies voix à l'étape 4).
+- Vérifié (navigateur, voix remplacée par un journal) : parties complètes FR et EN; 3 tailles d'écran; une partie de Lire.
+- Non vérifié : rendu réel de la voix sur téléphone, essai avec un enfant.
+- Suite : pause « fatigué ? », musique, vraies voix, essai avec un enfant, puis Lire et Écrire.
+
 ## 2026-12-17 (Claude, session locale) — branche `etape-1-socle-moteur`
 Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus vide).
 - Fait sur la branche : tranches d'âge (2-4, 5-7, 8-10) et choix du compagnon; accueil, écran de jeu et style bois; Lémy (3 poses) et décor intégrés en WebP; `tools/decoupe.js` (découpe des images); `docs/FICHE.md` (v0.1, à valider). Cache `lalao-v15`.

@@ -9,7 +9,8 @@ const JOBS=[
   {src:'monde-foret-v3.png',out:'monde-foret-flou.webp',width:360,q:0.6,blur:2}, /* derrière les jeux */
   {src:'perso-lemy-1.png',out:'lemy.webp',cell:[0,0],height:420,q:0.85},  /* case 1 : debout */
   {src:'perso-lemy-1.png',out:'lemy-cheer.webp',cell:[1,0],height:420,q:0.85}, /* case 2 : bravo */
-  {src:'perso-lemy-1.png',out:'lemy-oops.webp',cell:[2,0],height:420,q:0.85}   /* case 3 : essaie encore */
+  {src:'perso-lemy-1.png',out:'lemy-oops.webp',cell:[2,0],height:420,q:0.85}   /* case 3 : essaie encore, explique */
+  ,{src:'perso-lemy-1.png',out:'lemy-wave.webp',cell:[0,1],height:420,q:0.85}  /* case 4 : salut */
   ,{src:'ui-bois-v1.png',out:'ui-carte.webp',rect:[20,100,720,820],width:320,q:0.85}
   ,{src:'ui-bois-v1.png',out:'ui-bulle.webp',rect:[745,75,765,390],width:520,q:0.85}
   ,{src:'ui-bois-v1.png',out:'ui-bouton.webp',rect:[890,480,490,495],width:220,q:0.85}
