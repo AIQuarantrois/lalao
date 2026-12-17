@@ -5,6 +5,7 @@ Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminan
 ## 2026-12-17 (Claude, session locale) — maquette du parcours
 - Fait : `maquette/parcours.html` (8 écrans cliquables : titre ▶, présentation, choix de l'ami, âge confié à l'adulte, accueil, mission « les mangues de Lémy » en 5 défis, cadeau, au revoir). Le jeu n'est pas modifié. Poussée sur la branche.
 - Ajouts : panier avec reprise et vidage, retour, bouton vert dont l'aide s'efface, espace adulte (appui long) avec trois réglages (automatique, toujours, une seule fois).
+- Transitions parlées à chaque changement d'écran et après chaque réussite (`DIT` dans la maquette : 28 moments, 118 phrases, à enregistrer un jour avec une vraie voix). Cette dernière version est locale, non poussée.
 - À valider par le responsable avant tout code dans le jeu. Voix de l'appareil, mangues dessinées dans la maquette (provisoires).
 
 ## 2026-12-17 (Claude, session locale) — « Compter » vivant (étape 1)
