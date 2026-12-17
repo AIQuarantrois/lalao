@@ -9,7 +9,8 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Partiel : les 2-4 ans n'ont que Compter 1 à 3; les autres compagnons sont des dessins provisoires.
 - Reste (phase 1) : jetons de design, découpage en modules, contenu en fichiers de données, banc de perf. Aucun test automatisé.
 - Non vérifié : jeu non relancé après la fusion, performance jamais mesurée dans ce journal, validation des planches de Lémy non consignée.
-- Attention : `assets-src/` (7 PNG, 14 Mo) et `maquette/style-bois.html` sont **hors Git**, donc absents de GitHub.
+- `assets-src/` (7 PNG, 14 Mo) est maintenant dans Git. Revoir ce stockage avant les 33 planches (poids du dépôt, mise en ligne par Vercel si fusion dans `main`).
+- Attention : `maquette/style-bois.html` est **hors Git**, donc absent de GitHub.
 - À corriger : `README.md` annonce 5-6 ans, le plan 2-10 ans.
 
 ## 2026-12-17 (Claude, session cloud) — mise à jour
