@@ -38,7 +38,14 @@ h1{font-size:52px;padding:0 24px;margin-top:12px}
 .panier{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#8a5a2b;border:3px solid #3d1c05;border-radius:10px 10px 24px 24px;padding:5px 8px;height:56px}
 .panier i{border:2px dashed #f0d3a4;border-radius:50%;display:grid;place-items:center}
 .panier i.plein{border:0}
-.panier svg{width:100%;height:40px}
+.panier svg,.panier img{width:100%;height:40px;object-fit:contain}
+.quatre{display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+.quatre .carte{width:100%;min-height:96px}
+.quatre .carte img{height:46px;width:auto}
+.fruits{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-items:center;width:100%}
+.fruit{width:100%;max-width:170px;display:grid;place-items:center}
+.fruit img{width:100%;height:clamp(84px,15vh,128px);object-fit:contain}
+.fruits .fruit:last-child:nth-child(odd){grid-column:1/-1}
 .scene{display:flex;align-items:center;gap:8px;width:100%}
 .scene .ami{height:clamp(96px,18vh,140px);width:104px}
 .scene .bulle{flex:1;min-width:0;min-height:104px;font-size:clamp(15px,4.2vw,19px)}
@@ -175,15 +182,21 @@ const DIT={
   pres3:['Tu viens jouer ?','On joue ensemble ?','Tu veux jouer ?'],
   rSuite:['On joue ensemble ? Appuie sur le bouton vert !','Prêt ? Le bouton vert !','On y va ? Appuie sur le vert !'],
   rVert:['Appuie sur le bouton vert !','Le bouton vert, et on part !','C’est bon ? Le bouton vert !'],
-  rAccueil:['Appuie sur la carte qui bouge !','Pour compter, la carte du milieu !','On y va ? La carte qui bouge !'],
+  rAccueil:['Appuie sur une carte qui bouge !','Choisis un jeu !','On y va ? Appuie sur une carte !'],
+  departF:['Voici des fruits de Madagascar !','Regarde ces bons fruits !','Ouvre bien les yeux !'],
+  lienF:['Et maintenant…','Ensuite…','Allez, on continue !','À toi encore !','Écoute bien !','Un autre fruit !'],
+  ou:['Où est {f} ?','Tu vois {f} ?','Cherche {f} !','Trouve {f} !','Où se cache {f} ?'],
+  fruitOui:['C’est {f} !','Voilà {f} !','C’est bien {f} !','Tu connais {f} !'],
+  fruitNon:['Ça, c’est {x}. Cherche {f} !','Ici, c’est {x}. Trouve {f} !','Hmm, ça c’est {x}. Où est {f} ?'],
+  finF:['Plein de fruits trouvés ! Merci !','Quel régal de fruits ! Merci !','Tu connais bien les fruits !'],
   oui:['Chouette !','Youpi !','Super, viens !','Trop bien !'],
   choix:['Qui veux-tu comme ami ? Choisis !','Choisis ton ami !','Avec qui veux-tu jouer ?','Qui vient avec toi ?'],
   voici:['Voici {ami} ! Il vient avec toi ?','Tu as choisi {ami}. C’est bon ?','Coucou, c’est {ami} ! Tu le prends ?','{ami} ! On le garde ?'],
   choisi:['Merci de m’avoir choisi !','Chouette, on est une équipe !','Youpi ! On part ensemble !','Super, on va bien s’amuser !'],
   age:['Appelle un grand, pour choisir ton âge.','Va chercher un grand pour ton âge !','Un grand peut nous aider ? C’est pour ton âge.'],
   merci:['Merci ! C’est noté.','Parfait, on peut jouer !','Merci beaucoup ! Allons-y !','Très bien, c’est parti !'],
-  accueil:['J’ai faim ! On compte mes mangues ?','Mon ventre gargouille ! Tu m’aides ?','On va chercher des mangues ?','On compte ensemble ?','Miam, des mangues ! On y va ?'],
-  partir:['C’est parti !','En route !','On y va !','Allons voir les mangues !','Allez, hop !'],
+  accueil:['On compte, ou on cherche des fruits ?','Qu’est-ce qu’on fait ? Choisis !','Des mangues à compter, ou des fruits à trouver ?','À quoi on joue ? Choisis une carte !','J’ai faim ! Choisis ton jeu !'],
+  partir:['C’est parti !','En route !','On y va !','Allons voir !','Allez, hop !'],
   depart:['Voici mes mangues !','Regarde mes mangues !','On commence !','Ouvre bien les yeux !'],
   lien:['Et maintenant…','Ensuite…','Allez, on continue !','À toi encore !','Regarde !','Écoute bien !','Un autre jeu !','Oh, regarde ça !'],
   dernier:['Le dernier !','Plus qu’un !','Pour finir…','Encore un, et c’est fini !'],
@@ -208,7 +221,7 @@ const DIT={
 const derniere={};
 function phrase(cle,v){
   const l=DIT[cle]; let i; do{ i=Math.floor(Math.random()*l.length) }while(l.length>1&&i===derniere[cle]); derniere[cle]=i;
-  return l[i].replace('{n}',v&&v.n).replace('{ami}',v&&v.ami);
+  return l[i].replace('{n}',v&&v.n).replace('{ami}',v&&v.ami).replace('{f}',v&&v.f).replace('{x}',v&&v.x);
 }
 /* Réglage adulte de l'aide : 'auto' (s'efface), 'toujours', 'une' (une seule fois). */
 let aide='auto', explique=false;
@@ -245,13 +258,21 @@ function etoiles(){
 /* ---------- Les écrans ---------- */
 const barreRetour=(vers)=>{ app.insertAdjacentHTML('beforeend','<div class="bas" style="min-height:69px"><button class="rond" id="retour" aria-label="Retour">←</button><span></span><span></span></div>'); $('#retour').onclick=()=>aller(vers) };
 const TRIANGLE='<svg viewBox="0 0 100 100" style="width:100%;height:100%" aria-hidden="true"><polygon points="38,29 38,71 74,50" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>';
+/* Lot 1 de la banque de mots (docs/MOTS.md) : image img/mot-….webp et nom avec son article. */
+const FRUITS=[['banane','la banane'],['coco','la noix de coco'],['ananas','l’ananas'],['pomme','la pomme'],['papaye','la papaye'],['litchi','le litchi'],['mangue','la mangue'],['orange','l’orange']];
+const image=k=>'<img alt="" src="../img/mot-'+k+'.webp">';
+let jeuChoisi='compter', nbChoix=3, serie=[];
+const hasard=l=>l.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+/* Cinq fruits différents à trouver ; le nombre d'images proposées suit l'âge. */
+function nouvelleSerie(){ serie=hasard(FRUITS).slice(0,5).map(c=>({cible:c,choix:hasard([c,...hasard(FRUITS.filter(x=>x!==c)).slice(0,nbChoix-1)])})) }
 const NOMS=['Titre','Présentation','Choix de l’ami','Âge','Accueil','La mission','Le cadeau','Au revoir'];
 function aller(n){
   ecran=Math.max(0,Math.min(NOMS.length-1,n)); gen++; app.style.pointerEvents=''; stopRelance();
   try{speechSynthesis.cancel()}catch(e){}
   app.classList.toggle('flou',ecran===5||ecran===6);
-  $('#num').textContent='MAQUETTE · écran '+(ecran+1)+'/'+NOMS.length+' · '+NOMS[ecran];
-  [titre,presentation,choix,age,accueil,mission,cadeau,aurevoir][ecran](gen);
+  if(ecran===5&&tour>4) tour=0; /* retour par la barre de revue après une partie */
+  $('#num').textContent='MAQUETTE · écran '+(ecran+1)+'/'+NOMS.length+' · '+(ecran===5&&jeuChoisi==='fruits'?'Trouve le fruit':NOMS[ecran]);
+  [titre,presentation,choix,age,accueil,jeuChoisi==='fruits'?trouve:mission,cadeau,aurevoir][ecran](gen);
 }
 
 async function enchaine(texte,vers){
@@ -296,7 +317,7 @@ function age(){
   barreRetour(2);
   dire(phrase('age'));
   relancer(()=>dire(phrase('age')));
-  app.querySelectorAll('.carte').forEach(c=>c.onclick=()=>{ pop(); c.classList.add('choisi'); enchaine(phrase('merci'),4) });
+  app.querySelectorAll('.carte').forEach((c,i)=>c.onclick=()=>{ nbChoix=i+2; pop(); c.classList.add('choisi'); enchaine(phrase('merci'),4) });
 }
 
 function reglages(){
@@ -315,13 +336,13 @@ function boutonAdulte(){
   b.onpointerup=stop; b.onpointerleave=stop; b.oncontextmenu=e=>e.preventDefault();
 }
 function accueil(){
-  app.innerHTML='<div class="bois bulle" id="bulle"></div><div class="rangee">'+[['a','Lire'],['1','Compter'],['✏️','Écrire']].map(([i,t])=>'<button class="bois carte'+(t==='Compter'?' appel':'')+'" data-t="'+t+'"><big>'+i+'</big>'+t+'</button>').join('')+'</div><div class="ressort"></div>'+perso('montre','38%');
+  app.innerHTML='<div class="bois bulle" id="bulle"></div><div class="rangee quatre">'+[['a','Lire'],['1','Compter'],['✏️','Écrire'],[image('banane'),'Fruits']].map(([i,t])=>'<button class="bois carte'+(t==='Compter'||t==='Fruits'?' appel':'')+'" data-t="'+t+'"><big>'+i+'</big>'+t+'</button>').join('')+'</div><div class="ressort"></div>'+perso('montre','26%');
   barreRetour(2); boutonAdulte();
   dire(phrase('accueil'));
   relancer(()=>dire(phrase('rAccueil')));
   app.querySelectorAll('.carte').forEach(c=>c.onclick=()=>{
-    if(c.dataset.t!=='Compter'){ pop(); dire('Bientôt ! Aujourd’hui, on compte.'); return }
-    youpi(); tour=0; enchaine(phrase('partir'),5);
+    const t=c.dataset.t; if(t!=='Compter'&&t!=='Fruits'){ pop(); dire('Bientôt ! Choisis Compter ou Fruits.'); return }
+    jeuChoisi=t==='Fruits'?'fruits':'compter'; youpi(); tour=0; serie=[]; enchaine(phrase('partir'),5);
   });
 }
 
@@ -399,6 +420,31 @@ function mission(g){
     const max=Math.max(...d.n);
     jeu.querySelectorAll('.tas2').forEach(b=>b.onclick=()=>{ if(fini) return; +b.dataset.v===max?gagne(b):rate(b,jeu.querySelector('[data-v="'+max+'"]')) });
   }
+}
+
+/* « Trouve le fruit » : on écoute le nom, on choisit l'image. Se tromper apprend le nom du fruit touché. */
+function trouve(g){
+  if(!serie.length||serie[0].choix.length!==nbChoix) nouvelleSerie();
+  const {cible:[k,f],choix}=serie[tour]; let fautes=0, fini=false;
+  const lien=phrase(tour===0?'departF':tour===serie.length-1?'dernier':'lienF');
+  app.innerHTML='<div class="haut"><button class="rond" id="quitter" aria-label="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></button><div class="panier">'+serie.map((q,i)=>'<i class="'+(i<tour?'plein':'')+'">'+(i<tour?image(q.cible[0]):'')+'</i>').join('')+'</div></div><div class="scene">'+perso('montre','clamp(96px,18vh,140px)')+'<div class="bois bulle" id="bulle"></div></div><div class="jeu" id="jeu"><div class="fruits">'+choix.map(([x,nom])=>'<button class="bois fruit" data-k="'+x+'" aria-label="'+nom+'">'+image(x)+'</button>').join('')+'</div></div><div class="bas"><span></span><span></span><button class="rond" id="redire" aria-label="Réécouter">🔊</button></div>';
+  $('#quitter').onclick=()=>aller(4);
+  $('#redire').onclick=()=>dire(phrase('ou',{f}));
+  dire(lien+' '+phrase('ou',{f}));
+  if(aide!=='une') relancer(()=>{ if(!fini) dire(phrase('ou',{f})) });
+  app.querySelectorAll('.fruit').forEach(b=>b.onclick=async()=>{
+    if(fini) return;
+    if(b.dataset.k===k){
+      fini=true; stopRelance(); b.classList.add('juste'); youpi(); pose('fete','fete'); etoiles();
+      const p=app.querySelectorAll('.panier i')[tour]; p.className='plein'; p.innerHTML=image(k);
+      await Promise.all([dire(phrase('bravo')+' '+phrase('fruitOui',{f})+(tour===serie.length-1?' '+phrase('finF'):'')),wait(1300)]);
+      if(g!==gen) return; if(++tour<serie.length) aller(5); else aller(6);
+    }else{
+      fautes++; b.classList.remove('non'); void b.offsetWidth; b.classList.add('non'); setTimeout(()=>b.classList.remove('non'),500); note(330,0,.2,.08); pose('montre','doute');
+      dire(phrase('fruitNon',{f,x:FRUITS.find(y=>y[0]===b.dataset.k)[1]})+(fautes>1?' '+phrase('brille'):''));
+      if(fautes>1) app.querySelector('.fruit[data-k="'+k+'"]').classList.add('indice');
+    }
+  });
 }
 
 function cadeau(g){
