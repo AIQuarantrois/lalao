@@ -33,6 +33,11 @@ const JOBS=[
   ,{src:'perso-cameo-1.png',out:'cameo-cheer.webp',cell:[1,0],height:420,q:0.85}
   ,{src:'perso-cameo-1.png',out:'cameo-oops.webp',cell:[2,0],height:420,q:0.85}
   ,{src:'perso-cameo-1.png',out:'cameo-wave.webp',cell:[0,1],height:420,q:0.85}
+  /* Zébo : les poses 1 (debout) et 4 (salut) ont une patte en trop, ne pas les utiliser. */
+  ,{src:'perso-zebo-1.png',out:'zebo.webp',cell:[2,0],height:420,q:0.85}
+  ,{src:'perso-zebo-1.png',out:'zebo-cheer.webp',cell:[1,0],height:420,q:0.85}
+  ,{src:'perso-zebo-1.png',out:'zebo-dodo.webp',rect:[490,512,534,512],height:420,q:0.85}
+  ,{src:'perso-zebo-1.png',out:'zebo-tete.webp',cell:[2,1],height:420,q:0.85}
 ];
 const browser=['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe','/usr/bin/google-chrome'].find(f=>fs.existsSync(f));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
