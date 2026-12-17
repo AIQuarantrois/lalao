@@ -2,6 +2,10 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-17 (Claude, session locale) — maquette du parcours
+- Fait : `maquette/parcours.html` (8 écrans cliquables : titre ▶, présentation, choix de l'ami, âge confié à l'adulte, accueil, mission « les mangues de Lémy » en 5 défis, cadeau, au revoir). Le jeu n'est pas modifié. **Local, non poussé.**
+- À valider par le responsable avant tout code dans le jeu. Voix de l'appareil, mangues dessinées dans la maquette (provisoires).
+
 ## 2026-12-17 (Claude, session locale) — « Compter » vivant (étape 1)
 - Fait : le compagnon se présente, donne la consigne à voix haute, félicite, fait recommencer (4 variantes par moment, `PHRASES` dans `index.html`, FR et EN); mouvements; Lémy salue (`img/lemy-wave.webp`); le nombre n'est plus dit avant la réponse; le « Bravo » ne cache plus les cartes. Cache `lalao-v16`. Poussé sur la branche (`main` inchangé).
 - Voix : synthèse de l'appareil, provisoire (vraies voix à l'étape 4).
