@@ -2,6 +2,13 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-19 (Claude, session cloud) — 5 compagnons × 3 stades découpés
+- Fait : planches Caméo, Zébo, Fosy, Kely (stades 1-3) découpées en `img/<perso><stade>/{idle,cheer,oops,wave,sleep,head}.webp` ; `img/manifest.json` complet (15 jeux de 6 sprites). Choix du compagnon : grille 3+2 avec les vrais visuels. `sw.js` v20.
+- `tools/slice_sheet.py` : nouvelle option `--grid CxR` (cases égales) ; utilisée pour Zébo-3 et Fosy-3 où la détection automatique perdait une pose. Fosy-3 : deux dessins touchent le bord de leur case, à surveiller (queue possiblement rognée).
+- Zébo stade 1 : poses « debout » et « salut » de la planche ont une patte en trop ; remplacées par la pose « explique » (idle, wave, oops).
+- Les anciens fichiers `img/lemy*.webp`, `cameo*.webp`, `zebo*.webp` ne sont plus utilisés par le jeu mais restent pour `maquette/`.
+- Reste : `assets-src/` (~30 Mo) hors Git, croissance peu visible entre stades, mondes 2-4, contenu 2-4 / 8-10.
+
 ## 2026-12-19 (Claude, session cloud) — Lémy : 3 stades découpés
 - Fait : `assets-src/perso-lemy-{1,2,3}.png` découpés avec `tools/slice_sheet.py` en `img/lemy{1,2,3}/{idle,cheer,oops,wave,sleep,head}.webp` (6 sprites par stade, ~180 Ko/stade). `img/manifest.json` : Lémy par stade ; le jeu choisit le stade selon les items maîtrisés (<10 : 1, <30 : 2, sinon 3). Lémy dort enfin avec sa vraie pose.
 - Constat : la différence visuelle entre stades est faible (plutôt proportions) ; l'échelle du sprite grandit un peu (82/92/100 %). À durcir dans le prompt si on veut une vraie évolution.

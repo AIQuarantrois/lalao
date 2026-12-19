@@ -146,6 +146,7 @@ def main():
     ap.add_argument("--names", default=""); ap.add_argument("--max", type=int, default=512)
     ap.add_argument("--quality", type=int, default=86); ap.add_argument("--keep-transparent", action="store_true")
     ap.add_argument("--expect", type=int, default=0, help="nombre de dessins attendu")
+    ap.add_argument("--grid", default="", help="CxR : découpe en cases égales (colonnes x lignes) au lieu de détecter les dessins")
     ap.add_argument("--bg", default="", help="couleur de fond #RRGGBB (sinon estimée sur les bords)")
     a = ap.parse_args()
     im = Image.open(a.sheet).convert("RGBA")
@@ -166,6 +167,12 @@ def main():
     min_area = max(12, int(mask.size * 0.0015))
     boxes = merge_boxes(components(mask, min_area))
     boxes = reading_order([[b[0] * scale, b[1] * scale, min(W, b[2] * scale), min(H, b[3] * scale)] for b in boxes])
+    if a.grid:
+        cols, rows = (int(v) for v in a.grid.lower().split("x"))
+        boxes = [[c * W // cols, r * H // rows, (c + 1) * W // cols, (r + 1) * H // rows] for r in range(rows) for c in range(cols)]
+        for (x1, y1, x2, y2) in boxes:  # un dessin qui touche le bord d'une case est probablement coupé
+            edge = [alpha[y1:y2, x1], alpha[y1:y2, x2 - 1], alpha[y1, x1:x2], alpha[y2 - 1, x1:x2]]
+            if any((e > 100).any() for e in edge): print(f"ATTENTION : un dessin touche le bord de la case {x1},{y1}", file=sys.stderr)
     names = [n for n in a.names.split(",") if n]
     exp = a.expect or len(names)
     if exp and len(boxes) != exp:

@@ -135,3 +135,9 @@ body.nuit::after{content:"";position:fixed;inset:0;background:rgba(12,24,70,.62)
 .finger.fp{z-index:3}
 #help,#replay{color:#fff;font-weight:700;font-size:30px;text-shadow:0 2px 0 #8d2616}
 body.nuit #app{position:relative;z-index:1}
+/* Choix du compagnon : 5 cartes en grille 3 + 2 */
+.setup .picks:has(.pick:nth-child(5)){display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:420px}
+.setup .picks:has(.pick:nth-child(5)) .pick{grid-column:span 2;max-width:none;min-height:150px}
+.setup .picks:has(.pick:nth-child(5)) .pick:nth-child(4){grid-column:2/4}
+.setup .picks:has(.pick:nth-child(5)) .pick:nth-child(5){grid-column:4/6}
+.setup .picks .pick img,.setup .picks .pick svg{height:105px}
