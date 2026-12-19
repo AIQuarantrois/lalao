@@ -1,9 +1,29 @@
 {
  "lemy": {
-  "idle": "img/lemy.webp",
-  "cheer": "img/lemy-cheer.webp",
-  "oops": "img/lemy-oops.webp",
-  "wave": "img/lemy-wave.webp"
+  "1": {
+   "idle": "img/lemy1/idle.webp",
+   "cheer": "img/lemy1/cheer.webp",
+   "oops": "img/lemy1/oops.webp",
+   "wave": "img/lemy1/wave.webp",
+   "sleep": "img/lemy1/sleep.webp",
+   "head": "img/lemy1/head.webp"
+  },
+  "2": {
+   "idle": "img/lemy2/idle.webp",
+   "cheer": "img/lemy2/cheer.webp",
+   "oops": "img/lemy2/oops.webp",
+   "wave": "img/lemy2/wave.webp",
+   "sleep": "img/lemy2/sleep.webp",
+   "head": "img/lemy2/head.webp"
+  },
+  "3": {
+   "idle": "img/lemy3/idle.webp",
+   "cheer": "img/lemy3/cheer.webp",
+   "oops": "img/lemy3/oops.webp",
+   "wave": "img/lemy3/wave.webp",
+   "sleep": "img/lemy3/sleep.webp",
+   "head": "img/lemy3/head.webp"
+  }
  },
  "cameo": {
   "idle": "img/cameo.webp",

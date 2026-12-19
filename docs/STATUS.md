@@ -2,6 +2,12 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-19 (Claude, session cloud) — Lémy : 3 stades découpés
+- Fait : `assets-src/perso-lemy-{1,2,3}.png` découpés avec `tools/slice_sheet.py` en `img/lemy{1,2,3}/{idle,cheer,oops,wave,sleep,head}.webp` (6 sprites par stade, ~180 Ko/stade). `img/manifest.json` : Lémy par stade ; le jeu choisit le stade selon les items maîtrisés (<10 : 1, <30 : 2, sinon 3). Lémy dort enfin avec sa vraie pose.
+- Constat : la différence visuelle entre stades est faible (plutôt proportions) ; l'échelle du sprite grandit un peu (82/92/100 %). À durcir dans le prompt si on veut une vraie évolution.
+- Écran de sommeil : assombrissement via `body.nuit`.
+- Reste : Caméo et Zébo 3 stades + poses sleep, Fosy/Kely, `assets-src/` hors Git.
+
 ## 2026-12-19 (Claude, session cloud) — FUSION des deux lignes de travail
 - Constat : `main` (tranche verticale : compagnon, parcours, intro, consignes) et `etape-1-socle-moteur` (style bois, vrais sprites, tranches d'âge, « Compter vivant ») avaient divergé. Fusion faite : **base = branche** (vrais visuels, âges, compter vivant) + reports de main.
 - Repris de main : introduction du jeu (avant le choix d'âge), consigne parlée + démo la 1re fois pour Lire/Écrire, parcours en 3 étapes selon la tranche d'âge (bouton Jouer), cadeau/confettis, sommeil, sac (chapeaux/décors), bouton son coupé (🔊), bouton ? (consigne), relance après 9 s, doigt vers Jouer, 40 clips `say_*` (`js/say.js`, fonction `narr()`).

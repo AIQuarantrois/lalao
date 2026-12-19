@@ -21,7 +21,7 @@
 
 /* Monde : le décor est l'image du corps de page (body.world) ; .wd n'ajoute que le contenu */
 .wd{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 0}
-.wd.nuit::before{content:"";position:fixed;inset:0;background:rgba(12,24,70,.62);z-index:0;pointer-events:none}
+body.nuit::after{content:"";position:fixed;inset:0;background:rgba(12,24,70,.62);z-index:0;pointer-events:none}
 .wd>*{position:relative;z-index:1}
 .wd .deco{position:absolute;font-size:34px;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));z-index:1}
 .bubble{padding:6px 14px;--ep:14px;color:var(--brun,#5a3a14);font-weight:700;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.18);max-width:80%;text-align:center}
@@ -134,3 +134,4 @@
 .okbtn{border:3px solid #17583a}
 .finger.fp{z-index:3}
 #help,#replay{color:#fff;font-weight:700;font-size:30px;text-shadow:0 2px 0 #8d2616}
+body.nuit #app{position:relative;z-index:1}
