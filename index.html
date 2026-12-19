@@ -181,6 +181,10 @@ label.chk input{width:22px;height:22px}
 .packs{display:flex;flex-wrap:wrap;gap:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="css/shell.css">
+<script src="js/companion.js"></script>
+<script src="js/say.js"></script>
+<script src="js/world.js"></script>
 </head>
 <body>
 <div class="lamba" aria-hidden="true"></div>
@@ -374,6 +378,7 @@ function unlocked(t){
 let ac=null;
 function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); return ac}
 function note(freq,t0,dur,vol){
+  if(P.mute) return;
   const c=ctx(),o=c.createOscillator(),g=c.createGain();
   o.type='sine'; o.frequency.value=freq; o.connect(g); g.connect(c.destination);
   const t=c.currentTime+t0; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
@@ -395,11 +400,13 @@ let CLIPS={};
 fetch('audio/index.json').then(r=>r.ok?r.json():{}).then(j=>{CLIPS=j}).catch(()=>{});
 function speakTts(text){
   return new Promise(res=>{
+    if(P.mute) return res(true);
     const cf=CLIPS[LANG]&&CLIPS[LANG][text];
     if(cf){
       try{
         try{speechSynthesis.cancel()}catch(e){}
-        const a=new Audio('audio/'+cf); let d=false; const fin=ok=>{if(!d){d=true;if(ok)res(true);else speakDevice(text).then(res)}};
+        try{if(window.curA)curA.pause()}catch(e){}
+        const a=new Audio('audio/'+cf); window.curA=a; let d=false; const fin=ok=>{if(!d){d=true;if(ok)res(true);else speakDevice(text).then(res)}};
         a.onended=()=>fin(true); a.onerror=()=>fin(false);
         const p=a.play(); if(p&&p.catch) p.catch(()=>fin(false));
         return;
@@ -424,6 +431,7 @@ function speakDevice(text){
 }
 function play(id){
   return new Promise(res=>{
+    if(P.mute) return res();
     if(sons[id]){
       try{
         const u=urls[id]||(urls[id]=URL.createObjectURL(sons[id]));
@@ -457,77 +465,12 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){view=v;window.scrollTo(0,0);document.body.classList.toggle('world',v==='home');document.body.classList.toggle('play',v==='game'||v==='write'||v==='end');({home,game:renderGame,write:renderWrite,end,studio,guided})[v]()}
+function show(v){try{if(S)clearTimeout(S.idleT);clearTimeout(window.homeIdle)}catch(e){} view=v;window.scrollTo(0,0);document.body.classList.toggle('world',['home','intro','gift','sleep','bag'].includes(v));document.body.classList.toggle('play',v==='game'||v==='write'||v==='end');({home,intro,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
 
-/* ---------- Compagnons (dessins provisoires, repris de la maquette) ---------- */
-const PETS={lemur:'Lémy',cham:'Caméo',zebu:'Zébo'};
-function eyeP(x,y,r,mood){
-  if(mood==='sleep') return `<path d="M${x-r} ${y} Q${x} ${y+r*.9} ${x+r} ${y}" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>`;
-  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#1b1b1b"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.38}" fill="#fff"/>`;
-}
-function mouth(mood,y=100){
-  if(mood==='sleep') return `<path d="M92 ${y} Q100 ${y+4} 108 ${y}" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/>`;
-  if(mood==='cheer'||mood==='happy') return `<path d="M84 ${y-4} Q100 ${y+22} 116 ${y-4} Z" fill="#7a1f2b" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round"/><path d="M92 ${y+9} Q100 ${y+17} 108 ${y+9} Q100 ${y+5} 92 ${y+9}" fill="#ff8aa0"/>`;
-  if(mood==='oops') return `<path d="M90 ${y+2} Q100 ${y+9} 110 ${y+2}" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/>`;
-  return `<path d="M88 ${y} Q100 ${y+10} 112 ${y}" fill="none" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/>`;
-}
-function brows(mood){return mood==='oops'?`<path d="M72 62 L88 66 M128 62 L112 66" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" fill="none"/>`:''}
-function cheeks(){return `<ellipse cx="68" cy="96" rx="8" ry="5" fill="#ff8aa0" opacity=".55"/><ellipse cx="132" cy="96" rx="8" ry="5" fill="#ff8aa0" opacity=".55"/>`}
-function arms(c,dark){return `<ellipse class="arm l" cx="52" cy="150" rx="11" ry="26" fill="${c}" transform="rotate(14 52 150)"/><ellipse class="arm r" cx="148" cy="150" rx="11" ry="26" fill="${c}" transform="rotate(-14 148 150)"/>`}
-function feet(c){return `<ellipse cx="76" cy="203" rx="22" ry="11" fill="${c}"/><ellipse cx="124" cy="203" rx="22" ry="11" fill="${c}"/>`}
-
-function creature(kind,mood='idle'){
-  let g='';
-  if(kind==='lemur'){
-    const body='#9fa6ab',belly='#f4efe6';
-    g=`<g class="tail"><path d="M150 180 C200 170 205 110 172 78" fill="none" stroke="#f6f2ea" stroke-width="22" stroke-linecap="round"/><path d="M150 180 C200 170 205 110 172 78" fill="none" stroke="#2a2d30" stroke-width="22" stroke-dasharray="13 13" /></g>
-    <g class="body">
-      ${feet('#6e757a')}
-      <ellipse cx="100" cy="148" rx="52" ry="58" fill="${body}"/><ellipse cx="100" cy="158" rx="34" ry="42" fill="${belly}"/>
-      ${arms(body)}
-      <circle cx="60" cy="48" r="16" fill="${body}"/><circle cx="140" cy="48" r="16" fill="${body}"/><circle cx="60" cy="48" r="8" fill="#f4b6c0"/><circle cx="140" cy="48" r="8" fill="#f4b6c0"/>
-      <circle cx="100" cy="80" r="46" fill="${body}"/>
-      <ellipse cx="100" cy="92" rx="34" ry="30" fill="${belly}"/>
-      <ellipse cx="78" cy="76" rx="15" ry="19" fill="#2a2d30" transform="rotate(18 78 76)"/><ellipse cx="122" cy="76" rx="15" ry="19" fill="#2a2d30" transform="rotate(-18 122 76)"/>
-      <g class="eyes">${mood==='sleep'?`<path d="M70 78 Q79 86 88 78 M112 78 Q121 86 130 78" fill="none" stroke="#f4efe6" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="79" cy="77" r="9" fill="#ffd34d"/><circle cx="121" cy="77" r="9" fill="#ffd34d"/><circle cx="79" cy="77" r="5" fill="#1b1b1b"/><circle cx="121" cy="77" r="5" fill="#1b1b1b"/><circle cx="81" cy="75" r="1.8" fill="#fff"/><circle cx="123" cy="75" r="1.8" fill="#fff"/>`}</g>
-      <ellipse cx="100" cy="92" rx="9" ry="6.5" fill="#2a2d30"/>
-      ${mouth(mood,102)}${brows(mood)}
-    </g>`;
-  }else if(kind==='cham'){
-    const body='#7fc86a',dark='#4fa24a',belly='#d8f0a8';
-    g=`<g class="tail"><path d="M148 188 C196 196 214 150 184 140 C164 134 156 156 174 160" fill="none" stroke="${body}" stroke-width="18" stroke-linecap="round"/></g>
-    <g class="cham body">
-      ${feet(dark)}
-      <ellipse cx="100" cy="148" rx="52" ry="58" fill="${body}"/><ellipse cx="100" cy="160" rx="32" ry="42" fill="${belly}"/>
-      <circle cx="74" cy="130" r="7" fill="#ffd04a"/><circle cx="126" cy="170" r="6" fill="#ff8aa0"/><circle cx="130" cy="124" r="5" fill="#6ec5ff"/><circle cx="72" cy="176" r="5" fill="#ffd04a"/>
-      ${arms(body)}
-      <path d="M62 52 L74 22 L88 46 L100 14 L112 46 L126 22 L138 52 Z" fill="${dark}"/>
-      <ellipse cx="100" cy="86" rx="52" ry="42" fill="${body}"/>
-      <ellipse cx="100" cy="100" rx="38" ry="24" fill="${belly}"/>
-      <circle cx="66" cy="62" r="23" fill="${body}" stroke="${dark}" stroke-width="3"/><circle cx="134" cy="62" r="23" fill="${body}" stroke="${dark}" stroke-width="3"/>
-      <g class="eyes"><circle cx="66" cy="62" r="15" fill="#fff"/><circle cx="134" cy="62" r="15" fill="#fff"/>${mood==='sleep'?`<path d="M54 62 Q66 72 78 62 M122 62 Q134 72 146 62" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="68" cy="63" r="8" fill="#1b1b1b"/><circle cx="136" cy="63" r="8" fill="#1b1b1b"/><circle cx="71" cy="60" r="3" fill="#fff"/><circle cx="139" cy="60" r="3" fill="#fff"/>`}</g>
-      ${mouth(mood,104)}${cheeks().replace(/cy="96"/g,'cy="104"')}
-    </g>`;
-  }else{
-    const body='#b5795a',dark='#8e5a42',cream='#f3dcc3';
-    g=`<g class="tail"><path d="M148 170 C176 176 184 196 176 214" fill="none" stroke="${dark}" stroke-width="7" stroke-linecap="round"/><ellipse cx="176" cy="216" rx="9" ry="14" fill="#4a2f23"/></g>
-    <g class="body">
-      ${feet(dark)}
-      <ellipse cx="100" cy="148" rx="52" ry="58" fill="${body}"/><ellipse cx="100" cy="160" rx="34" ry="42" fill="${cream}"/>
-      <ellipse cx="100" cy="104" rx="36" ry="30" fill="${dark}"/>
-      ${arms(body)}
-      <ellipse cx="46" cy="70" rx="26" ry="13" fill="${dark}" transform="rotate(22 46 70)"/><ellipse cx="154" cy="70" rx="26" ry="13" fill="${dark}" transform="rotate(-22 154 70)"/>
-      <path d="M68 44 Q54 18 74 12 Q66 28 78 40 Z" fill="${cream}" stroke="#d9bc9b" stroke-width="2"/><path d="M132 44 Q146 18 126 12 Q134 28 122 40 Z" fill="${cream}" stroke="#d9bc9b" stroke-width="2"/>
-      <circle cx="100" cy="82" r="46" fill="${body}"/>
-      <ellipse cx="100" cy="98" rx="30" ry="24" fill="${cream}"/>
-      <ellipse cx="90" cy="94" rx="3.5" ry="5" fill="#8e5a42"/><ellipse cx="110" cy="94" rx="3.5" ry="5" fill="#8e5a42"/>
-      <g class="eyes">${eyeP(76,70,8,mood)}${eyeP(124,70,8,mood)}</g>
-      <path d="M92 66 Q100 52 108 66 Q100 60 92 66" fill="${cream}" opacity="0"/>
-      ${mouth(mood,106)}${cheeks()}${brows(mood)}
-    </g>`;
-  }
-  return `<svg viewBox="-10 -4 220 232" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
-}
+/* ---------- Compagnons : js/companion.js (sprites réels si présents dans img/manifest.json, sinon dessin provisoire) ---------- */
+const PETS=Object.fromEntries(CHAR_IDS.map(k=>[k,CHARS[k].name]));
+const OLDPET={lemur:'lemy',cham:'cameo',zebu:'zebo'};
+if(OLDPET[P.pet]) P.pet=OLDPET[P.pet];
 const hasProfile=()=>BANDS.includes(P.band)&&!!PETS[P.pet];
 const langChips=()=>`<div class="langs">${enabledLangs().map(l=>`<button class="chip ${l===LANG?'on':''}" data-lang="${l}" aria-label="${LANGS[l].name}">${LANGS[l].label}</button>`).join('')}</div>`;
 const bindLang=()=>document.querySelectorAll('.chip[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
@@ -542,10 +485,11 @@ function setup(){
     <div class="foot">${langChips()}</div>
   </section>`;
   document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
-    if(b.dataset.band) P.band=b.dataset.band; else P.pet=b.dataset.pet;
+    if(b.dataset.band) P.band=b.dataset.band; else {P.pet=b.dataset.pet; P.first=true}
     save(); ctx(); chime(); show('home');
   });
   bindLang();
+  if(!age) setTimeout(()=>{if(document.querySelector('.setup'))narr('choose')},500);
 }
 
 /* ---------- Accueil : le monde ---------- */
@@ -554,9 +498,7 @@ function setLang(l){
   LANG=l; P.lang=l; save(); build(); show('home');
 }
 const LOOK={lire:['red','a'],compter:['leaf','1'],ecrire:['blue',ico.pencil]};
-/* Compagnons dont la planche est découpée ; les autres gardent leur dessin provisoire. */
-const ART={lemur:{idle:'img/lemy.webp',cheer:'img/lemy-cheer.webp',oops:'img/lemy-oops.webp',wave:'img/lemy-wave.webp',point:'img/lemy-oops.webp'}};
-const petHtml=(k,mood='idle')=>ART[k]?`<img src="${ART[k][mood]}" alt="">`:creature(k,mood);
+const petHtml=(k,m='idle')=>Pet.html(k,petStage(),m,hatEmoji());
 const mood=m=>{const e=$('#mate'); if(e) e.innerHTML=petHtml(P.pet,m)};
 const anim=c=>{const e=$('#mate'); if(!e) return; e.classList.remove('salue','montre','fete','doute'); void e.offsetWidth; e.classList.add(c)};
 
@@ -586,19 +528,24 @@ function stepsHtml(t){
   return '<span class="steps" aria-hidden="true">'+stagesOf(t).map((s,si)=>`<i class="${s.items.every(i=>mastered(i.id))?'done':si<un?'open':''}"></i>`).join('')+'</span>';
 }
 function home(){
+  if(!P.introDone) return intro();
   if(!hasProfile()) return setup();
+  pdata(); const first=P.first; P.first=false; save();
   const tracks=bandTracks();
   app.innerHTML=`<section class="home scene">
     <div class="signs">${tracks.map(t=>{const [c,g]=LOOK[t];
       return `<button class="go sign" data-t="${t}" aria-label="${U(t)}" style="--tc:var(--${c});--td:var(--${c}-dark)"><span class="glyph">${g}</span><small>${U(t)}</small>${stepsHtml(t)}</button>`}).join('')}
     </div>
-    <div class="buddy" role="img" aria-label="${PETS[P.pet]}">${petHtml(P.pet)}</div>
+    <div class="buddy" role="img" aria-label="${PETS[P.pet]}" id="buddy">${petHtml(P.pet)}</div>
+    <div class="pw"><button class="playbtn hop" id="play" aria-label="${WX('play')}">${ico.play}</button>${first?'<span class="finger fp">👆</span>':''}</div>
+    <div class="hrow"><button class="icon" id="bagb" aria-label="${WX('bag')}">🎒</button><button class="icon" id="mutehome" aria-label="Son">${P.mute?'🔇':'🔊'}</button><button class="icon" id="replay" aria-label="?">?</button></div>
     <div class="foot">
       ${langChips()}
       <div class="gearwrap"><button id="gear" aria-label="Espace adulte, appui long">${ico.gear}</button><span>Espace adulte : appui long</span></div>
     </div>
   </section>`;
-  document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{ctx();startSession(b.dataset.t)});
+  document.querySelectorAll('.sign').forEach(b=>b.onclick=()=>{ctx();startSession(b.dataset.t)});
+  bindHome(first);
   bindLang();
   const g=$('#gear'); let hold=null;
   const stop=()=>{g.classList.remove('holding'); if(hold){clearTimeout(hold);hold=null}};
@@ -609,8 +556,10 @@ function home(){
 }
 
 /* ---------- Jeu ---------- */
-function startSession(t){
-  S={track:t,n:0,len:t==='ecrire'?5:SESSION_LEN,stars:0,flags:[],target:null,last:null,missed:false,lock:false,timer:null,counted:0,
+function startSession(t,o){
+  o=o||{};
+  if(t!=='compter'&&!(P.seen&&P.seen[t])) return instruct(t,()=>startSession(t,o));
+  S={journey:!!o.journey,track:t,n:0,len:o.len||(t==='ecrire'?5:SESSION_LEN),stars:0,flags:[],target:null,last:null,missed:false,lock:false,timer:null,counted:0,
      m0:new Set(ITEMS.filter(i=>mastered(i.id)).map(i=>i.id))};
   if(t==='ecrire') nextGlyph(); else nextRound();
 }
@@ -628,7 +577,7 @@ function hintTile(){
 }
 function nextRound(){
   clearTimeout(S.timer);
-  if(S.n>=S.len) return show('end');
+  if(S.n>=S.len) return finishSession();
   const {target,pool}=pickTarget(S.track);
   const distr=shuffle(pool.filter(i=>i!==target)).slice(0,2);
   S.target=target; S.last=target.id; S.missed=false; S.wrongs=0; S.lock=false; S.counted=0; S.options=shuffle([target,...distr]);
@@ -636,17 +585,20 @@ function nextRound(){
   const session=S, compte=S.track==='compter';
   setTimeout(()=>{ if(compte) presente(session,target); else if(view==='game'&&S.target===target) play(target.id) },350);
   if(P.rounds<2) S.timer=setTimeout(compte?appelRonds:hintTile,2200); /* démonstration pour les tout premiers tours */
+  if(!compte) armIdle();
 }
 function progHtml(){return `<i style="width:${Math.round(100*S.n/S.len)}%"></i>`}
 function renderGame(){
   const isC=S.track==='compter';
   const frame=isC?'<div class="frame">'+Array.from({length:10},(_,k)=>k<S.target.n?`<button class="fc fill" aria-label="${k+1}"></button>`:'<span class="fc"></span>').join('')+'</div>':'';
   app.innerHTML=`<section class="game ${S.track}">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div><button class="icon" id="help" aria-label="?">?</button><button class="icon" id="mute" aria-label="Son">${P.mute?'🔇':'🔊'}</button></div>
+    ${journeyMarks()}
     <div class="prompt"><div class="mate" id="mate">${petHtml(P.pet)}</div><button class="ear" id="ear" aria-label="Écouter"><span>${ico.ear}</span></button></div>
     ${frame}
     <div class="tiles">${S.options.map(o=>`<button class="tile" data-id="${o.id}">${o.text}</button>`).join('')}</div>
   </section>`;
+  bindBar();
   $('#back').onclick=()=>{clearTimeout(S.timer);hush();show('home')};
   $('#ear').onclick=()=>{const e=$('#ear');e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');
     if(S.track==='compter'){ if(!S.lock){mood('point');anim('montre');say('ask')} } else play(S.target.id)};
@@ -660,7 +612,7 @@ function choose(btn){
   if(S.lock||btn.disabled) return;
   const target=S.target;
   if(btn.dataset.id===target.id){
-    S.lock=true; clearTimeout(S.timer);
+    S.lock=true; clearTimeout(S.timer); clearTimeout(S.idleT);
     document.querySelectorAll('.tile.hint').forEach(x=>x.classList.remove('hint'));
     btn.classList.add('right'); chime();
     if(!S.missed){rec(target.id,true);S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
@@ -750,7 +702,7 @@ const W_TOL=14, W_OFF=24, W_START=15, W_WIN=45, BLUE='#2f6fb2';
 let W=null;
 
 function nextGlyph(){
-  if(S.n>=S.len) return show('end');
+  if(S.n>=S.len) return finishSession();
   const {target}=pickTarget('ecrire');
   S.target=target; S.last=target.id;
   W={item:target,strokes:GL[target.glyph].map(dense),k:0,prog:0,active:false,locked:false,ink:[],curInk:null,errors:0,step:'demo',t0:performance.now(),dm:null,pulse:0,mini:false};
@@ -770,7 +722,8 @@ function glyphDone(){
 function renderWrite(){
   const my=W;
   app.innerHTML=`<section class="game ecrire">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div><button class="icon" id="help" aria-label="?">?</button><button class="icon" id="mute" aria-label="Son">${P.mute?'🔇':'🔊'}</button></div>
+    ${journeyMarks()}
     <div class="modele"><div class="mate">${petHtml(P.pet)}</div><div class="bois ardoise" id="ardoise" style="visibility:hidden"><canvas id="mini" width="160" height="192" aria-label="Modèle : ${W.item.glyph}"></canvas></div></div>
     <div class="board"><div class="planche"><canvas id="cv" aria-label="Zone d'écriture"></canvas></div></div>
     <div class="wtools"><button class="icon" id="rp" aria-label="Revoir">${ico.replay}</button><button class="icon" id="er" aria-label="Effacer">${ico.gomme}</button><button class="icon ok" id="ok" aria-label="Terminé">${ico.check}</button></div>
@@ -798,7 +751,7 @@ function renderWrite(){
   });
   const up=()=>{ if(W!==my) return; if(W.step==='trace'&&W.active){W.active=false;W.prog=0} W.curInk=null };
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-  $('#back').onclick=()=>show('home');
+  bindBar(); $('#back').onclick=()=>show('home');
   $('#rp').onclick=()=>{ if(W.step!=='trace'||W.locked) return; W.step='demo'; W.t0=performance.now(); W.k=0; W.prog=0; W.active=false };
   $('#er').onclick=()=>{ if(W.step==='copy') W.ink=[] };
   $('#ok').onclick=()=>{
@@ -1026,7 +979,7 @@ async function migrateSons(o){ /* anciennes voix (sans langue) = malagasy */
 }
 build();
 if(hasTts()) try{speechSynthesis.getVoices()}catch(e){}
-idbAll().then(async o=>{sons=await migrateSons(o||{})}).catch(()=>{}).then(loadDefaultPack).finally(()=>show('home'));
+Pet.loadSprites().then(()=>idbAll()).then(async o=>{sons=await migrateSons(o||{})}).catch(()=>{}).then(loadDefaultPack).finally(()=>show('home'));
 </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Hors ligne : tout le jeu est mis en cache au premier lancement.
    Changer V à chaque nouvelle version publiée pour forcer la mise à jour. */
-const V='lalao-v17';
-const SHELL=['./','index.html','manifest.webmanifest','fonts/andika-400.woff2','fonts/andika-700.woff2','icons/icon-192.png','icons/icon-512.png','img/monde-foret.webp','img/monde-foret-flou.webp','img/ui-carte.webp','img/ui-bulle.webp','img/ui-bouton.webp','img/lemy.webp','img/lemy-cheer.webp','img/lemy-oops.webp','img/lemy-wave.webp','voix.json','audio/index.json'];
+const V='lalao-v18';
+const SHELL=['css/shell.css','js/companion.js','js/say.js','js/world.js','img/manifest.json','img/cameo.webp','img/cameo-cheer.webp','img/cameo-oops.webp','img/cameo-wave.webp','img/zebo.webp','img/zebo-cheer.webp','img/zebo-dodo.webp','img/zebo-tete.webp','./','index.html','manifest.webmanifest','fonts/andika-400.woff2','fonts/andika-700.woff2','icons/icon-192.png','icons/icon-512.png','img/monde-foret.webp','img/monde-foret-flou.webp','img/ui-carte.webp','img/ui-bulle.webp','img/ui-bouton.webp','img/lemy.webp','img/lemy-cheer.webp','img/lemy-oops.webp','img/lemy-wave.webp','voix.json','audio/index.json'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{}))).then(()=>fetch('audio/index.json').then(r=>r.json()).then(j=>Promise.all(Object.values(j).flatMap(m=>Object.values(m)).map(f=>c.add('audio/'+f).catch(()=>{})))).catch(()=>{}))).then(()=>self.skipWaiting()));
 });

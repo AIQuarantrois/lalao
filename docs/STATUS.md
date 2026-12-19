@@ -2,6 +2,14 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-19 (Claude, session cloud) — FUSION des deux lignes de travail
+- Constat : `main` (tranche verticale : compagnon, parcours, intro, consignes) et `etape-1-socle-moteur` (style bois, vrais sprites, tranches d'âge, « Compter vivant ») avaient divergé. Fusion faite : **base = branche** (vrais visuels, âges, compter vivant) + reports de main.
+- Repris de main : introduction du jeu (avant le choix d'âge), consigne parlée + démo la 1re fois pour Lire/Écrire, parcours en 3 étapes selon la tranche d'âge (bouton Jouer), cadeau/confettis, sommeil, sac (chapeaux/décors), bouton son coupé (🔊), bouton ? (consigne), relance après 9 s, doigt vers Jouer, 40 clips `say_*` (`js/say.js`, fonction `narr()`).
+- Compagnons : 5 ids (`lemy,cameo,fosa,kely,zebo`), migration de `lemur/cham/zebu`. Sprites réels via `img/manifest.json` (Lémy, Caméo, Zébo) ; Fosy et Kely restent des dessins provisoires (à générer). Les poses manquantes retombent sur `idle`.
+- Décor : l'image `monde-foret` du corps de page remplace mon décor dessiné ; l'écran de sommeil l'assombrit.
+- Règle : **une seule session écrit dans `index.html`** (cloud). La session locale ne génère que des images/docs.
+- Reste : planches enfant/adulte de Lémy (déjà dans `assets-src/`, à découper), Fosy/Kely, mondes 2-4, `assets-src/` trop lourd (14 Mo) à revoir, contenu 2-4 et 8-10, banc de perf.
+
 ## 2026-12-17 (Claude, session locale) — maquette du parcours
 - Fait : `maquette/parcours.html` (8 écrans cliquables : titre ▶, présentation, choix de l'ami, âge confié à l'adulte, accueil, mission « les mangues de Lémy » en 5 défis, cadeau, au revoir). Le jeu n'est pas modifié. Poussée sur la branche.
 - Ajouts : panier avec reprise et vidage, retour, bouton vert dont l'aide s'efface, espace adulte (appui long) avec trois réglages (automatique, toujours, une seule fois).
