@@ -34,7 +34,10 @@ function worldHtml(inner,mode){
   const owned=(P.owned||[]).map(goodBy).filter(g=>g&&g.kind==='deco').slice(0,DECO_SLOTS.length);
   return `<div class="world ${mode||tod()}"><div class="sky" aria-hidden="true">
     <div class="stars-bg"></div><div class="sun"></div><div class="land"></div>
-    <svg class="baobab" viewBox="0 0 100 130" aria-hidden="true"><path d="M38 128 C44 100 40 70 34 48 C30 38 38 34 42 40 L46 20 L50 38 L54 16 L58 38 L62 22 L64 40 C70 36 74 44 68 52 C62 72 58 100 64 128 Z" fill="#8a5a3a"/><g fill="#3f8f4d"><circle cx="40" cy="30" r="14"/><circle cx="58" cy="22" r="16"/><circle cx="72" cy="36" r="12"/></g></svg>
+    <svg class="cloud" style="left:6%;top:10%" viewBox="0 0 80 30" aria-hidden="true"><path d="M10 26 Q0 26 4 18 Q8 10 18 14 Q22 2 38 6 Q50 0 58 12 Q76 10 76 22 Q76 26 70 26Z" fill="#fff" opacity=".85"/></svg>
+    <svg class="cloud" style="left:52%;top:20%;width:70px" viewBox="0 0 80 30" aria-hidden="true"><path d="M10 26 Q0 26 4 18 Q8 10 18 14 Q22 2 38 6 Q50 0 58 12 Q76 10 76 22 Q76 26 70 26Z" fill="#fff" opacity=".7"/></svg>
+    <svg class="baobab" viewBox="0 0 120 150" aria-hidden="true"><path d="M44 148 C50 128 42 112 40 92 C38 72 46 58 44 46 L76 46 C74 58 82 72 80 92 C78 112 70 128 78 148 Z" fill="#9a6a45"/><path d="M52 140 C56 110 52 80 54 50 M68 140 C66 110 70 80 66 50" stroke="#7d5232" stroke-width="3" fill="none" opacity=".6"/><g stroke="#8a5a3a" stroke-width="6" stroke-linecap="round" fill="none"><path d="M60 48 L24 26"/><path d="M60 48 L96 24"/><path d="M60 48 L60 18"/></g><g fill="#3f9a50"><ellipse cx="22" cy="20" rx="22" ry="11"/><ellipse cx="60" cy="10" rx="24" ry="11"/><ellipse cx="98" cy="18" rx="22" ry="11"/></g><g fill="#58b565"><ellipse cx="20" cy="16" rx="14" ry="6"/><ellipse cx="60" cy="6" rx="15" ry="6"/><ellipse cx="98" cy="14" rx="14" ry="6"/></g></svg>
+    
     ${owned.map((g,i)=>`<span class="deco" style="left:${DECO_SLOTS[i][0]}%;bottom:${DECO_SLOTS[i][1]}">${g.e}</span>`).join('')}
   </div>${inner}</div>`;
 }
