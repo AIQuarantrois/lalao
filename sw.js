@@ -1,7 +1,7 @@
 /* Hors ligne : tout le jeu est mis en cache au premier lancement.
    Changer V à chaque nouvelle version publiée pour forcer la mise à jour. */
-const V='lalao-v12';
-const SHELL=['./','index.html','manifest.webmanifest','fonts/andika-400.woff2','fonts/andika-700.woff2','icons/icon-192.png','icons/icon-512.png','audio/index.json','css/shell.css','js/companion.js','js/world.js','img/manifest.json'];
+const V='lalao-v13';
+const SHELL=['./','index.html','manifest.webmanifest','fonts/andika-400.woff2','fonts/andika-700.woff2','icons/icon-192.png','icons/icon-512.png','audio/index.json','css/shell.css','js/companion.js','js/say.js','js/world.js','img/manifest.json'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{}))).then(()=>fetch('audio/index.json').then(r=>r.json()).then(j=>Promise.all(Object.values(j).flatMap(m=>Object.values(m)).map(f=>c.add('audio/'+f).catch(()=>{})))).catch(()=>{}))).then(()=>self.skipWaiting()));
 });

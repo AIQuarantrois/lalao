@@ -2,6 +2,11 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-19 (Claude, session cloud) — introduction et consignes sonores
+- Fait : introduction du jeu (écran Lalao → 3 icônes lire/compter/écrire → écouter/regarder/toucher, voix + animation, bouton passer ; rejouable par ❓ à l'accueil), consigne parlée + démo animée à la 1re entrée dans chaque activité, voix sur transitions/cadeau/sommeil, confettis + jingle à l'ouverture du cadeau, fondu entre écrans.
+- 40 clips Piper ajoutés (`audio/*/say_*.mp3`, textes dans `js/say.js`). À réenregistrer avec le mode guidé quand voix humaines disponibles. `sw.js` v13.
+- Reste : bouton « son coupé », banc de perf, contenu 2-4 / 8-10, espace parents.
+
 ## 2026-12-19 (Claude, session cloud) — tranche verticale
 - Fait : choix du compagnon (5), accueil « monde » (jour/soir/nuit), parcours 3 étapes (lire 5 / compter 4 / écrire 2), cadeau (12 objets provisoires : chapeaux portés, décors posés dans le monde), écran de sommeil, sac. Compagnon réactif en jeu (joie / oups).
 - Fichiers : `js/companion.js` (SVG provisoires + interface sprites via `img/manifest.json`), `js/world.js`, `css/shell.css`; `index.html` branché; `sw.js` v11.

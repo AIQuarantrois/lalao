@@ -128,6 +128,7 @@ label.chk input{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="js/companion.js"></script>
+<script src="js/say.js"></script>
 <script src="js/world.js"></script>
 </head>
 <body>
@@ -310,7 +311,8 @@ function speakTts(text){
     if(cf){
       try{
         try{speechSynthesis.cancel()}catch(e){}
-        const a=new Audio('audio/'+cf); let d=false; const fin=ok=>{if(!d){d=true;if(ok)res(true);else speakDevice(text).then(res)}};
+        try{if(window.curA)curA.pause()}catch(e){}
+        const a=new Audio('audio/'+cf); window.curA=a; let d=false; const fin=ok=>{if(!d){d=true;if(ok)res(true);else speakDevice(text).then(res)}};
         a.onended=()=>fin(true); a.onerror=()=>fin(false);
         const p=a.play(); if(p&&p.catch) p.catch(()=>fin(false));
         return;
@@ -358,7 +360,7 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){view=v;window.scrollTo(0,0);({home,welcome,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
+function show(v){view=v;window.scrollTo(0,0);({home,intro,welcome,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
 
 /* ---------- Accueil : voir js/world.js ---------- */
 function setLang(l){
@@ -368,6 +370,7 @@ function setLang(l){
 /* ---------- Jeu ---------- */
 function startSession(t,o){
   o=o||{};
+  if(!(P.seen&&P.seen[t])) return instruct(t,()=>startSession(t,o));
   S={journey:!!o.journey,track:t,n:0,len:o.len||(t==='ecrire'?5:SESSION_LEN),stars:0,flags:[],target:null,last:null,missed:false,lock:false,timer:null,counted:0,
      m0:new Set(ITEMS.filter(i=>mastered(i.id)).map(i=>i.id))};
   if(t==='ecrire') nextGlyph(); else nextRound();
