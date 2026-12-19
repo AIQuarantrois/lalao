@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lalao : maquette du style bois (écran Lire)</title>
+<style>
+@font-face{font-family:'Andika';font-weight:700;src:url(../fonts/andika-700.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Andika',sans-serif;color:#4a2408;min-height:100dvh;overflow:hidden;background:#e8a45c}
+/* décor adouci : les lettres restent le seul élément net et contrasté */
+.fond{position:fixed;inset:-8px;background:url(../img/monde-foret.webp) center/cover;filter:blur(3px)}
+.voile{position:fixed;inset:0;background:rgba(255,244,222,.28)}
+main{position:relative;height:100dvh;max-width:520px;margin:0 auto;padding:12px;display:flex;flex-direction:column}
+button{border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.rond{background:url(../img/ui-bouton.webp) center/100% 100%;display:grid;place-items:center;border-radius:50%}
+.rond svg{width:46%;height:46%}
+.haut{display:flex;align-items:center;gap:10px}
+.x{width:64px;height:65px;flex:none}
+.barre{flex:1;height:30px;border:4px solid #d9861c;outline:3px solid #3d1c05;border-radius:20px;background:#fdeec2;overflow:hidden}
+.barre i{display:block;height:100%;width:40%;background:#4caf3d;border-radius:12px;box-shadow:inset 0 5px 0 rgba(255,255,255,.35)}
+.question{display:flex;align-items:center;margin-top:5vh}
+.question img{width:36%;max-width:180px;flex:none}
+.bulle{flex:1;aspect-ratio:520/255;background:url(../img/ui-bulle.webp) center/100% 100%;display:grid;place-items:center;padding-left:6%}
+.son{width:44%;aspect-ratio:220/223}
+.cartes{display:flex;gap:8px;margin:auto 0}
+.carte{flex:1;aspect-ratio:320/380;background:url(../img/ui-carte.webp) center/100% 100%;font-size:min(19vw,104px);font-weight:700;line-height:1;transition:transform .08s}
+.carte:active{transform:scale(.95)}
+.carte.bon{filter:drop-shadow(0 0 12px #3fbf2f) drop-shadow(0 0 4px #3fbf2f);transform:translateY(-10px)}
+.carte.non{animation:non .35s}
+@keyframes non{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div class="fond"></div><div class="voile"></div>
+<main>
+  <div class="haut">
+    <button class="x rond" aria-label="Quitter"><svg viewBox="0 0 24 24" stroke="#fff" stroke-width="4.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="barre"><i></i></div>
+  </div>
+  <div class="question">
+    <img id="mate" src="../img/lemy.webp" alt="Lémy">
+    <div class="bulle"><button class="son rond" aria-label="Réécouter"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></div>
+  </div>
+  <div class="cartes">
+    <button class="carte">a</button>
+    <button class="carte">i</button>
+    <button class="carte">u</button>
+  </div>
+</main>
+<script>
+/* Démonstration seulement : « a » est la bonne réponse, sans son. */
+const mate=document.getElementById('mate');
+document.querySelectorAll('.carte').forEach(c=>c.onclick=()=>{
+  const bon=c.textContent==='a';
+  c.classList.remove('bon','non'); void c.offsetWidth; c.classList.add(bon?'bon':'non');
+  mate.src='../img/lemy-'+(bon?'cheer':'oops')+'.webp';
+});
+</script>
+</body>
+</html>
