@@ -2,6 +2,13 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-19 (Claude, session cloud) — tranche verticale
+- Fait : choix du compagnon (5), accueil « monde » (jour/soir/nuit), parcours 3 étapes (lire 5 / compter 4 / écrire 2), cadeau (12 objets provisoires : chapeaux portés, décors posés dans le monde), écran de sommeil, sac. Compagnon réactif en jeu (joie / oups).
+- Fichiers : `js/companion.js` (SVG provisoires + interface sprites via `img/manifest.json`), `js/world.js`, `css/shell.css`; `index.html` branché; `sw.js` v11.
+- Sprites : quand `img/manifest.json` contiendra `{ "lemy": {"1": {"idle":"img/perso/lemy1/idle.webp", ...}}}`, ils remplacent les SVG sans changer le code.
+- Testé (Playwright 390×800) : parcours complet, persistance, 0 erreur console. Non testé : appareil réel, perf throttlée, tests enfants.
+- Reste : banc de perf, contenu 2-4 et 8-10, espace parents + barrière parentale, collection étendue (sprites), voix humaines.
+
 ## 2026-12-19 (Claude, session cloud)
 - Fait : `tools/slice_sheet.py` (découpe d'une planche sur fond uni — magenta ou rose, détecté automatiquement — en sprites WebP transparents, retrait des poches de fond, ordre de lecture, manifeste). Testé sur un échantillon Canva (5 poses OK).
 - Usage : `python tools/slice_sheet.py assets-src/perso-lemy-1.png --out img/perso/lemy1 --names idle,cheer,oops,wave,sleep,avatar`

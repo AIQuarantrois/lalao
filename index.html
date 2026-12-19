@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#12332b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/shell.css">
 <style>
 @font-face{font-family:'Andika';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/andika-400.woff2) format('woff2')}
 @font-face{font-family:'Andika';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/andika-700.woff2) format('woff2')}
@@ -126,6 +127,8 @@ label.chk input{width:22px;height:22px}
 .packs{display:flex;flex-wrap:wrap;gap:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="js/companion.js"></script>
+<script src="js/world.js"></script>
 </head>
 <body>
 <div class="lamba" aria-hidden="true"></div>
@@ -355,44 +358,17 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){view=v;window.scrollTo(0,0);({home,game:renderGame,write:renderWrite,end,studio,guided})[v]()}
+function show(v){view=v;window.scrollTo(0,0);({home,welcome,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
 
-/* ---------- Accueil : la carte tissée ---------- */
-function mapHtml(t){
-  const un=unlocked(t);
-  return '<div class="map" aria-hidden="true">'+TR[t].stages.map((s,si)=>'<div class="mrow">'+s.items.map(i=>{
-    const c=si>=un?'lock':mastered(i.id)?'done':P.hist[i.id]?'seen':'open';
-    return `<span class="mc ${c}">${i.text}</span>`}).join('')+'</div>').join('')+'</div>';
-}
+/* ---------- Accueil : voir js/world.js ---------- */
 function setLang(l){
   if(!LANGS[l]||LANGS[l].enabled===false||l===LANG) return;
   LANG=l; P.lang=l; save(); build(); show('home');
 }
-function home(){
-  app.innerHTML=`<section class="home">
-    <div class="trio">
-      <div class="col" style="--tc:var(--red);--td:var(--red-dark)"><button class="go" data-t="lire" aria-label="${U('lire')}">a</button>${mapHtml('lire')}</div>
-      <div class="col" style="--tc:var(--leaf);--td:var(--leaf-dark)"><button class="go" data-t="compter" aria-label="${U('compter')}">1</button>${mapHtml('compter')}</div>
-      <div class="col" style="--tc:var(--blue);--td:var(--blue-dark)"><button class="go" data-t="ecrire" aria-label="${U('ecrire')}">${ico.pencil}</button>${mapHtml('ecrire')}</div>
-    </div>
-    <div class="foot">
-      <div class="langs">${enabledLangs().map(l=>`<button class="chip ${l===LANG?'on':''}" data-lang="${l}" aria-label="${LANGS[l].name}">${LANGS[l].label}</button>`).join('')}</div>
-      <div class="gearwrap"><button id="gear" aria-label="Espace adulte, appui long">${ico.gear}</button><span>Espace adulte : appui long</span></div>
-    </div>
-  </section>`;
-  document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{ctx();startSession(b.dataset.t)});
-  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-  const g=$('#gear'); let hold=null;
-  const stop=()=>{g.classList.remove('holding'); if(hold){clearTimeout(hold);hold=null}};
-  g.addEventListener('pointerdown',()=>{g.classList.add('holding');hold=setTimeout(()=>{hold=null;show('studio')},1200)});
-  ['pointerup','pointerleave','pointercancel'].forEach(ev=>g.addEventListener(ev,stop));
-  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')show('studio')});
-  g.addEventListener('contextmenu',e=>e.preventDefault());
-}
-
 /* ---------- Jeu ---------- */
-function startSession(t){
-  S={track:t,n:0,len:t==='ecrire'?5:SESSION_LEN,stars:0,flags:[],target:null,last:null,missed:false,lock:false,timer:null,counted:0,
+function startSession(t,o){
+  o=o||{};
+  S={journey:!!o.journey,track:t,n:0,len:o.len||(t==='ecrire'?5:SESSION_LEN),stars:0,flags:[],target:null,last:null,missed:false,lock:false,timer:null,counted:0,
      m0:new Set(ITEMS.filter(i=>mastered(i.id)).map(i=>i.id))};
   if(t==='ecrire') nextGlyph(); else nextRound();
 }
@@ -410,7 +386,7 @@ function hintTile(){
 }
 function nextRound(){
   clearTimeout(S.timer);
-  if(S.n>=S.len) return show('end');
+  if(S.n>=S.len) return finishSession();
   const {target,pool}=pickTarget(S.track);
   const distr=shuffle(pool.filter(i=>i!==target)).slice(0,2);
   S.target=target; S.last=target.id; S.missed=false; S.lock=false; S.counted=0; S.options=shuffle([target,...distr]);
@@ -426,11 +402,12 @@ function renderGame(){
   const isC=S.track==='compter';
   const frame=isC?'<div class="frame">'+Array.from({length:10},(_,k)=>k<S.target.n?`<button class="fc fill" aria-label="${k+1}"></button>`:'<span class="fc"></span>').join('')+'</div>':'';
   app.innerHTML=`<section class="game ${S.track}">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="dots" id="dots">${dotsHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="pet sm" id="pc"></div>${journeyMarks()}<div class="dots" id="dots">${dotsHtml()}</div></div>
     ${frame}
     <button class="ear" id="ear" aria-label="Écouter">${ico.ear}</button>
     <div class="tiles">${S.options.map(o=>`<button class="tile" data-id="${o.id}">${o.text}</button>`).join('')}</div>
   </section>`;
+  bindPet('#pc','sm','idle');
   $('#back').onclick=()=>{clearTimeout(S.timer);show('home')};
   $('#ear').onclick=()=>{const e=$('#ear');e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');play(S.target.id)};
   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>choose(b));
@@ -445,7 +422,7 @@ function choose(btn){
   if(btn.dataset.id===target.id){
     S.lock=true; clearTimeout(S.timer);
     document.querySelectorAll('.tile.hint').forEach(x=>x.classList.remove('hint'));
-    btn.classList.add('right'); chime();
+    btn.classList.add('right'); chime(); petMood('cheer',1500);
     if(!S.missed){rec(target.id,true);S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
     P.rounds++; save();
     S.n++; $('#dots').innerHTML=dotsHtml();
@@ -453,7 +430,7 @@ function choose(btn){
     setTimeout(nextRound,1700);
   }else{
     if(!S.missed){S.missed=true;rec(target.id,false)}
-    btn.classList.add('wrong'); btn.disabled=true;
+    btn.classList.add('wrong'); btn.disabled=true; petMood('oops',1200);
     setTimeout(()=>play(target.id),450);
     clearTimeout(S.timer); S.timer=setTimeout(hintTile,1400); /* indice après une erreur */
   }
@@ -521,7 +498,7 @@ const W_TOL=14, W_OFF=24, W_START=15, W_WIN=45, BLUE='#2f6fb2';
 let W=null;
 
 function nextGlyph(){
-  if(S.n>=S.len) return show('end');
+  if(S.n>=S.len) return finishSession();
   const {target}=pickTarget('ecrire');
   S.target=target; S.last=target.id;
   W={item:target,strokes:GL[target.glyph].map(dense),k:0,prog:0,active:false,locked:false,ink:[],curInk:null,errors:0,step:'demo',t0:performance.now(),dm:null,pulse:0,mini:false};
@@ -534,14 +511,14 @@ function finishStroke(){
   if(W.k>=W.strokes.length) glyphDone();
 }
 function glyphDone(){
-  const it=W.item, my=W, g=it.glyph; W.locked=true; chime(); rec(it.id,W.errors===0);
+  const it=W.item, my=W, g=it.glyph; W.locked=true; chime(); petMood('cheer',1500); rec(it.id,W.errors===0);
   setTimeout(()=>{ const L=LANGS[LANG]; if(/^[1-9]$/.test(g)) play(LANG+'/n'+g); else if(g==='0') speakTts(L.zero||'0'); else { const r=byId[LANG+'/'+g]; if(r&&sons[r.id]) play(r.id); else speakTts(g) } },300);
   setTimeout(()=>{ if(W!==my||view!=='write') return; W.step='copy'; W.locked=false; W.ink=[]; },1500);
 }
 function renderWrite(){
   const my=W;
   app.innerHTML=`<section class="game ecrire">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="dots" id="dots">${dotsHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="pet sm" id="pc"></div>${journeyMarks()}<div class="dots" id="dots">${dotsHtml()}</div></div>
     <div class="board"><canvas id="cv" aria-label="Zone d'écriture"></canvas></div>
     <div class="wtools"><canvas id="mini" width="96" height="116"></canvas><button class="icon" id="rp" aria-label="Revoir">${ico.replay}</button><button class="icon" id="er" aria-label="Effacer">${ico.erase}</button><button class="icon ok" id="ok" aria-label="Terminé">${ico.check}</button></div>
   </section>`;
@@ -568,6 +545,7 @@ function renderWrite(){
   });
   const up=()=>{ if(W!==my) return; if(W.step==='trace'&&W.active){W.active=false;W.prog=0} W.curInk=null };
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+  bindPet('#pc','sm','idle');
   $('#back').onclick=()=>show('home');
   $('#rp').onclick=()=>{ if(W.step!=='trace'||W.locked) return; W.step='demo'; W.t0=performance.now(); W.k=0; W.prog=0; W.active=false };
   $('#er').onclick=()=>{ if(W.step==='copy') W.ink=[] };
@@ -792,6 +770,7 @@ async function migrateSons(o){ /* anciennes voix (sans langue) = malagasy */
 }
 build();
 if(hasTts()) try{speechSynthesis.getVoices()}catch(e){}
+Pet.loadSprites();
 idbAll().then(async o=>{sons=await migrateSons(o||{})}).catch(()=>{}).then(loadDefaultPack).finally(()=>show('home'));
 </script>
 </body>
