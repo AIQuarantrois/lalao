@@ -1,0 +1,21 @@
+{
+ "lemy": {
+  "idle": "img/lemy.webp",
+  "cheer": "img/lemy-cheer.webp",
+  "oops": "img/lemy-oops.webp",
+  "wave": "img/lemy-wave.webp"
+ },
+ "cameo": {
+  "idle": "img/cameo.webp",
+  "cheer": "img/cameo-cheer.webp",
+  "oops": "img/cameo-oops.webp",
+  "wave": "img/cameo-wave.webp"
+ },
+ "zebo": {
+  "idle": "img/zebo.webp",
+  "cheer": "img/zebo-cheer.webp",
+  "sleep": "img/zebo-dodo.webp",
+  "oops": "img/zebo-tete.webp",
+  "wave": "img/zebo-tete.webp"
+ }
+}
