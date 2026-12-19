@@ -286,6 +286,7 @@ function unlocked(t){
 let ac=null;
 function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); return ac}
 function note(freq,t0,dur,vol){
+  if(P.mute) return;
   const c=ctx(),o=c.createOscillator(),g=c.createGain();
   o.type='sine'; o.frequency.value=freq; o.connect(g); g.connect(c.destination);
   const t=c.currentTime+t0; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
@@ -307,6 +308,7 @@ let CLIPS={};
 fetch('audio/index.json').then(r=>r.ok?r.json():{}).then(j=>{CLIPS=j}).catch(()=>{});
 function speakTts(text){
   return new Promise(res=>{
+    if(P.mute) return res(true);
     const cf=CLIPS[LANG]&&CLIPS[LANG][text];
     if(cf){
       try{
@@ -337,6 +339,7 @@ function speakDevice(text){
 }
 function play(id){
   return new Promise(res=>{
+    if(P.mute) return res();
     if(sons[id]){
       try{
         const u=urls[id]||(urls[id]=URL.createObjectURL(sons[id]));
@@ -360,7 +363,7 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){view=v;window.scrollTo(0,0);({home,intro,welcome,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
+function show(v){try{if(S){clearTimeout(S.idleT)}clearTimeout(window.homeIdle)}catch(e){}view=v;window.scrollTo(0,0);({home,intro,welcome,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
 
 /* ---------- Accueil : voir js/world.js ---------- */
 function setLang(l){
@@ -395,7 +398,12 @@ function nextRound(){
   S.target=target; S.last=target.id; S.missed=false; S.lock=false; S.counted=0; S.options=shuffle([target,...distr]);
   show('game');
   setTimeout(()=>{if(view==='game'&&S.target===target) play(target.id)},350);
-  if(P.rounds<2) S.timer=setTimeout(hintTile,2200); /* démonstration pour les tout premiers tours */
+  if(P.rounds<2) S.timer=setTimeout(hintTile,2200);
+  armIdle(); /* démonstration pour les tout premiers tours */
+}
+function armIdle(){ /* l'enfant ne touche plus : on rejoue le son et on montre la réponse */
+  clearTimeout(S.idleT);
+  S.idleT=setTimeout(()=>{ if(view==='game'&&!S.lock){ play(S.target.id); hintTile(); petMood('wave',1500); armIdle() } },9000);
 }
 function dotsHtml(){
   return Array.from({length:S.len},(_,k)=>{
@@ -405,12 +413,13 @@ function renderGame(){
   const isC=S.track==='compter';
   const frame=isC?'<div class="frame">'+Array.from({length:10},(_,k)=>k<S.target.n?`<button class="fc fill" aria-label="${k+1}"></button>`:'<span class="fc"></span>').join('')+'</div>':'';
   app.innerHTML=`<section class="game ${S.track}">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="pet sm" id="pc"></div>${journeyMarks()}<div class="dots" id="dots">${dotsHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="pet sm" id="pc"></div><button class="icon" id="help" aria-label="?">❓</button><button class="icon" id="mute" aria-label="Son">${P.mute?'🔇':'🔊'}</button></div>
+    ${journeyMarks()}<div class="dots" id="dots" style="align-self:center">${dotsHtml()}</div>
     ${frame}
     <button class="ear" id="ear" aria-label="Écouter">${ico.ear}</button>
     <div class="tiles">${S.options.map(o=>`<button class="tile" data-id="${o.id}">${o.text}</button>`).join('')}</div>
   </section>`;
-  bindPet('#pc','sm','idle');
+  bindPet('#pc','sm','idle'); bindBar();
   $('#back').onclick=()=>{clearTimeout(S.timer);show('home')};
   $('#ear').onclick=()=>{const e=$('#ear');e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');play(S.target.id)};
   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>choose(b));
@@ -423,7 +432,7 @@ function choose(btn){
   if(S.lock||btn.disabled) return;
   const target=S.target;
   if(btn.dataset.id===target.id){
-    S.lock=true; clearTimeout(S.timer);
+    S.lock=true; clearTimeout(S.timer); clearTimeout(S.idleT);
     document.querySelectorAll('.tile.hint').forEach(x=>x.classList.remove('hint'));
     btn.classList.add('right'); chime(); petMood('cheer',1500);
     if(!S.missed){rec(target.id,true);S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
@@ -432,7 +441,7 @@ function choose(btn){
     setTimeout(()=>{if(view==='game'&&S.target===target) play(target.id)},380); /* on réentend le son avec la bonne réponse */
     setTimeout(nextRound,1700);
   }else{
-    if(!S.missed){S.missed=true;rec(target.id,false)}
+    armIdle(); if(!S.missed){S.missed=true;rec(target.id,false)}
     btn.classList.add('wrong'); btn.disabled=true; petMood('oops',1200);
     setTimeout(()=>play(target.id),450);
     clearTimeout(S.timer); S.timer=setTimeout(hintTile,1400); /* indice après une erreur */
@@ -521,7 +530,8 @@ function glyphDone(){
 function renderWrite(){
   const my=W;
   app.innerHTML=`<section class="game ecrire">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="pet sm" id="pc"></div>${journeyMarks()}<div class="dots" id="dots">${dotsHtml()}</div></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><div class="pet sm" id="pc"></div><button class="icon" id="help" aria-label="?">❓</button><button class="icon" id="mute" aria-label="Son">${P.mute?'🔇':'🔊'}</button></div>
+    ${journeyMarks()}<div class="dots" id="dots" style="align-self:center">${dotsHtml()}</div>
     <div class="board"><canvas id="cv" aria-label="Zone d'écriture"></canvas></div>
     <div class="wtools"><canvas id="mini" width="96" height="116"></canvas><button class="icon" id="rp" aria-label="Revoir">${ico.replay}</button><button class="icon" id="er" aria-label="Effacer">${ico.erase}</button><button class="icon ok" id="ok" aria-label="Terminé">${ico.check}</button></div>
   </section>`;
@@ -548,7 +558,7 @@ function renderWrite(){
   });
   const up=()=>{ if(W!==my) return; if(W.step==='trace'&&W.active){W.active=false;W.prog=0} W.curInk=null };
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-  bindPet('#pc','sm','idle');
+  bindPet('#pc','sm','idle'); bindBar();
   $('#back').onclick=()=>show('home');
   $('#rp').onclick=()=>{ if(W.step!=='trace'||W.locked) return; W.step='demo'; W.t0=performance.now(); W.k=0; W.prog=0; W.active=false };
   $('#er').onclick=()=>{ if(W.step==='copy') W.ink=[] };

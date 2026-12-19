@@ -69,7 +69,7 @@ function home(){
   const n=CHARS[P.pet.kind].name;
   app.innerHTML=`<section class="home2" style="flex:1;display:flex;flex-direction:column">
     ${worldHtml(`
-      <div class="topr"><button class="icon" id="replay" aria-label="?">❓</button><button class="icon" id="bagb" aria-label="${WX('bag')}">🎒</button></div>
+      <div class="topr"><button class="icon" id="replay" aria-label="?">❓</button><button class="icon" id="mutehome" aria-label="Son">${P.mute?'🔇':'🔊'}</button><button class="icon" id="bagb" aria-label="${WX('bag')}">🎒</button></div>
       <div class="bubble" id="bub">${first?WX('hi')(n):WX('back')(n)}</div>
       <div class="pet big" id="pet" role="img" aria-label="${n}"></div>
       <div class="pw"><button class="playbtn hop" id="play" aria-label="${WX('play')}">${ico.play}</button>${first?'<span class="finger fp">👆</span>':''}</div>
@@ -87,6 +87,8 @@ function home(){
   $('#replay').onclick=()=>{P.introDone=false;show('intro')};
   $('#play').onclick=()=>{ctx();startJourney()};
   $('#bagb').onclick=()=>show('bag');
+  $('#mutehome').onclick=()=>{P.mute=!P.mute;save();$('#mutehome').textContent=P.mute?'🔇':'🔊';stopSay()};
+  window.homeIdle=setTimeout(()=>{ if(!document.querySelector('#play'))return; const pw=document.querySelector('.pw'); if(pw&&!pw.querySelector('.finger')) pw.insertAdjacentHTML('beforeend','<span class="finger fp">👆</span>'); petMood('wave',2000); say('tap_play') },10000);
   document.querySelectorAll('.free button').forEach(b=>b.onclick=()=>{ctx();startSession(b.dataset.t)});
   $('#pet').onclick=()=>{ctx();petMood('cheer',1200);try{chime()}catch(e){}};
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
@@ -114,7 +116,12 @@ function interlude(t){
   bindPet('#pet','big','cheer')('cheer',1400); try{chime();say('go_'+t)}catch(e){}
   setTimeout(()=>{if(view==='inter'||document.querySelector('.inter'))runStop()},1500);
 }
-function journeyMarks(){return !S||!S.journey||!J?'':`<span class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<i class="${k<=J.i?'on':''}"></i>`).join('')}</span>`}
+function bindBar(){
+  const h=$('#help'),m=$('#mute'); if(!h) return;
+  h.onclick=()=>{ctx();say('inst_'+S.track)};
+  m.onclick=()=>{P.mute=!P.mute;save();m.textContent=P.mute?'🔇':'🔊';stopSay()};
+}
+function journeyMarks(){return !S||!S.journey||!J?'':`<div class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<b class="${k<J.i?'ok':k===J.i?'now':''}">${k<J.i?'✓':({lire:'a',compter:'1',ecrire:'✎'})[s[0]]}</b>`).join('<em></em>')}</div>`}
 
 /* ---------- Cadeau ---------- */
 function drawGift(){

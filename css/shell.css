@@ -135,3 +135,12 @@
 .f3{left:calc(50% - 10px);top:8px;animation:mv3 2.4s ease infinite}
 @keyframes mv3{0%{transform:translateY(0)}70%,100%{transform:translateY(100px)}}
 .intro .baobab,.instr .baobab,.intro .deco,.instr .deco{display:none}
+
+.game .bar .pet.sm{width:56px;margin:0 auto 0 4px}
+.game .bar .icon{width:52px;font-size:24px}
+.jmark{display:flex;align-items:center;justify-content:center;gap:0;align-self:center}
+.jmark b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.12);color:#fff;font-size:24px;font-weight:700}
+.jmark b.now{background:var(--tc);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--tc);animation:pulse 1.4s ease infinite}
+.jmark b.ok{background:var(--gold);color:var(--ink)}
+.jmark em{width:22px;height:5px;background:rgba(0,0,0,.15);border-radius:3px}
+.topr{flex-wrap:nowrap}
