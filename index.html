@@ -989,7 +989,11 @@ function guided(){
 }
 
 /* ---------- Démarrage ---------- */
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  const had=!!navigator.serviceWorker.controller; let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had&&!reloaded&&!(S&&S.target&&view==='game')){reloaded=true;location.reload()} }); /* nouvelle version : on recharge, sauf en pleine partie */
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 async function migrateSons(o){ /* anciennes voix (sans langue) = malagasy */
   for(const k of Object.keys(o)){ if(!k.includes('/')){ const nk='mg/'+k; await idbPut(nk,o[k]); await idbDel(k); o[nk]=o[k]; delete o[k] } }
   return o;
