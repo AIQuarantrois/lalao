@@ -185,6 +185,7 @@ label.chk input{width:22px;height:22px}
 <script src="js/companion.js"></script>
 <script src="js/petits.js"></script>
 <script src="js/grands.js"></script>
+<script src="js/parents.js"></script>
 <script src="js/say.js"></script>
 <script src="js/world.js"></script>
 </head>
@@ -477,7 +478,7 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){document.body.classList.remove('nuit');try{applyWorld()}catch(e){}try{if(S)clearTimeout(S.idleT);clearTimeout(window.homeIdle)}catch(e){} view=v;window.scrollTo(0,0);document.body.classList.toggle('world',['home','intro','gift','sleep','bag'].includes(v));document.body.classList.toggle('play',v==='game'||v==='write'||v==='end');({home,intro,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
+function show(v){document.body.classList.remove('nuit');try{applyWorld()}catch(e){}try{if(S)clearTimeout(S.idleT);clearTimeout(window.homeIdle)}catch(e){} view=v;window.scrollTo(0,0);document.body.classList.toggle('world',['home','intro','gift','sleep','bag'].includes(v));document.body.classList.toggle('play',v==='game'||v==='write'||v==='end');({home,intro,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided,gate,parents})[v]()}
 
 /* ---------- Compagnons : js/companion.js (sprites réels si présents dans img/manifest.json, sinon dessin provisoire) ---------- */
 const PETS=Object.fromEntries(CHAR_IDS.map(k=>[k,CHARS[k].name]));
@@ -553,7 +554,7 @@ function home(){
     <div class="hrow"><button class="icon" id="bagb" aria-label="${WX('bag')}">🎒</button><button class="icon" id="mutehome" aria-label="Son">${P.mute?'🔇':'🔊'}</button><button class="icon" id="replay" aria-label="?">?</button></div>
     <div class="foot">
       ${langChips()}
-      <div class="gearwrap"><button id="gear" aria-label="Espace adulte, appui long">${ico.gear}</button><span>Espace adulte : appui long</span></div>
+      <div class="gearwrap"><button id="gear" aria-label="Espace parents, appui long">${ico.gear}</button><span>Espace parents : appui long</span></div>
     </div>
   </section>`;
   document.querySelectorAll('.sign').forEach(b=>b.onclick=()=>{ctx();startSession(b.dataset.t)});
@@ -561,9 +562,9 @@ function home(){
   bindLang();
   const g=$('#gear'); let hold=null;
   const stop=()=>{g.classList.remove('holding'); if(hold){clearTimeout(hold);hold=null}};
-  g.addEventListener('pointerdown',()=>{g.classList.add('holding');hold=setTimeout(()=>{hold=null;show('studio')},1200)});
+  g.addEventListener('pointerdown',()=>{g.classList.add('holding');hold=setTimeout(()=>{hold=null;show(parentsOK?'parents':'gate')},1200)});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>g.addEventListener(ev,stop));
-  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')show('studio')});
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')show('gate')});
   g.addEventListener('contextmenu',e=>e.preventDefault());
 }
 
@@ -859,7 +860,7 @@ function studio(){
     return `<tr><td><b>${i.text}</b></td><td>${h?h.n:0}</td><td>${h?Math.round(100*h.ok/h.n)+' %':'-'}</td><td>${a===null?'-':Math.round(100*a)+' %'}</td></tr>`}).join('');
   const sec=(t,title)=>`<h2>${title}</h2>`+TR[t].stages.map((s,si)=>`<h3>Étape ${si+1} · ${s.label}</h3>`+s.items.map(row).join('')).join('');
   app.innerHTML=`<section class="adult">
-    <header><button class="icon" id="back" aria-label="Retour">${ico.home}</button><h1>Espace adulte</h1></header>
+    <header><button class="icon" id="back" aria-label="Retour">${ico.home}</button><h1>Voix et réglages</h1></header>
     <h2>Enfant</h2>
     <div class="packs" role="group" aria-label="Tranche d'âge">${BANDS.map(b=>`<button class="btn ${P.band===b?'on':''}" aria-pressed="${P.band===b}" data-act="band" data-id="${b}">${b.replace('-','–')} ans</button>`).join('')}</div>
     <div class="packs" role="group" aria-label="Compagnon">${Object.keys(PETS).map(k=>`<button class="btn ${P.pet===k?'on':''}" aria-pressed="${P.pet===k}" data-act="pet" data-id="${k}">${PETS[k]}</button>`).join('')}</div>
@@ -883,7 +884,7 @@ function studio(){
     <div class="note">Un son passe à l'étape suivante quand chaque son de l'étape a été joué au moins ${MASTERY_MIN} fois avec ${Math.round(MASTERY_ACC*100)} % de réussite sur les 5 derniers essais.</div>
   </section>`;
   window.scrollTo(0,y);
-  $('#back').onclick=()=>{stopRec();show('home')};
+  $('#back').onclick=()=>{stopRec();show('parents')};
   $('#gstart').onclick=()=>{G={list:ITEMS.filter(i=>i.track!=='ecrire'),i:Math.max(0,ITEMS.filter(i=>i.track!=='ecrire').findIndex(i=>!sons[i.id])),state:'idle',err:''};show('guided')};
   $('#unl').onchange=e=>{P.unlockAll=e.target.checked;save()};
   $('#reset').onclick=()=>{ if(!confirmReset){confirmReset=true;studio();setTimeout(()=>{confirmReset=false;if(view==='studio')studio()},3500)} else {P.hist={};P.rounds=0;save();confirmReset=false;msg='Progression remise à zéro.';studio()} };

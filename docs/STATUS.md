@@ -89,3 +89,8 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## 2026-12-20 — Palier facile du calcul (≤5)
 - Nouveau palier 0 du calcul : additions/soustractions ≤5. 5-7 ans : paliers 0 et 1 (≤5 puis ≤10). 8-10 ans : démarrent au palier 1 (`START` / `fromOf` dans index.html), donc ne voient pas le palier ≤5.
 - Mauvaises réponses de calcul resserrées (±1 à ±3, opérandes ; ±10 seulement pour les multiplications). sw v26.
+
+## 2026-12-20 — Espace parents + barrière parentale
+- `js/parents.js` : le bouton engrenage (appui long 1,2 s ou clavier) ouvre une **barrière** : calcul posé en toutes lettres (addition/soustraction à 2 chiffres, ou produit 6-9 × 7-9), pavé numérique ; 3 erreurs = blocage 60 s ; l'accès se referme en quittant l'espace.
+- Espace parents : onglets **Suivi** (progression par activité de la tranche, notions à retravailler), **Enfant** (tranche, compagnon, son coupé, tout débloquer), **Voix** (ouvre l'ancien « studio » d'enregistrement, renommé « Voix et réglages »), **Données** (vie privée, export JSON de la progression, remise à zéro).
+- Limite : barrière = dissuasion, pas de la sécurité. Un enfant de 10 ans motivé peut la franchir. Interface parents en français seulement. sw v27.
