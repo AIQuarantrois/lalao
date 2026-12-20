@@ -81,3 +81,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Consignes `inst_mots/epeler/calcul` + démos animées ; 61 clips Piper (provisoires) FR/EN ; `sw.js` v23.
 - Testé Playwright (parcours complet, 0 erreur). Non testé : téléphone réel, enfants, anglais, difficulté des tables.
 - Images dédiées zébu, caméléon, lémurien (planche Codex `mots-grands-1`), sw v24.
+
+## 2026-12-20 — Enrichissement 5-7 ans
+- 5-7 ans reçoivent aussi **Mots** (2 premiers paliers : mots courts) et **Calcul** (famille additions/soustractions ≤10, palier 1). Parcours 5-7 : lire, compter, écrire, mots (4 tours), calcul (4 tours). Pas d'« Écris » (épeler) en 5-7 : l'écriture reste le tracé. sw v25.
+- Testé Playwright (sessions mots/calcul en 5-7, 0 erreur). Le parcours complet avec tracé réel n'est pas automatisé. Difficulté à valider avec des enfants de 5-7 ans (soustraction ≤10 peut être dure pour 5 ans).

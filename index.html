@@ -286,9 +286,9 @@ const ACTIVITIES={
   trouver:{'2-4':Infinity},
   formes:{'2-4':Infinity},
   ecrire:{'5-7':Infinity},
-  mots:{'8-10':Infinity},
+  mots:{'5-7':2,'8-10':Infinity},
   epeler:{'8-10':Infinity},
-  calcul:{'8-10':Infinity}
+  calcul:{'5-7':1,'8-10':Infinity}
 };
 const maxStages=t=>ACTIVITIES[t][P.band]||0;
 const bandTracks=()=>Object.keys(ACTIVITIES).filter(t=>maxStages(t)>0);

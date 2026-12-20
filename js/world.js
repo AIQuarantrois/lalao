@@ -56,7 +56,7 @@ function bindHome(first){
 const JLEN={lire:5,compter:4,ecrire:2,trouver:5,formes:5,mots:5,epeler:3,calcul:5};
 let JSTOPS=[];
 let J=null;
-function startJourney(){JSTOPS=bandTracks().map(t=>[t,JLEN[t]||5]); J={i:0,stars:0,gained:0}; runStop()}
+function startJourney(){JSTOPS=bandTracks().map(t=>[t,(P.band==='5-7'&&{mots:4,calcul:4}[t])||JLEN[t]||5]); J={i:0,stars:0,gained:0}; runStop()}
 function runStop(){const [t,len]=JSTOPS[J.i]; startSession(t,{len,journey:true})}
 function finishSession(){ /* appelé quand une série est terminée */
   if(!S.journey) return show('end');
