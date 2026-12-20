@@ -1,0 +1,44 @@
+[
+ {
+  "name": "idle",
+  "file": "idle.webp",
+  "w": 329,
+  "h": 420,
+  "bytes": 30944
+ },
+ {
+  "name": "cheer",
+  "file": "cheer.webp",
+  "w": 359,
+  "h": 420,
+  "bytes": 33960
+ },
+ {
+  "name": "oops",
+  "file": "oops.webp",
+  "w": 333,
+  "h": 420,
+  "bytes": 32930
+ },
+ {
+  "name": "wave",
+  "file": "wave.webp",
+  "w": 314,
+  "h": 420,
+  "bytes": 32026
+ },
+ {
+  "name": "sleep",
+  "file": "sleep.webp",
+  "w": 420,
+  "h": 321,
+  "bytes": 26976
+ },
+ {
+  "name": "head",
+  "file": "head.webp",
+  "w": 420,
+  "h": 291,
+  "bytes": 24962
+ }
+]

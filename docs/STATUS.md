@@ -2,6 +2,19 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-19 (Claude, session cloud) — 5 compagnons × 3 stades découpés
+- Fait : planches Caméo, Zébo, Fosy, Kely (stades 1-3) découpées en `img/<perso><stade>/{idle,cheer,oops,wave,sleep,head}.webp` ; `img/manifest.json` complet (15 jeux de 6 sprites). Choix du compagnon : grille 3+2 avec les vrais visuels. `sw.js` v20.
+- `tools/slice_sheet.py` : nouvelle option `--grid CxR` (cases égales) ; utilisée pour Zébo-3 et Fosy-3 où la détection automatique perdait une pose. Fosy-3 : deux dessins touchent le bord de leur case, à surveiller (queue possiblement rognée).
+- Zébo stade 1 : poses « debout » et « salut » de la planche ont une patte en trop ; remplacées par la pose « explique » (idle, wave, oops).
+- Les anciens fichiers `img/lemy*.webp`, `cameo*.webp`, `zebo*.webp` ne sont plus utilisés par le jeu mais restent pour `maquette/`.
+- Reste : `assets-src/` (~30 Mo) hors Git, croissance peu visible entre stades, mondes 2-4, contenu 2-4 / 8-10.
+
+## 2026-12-19 (Claude, session cloud) — Lémy : 3 stades découpés
+- Fait : `assets-src/perso-lemy-{1,2,3}.png` découpés avec `tools/slice_sheet.py` en `img/lemy{1,2,3}/{idle,cheer,oops,wave,sleep,head}.webp` (6 sprites par stade, ~180 Ko/stade). `img/manifest.json` : Lémy par stade ; le jeu choisit le stade selon les items maîtrisés (<10 : 1, <30 : 2, sinon 3). Lémy dort enfin avec sa vraie pose.
+- Constat : la différence visuelle entre stades est faible (plutôt proportions) ; l'échelle du sprite grandit un peu (82/92/100 %). À durcir dans le prompt si on veut une vraie évolution.
+- Écran de sommeil : assombrissement via `body.nuit`.
+- Reste : Caméo et Zébo 3 stades + poses sleep, Fosy/Kely, `assets-src/` hors Git.
+
 ## 2026-12-19 (Claude, session cloud) — FUSION des deux lignes de travail
 - Constat : `main` (tranche verticale : compagnon, parcours, intro, consignes) et `etape-1-socle-moteur` (style bois, vrais sprites, tranches d'âge, « Compter vivant ») avaient divergé. Fusion faite : **base = branche** (vrais visuels, âges, compter vivant) + reports de main.
 - Repris de main : introduction du jeu (avant le choix d'âge), consigne parlée + démo la 1re fois pour Lire/Écrire, parcours en 3 étapes selon la tranche d'âge (bouton Jouer), cadeau/confettis, sommeil, sac (chapeaux/décors), bouton son coupé (🔊), bouton ? (consigne), relance après 9 s, doigt vers Jouer, 40 clips `say_*` (`js/say.js`, fonction `narr()`).

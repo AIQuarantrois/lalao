@@ -70,8 +70,8 @@ const Pet=(function(){
   }
   /* html(kind, stage, mood, hatEmoji) : renvoie le contenu d'un conteneur .pet */
   function html(kind,stage,mood,hatEmoji){
-    const pose=MOOD_POSE[mood]||'idle', sp=SPR[kind]&&(SPR[kind][pose]||SPR[kind].idle);
-    const inner=sp?`<img src="${sp}" alt="${CHARS[kind].name}" draggable="false" ${mood==='sleep'&&!SPR[kind].sleep?'style="filter:brightness(.8) saturate(.8)"':''}>`+(hatEmoji?`<span class="hat">${hatEmoji}</span>`:''):svg(kind,mood,hatEmoji);
+    const pose=MOOD_POSE[mood]||'idle', M=SPR[kind]&&(SPR[kind][stage]||SPR[kind]), sp=M&&(M[pose]||M.idle);
+    const inner=sp?`<img src="${sp}" alt="${CHARS[kind].name}" draggable="false" ${mood==='sleep'&&!M.sleep?'style="filter:brightness(.8) saturate(.8)"':''}>`+(hatEmoji?`<span class="hat">${hatEmoji}</span>`:''):svg(kind,mood,hatEmoji);
     return `<div class="petin" style="--ps:${STAGE_SCALE[stage]||1}">${inner}</div>`;
   }
   /* mount(el, opts) : dessine le compagnon dans el; renvoie une fonction mood(m, durée) */

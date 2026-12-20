@@ -102,7 +102,7 @@ function gift(){
 function sleep(){
   app.innerHTML=`<section class="sleepv" style="display:flex;flex-direction:column">${worldHtml(`
     <div class="zzz" aria-hidden="true">z z z</div><div class="pet big" id="pet"></div>`,'nuit')}</section>`;
-  bindPet('#pet','big','sleep');
+  bindPet('#pet','big','sleep'); document.body.classList.add('nuit');
   const w=document.querySelector('.sleepv');
   w.onclick=()=>{ctx();w.onclick=null;petMood('wave',1400);try{chime();narr('coucou')}catch(e){}
     document.querySelector('.zzz').outerHTML=`<div class="bois bubble">${WX('coucou')}</div>`; setTimeout(()=>show('home'),1500)};
