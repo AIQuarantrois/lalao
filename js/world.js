@@ -53,7 +53,7 @@ function bindHome(first){
 }
 
 /* ---------- Parcours : 3 étapes, puis cadeau ---------- */
-const JLEN={lire:5,compter:4,ecrire:2};
+const JLEN={lire:5,compter:4,ecrire:2,trouver:5,formes:5};
 let JSTOPS=[];
 let J=null;
 function startJourney(){JSTOPS=bandTracks().map(t=>[t,JLEN[t]||5]); J={i:0,stars:0,gained:0}; runStop()}
@@ -74,7 +74,7 @@ function bindBar(){
   h.onclick=()=>{ctx();narr('inst_'+S.track)};
   m.onclick=()=>{P.mute=!P.mute;save();m.textContent=P.mute?'🔇':'🔊';stopSay()};
 }
-function journeyMarks(){return !S||!S.journey||!J?'':`<div class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<b class="${k<J.i?'ok':k===J.i?'now':''}">${k<J.i?'✓':({lire:'a',compter:'1',ecrire:'✎'})[s[0]]}</b>`).join('<em></em>')}</div>`}
+function journeyMarks(){return !S||!S.journey||!J?'':`<div class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<b class="${k<J.i?'ok':k===J.i?'now':''}">${k<J.i?'✓':({lire:'a',compter:'1',ecrire:'✎',trouver:'🍌',formes:'▲'})[s[0]]}</b>`).join('<em></em>')}</div>`}
 
 /* ---------- Cadeau ---------- */
 function drawGift(){
@@ -86,6 +86,7 @@ function gift(){
   pdata(); P.sessions++;
   const nOpen=WORLDS.filter(([id])=>worldOpen(id)).length, newW=nOpen>(P.wSeen||1);
   if(newW){P.world=WORLDS[nOpen-1][0];applyWorld()} P.wSeen=nOpen; save();
+  if(newW) setTimeout(()=>narr('newland'),600);
   app.innerHTML=`<section class="gift" style="display:flex;flex-direction:column">${worldHtml(`
     <div class="bois bubble">${newW?WX('newland'):WX('gift')}</div>
     <div class="stars" aria-label="${J?J.stars:0} ★">${Array.from({length:J?J.stars:0},()=>ico.star).join('')}</div>
@@ -167,7 +168,9 @@ function instruct(t,cb){
   const demo={
    lire:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt"><b>a</b><b class="ok">i</b><b>o</b></div><span class="finger f1">👆</span></div>`,
    compter:`<div class="dm"><div class="dc"><i>1</i><i>2</i><i>3</i></div><div class="dt"><b>2</b><b class="ok">3</b><b>4</b></div><span class="finger f2">👆</span></div>`,
-   ecrire:`<div class="dm"><svg viewBox="0 0 60 80" class="dw"><path d="M30 8 L30 68" pathLength="1"/></svg><span class="finger f3">👆</span></div>`}[t];
+   ecrire:`<div class="dm"><svg viewBox="0 0 60 80" class="dw"><path d="M30 8 L30 68" pathLength="1"/></svg><span class="finger f3">👆</span></div>`,
+   trouver:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt dti"><b><img src="img/mot-pomme.webp" alt=""></b><b class="ok"><img src="img/mot-banane.webp" alt=""></b></div><span class="finger f1">👆</span></div>`,
+   formes:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt dti"><b>${shapeSvg('carre','#2f6fb2')}</b><b class="ok">${shapeSvg('rond','#e0412a')}</b></div><span class="finger f1">👆</span></div>`}[t];
   app.innerHTML=`<section class="instr">${worldHtml(`
     <div class="pet sm2" id="pet"></div>${demo}
     <button class="okbtn" id="go" aria-label="OK">▶</button>`)}</section>`;

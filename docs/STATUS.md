@@ -2,6 +2,13 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-20 (Claude, session cloud) — contenu 2-4 ans
+- Fait : 2 nouvelles activités pour les 2-4 ans, tout en images et en voix (`js/petits.js`) : **Trouve** (« Où est la banane ? », 16 mots de la banque lot 1 en 4 étapes de 4 ; 2 images aux tout premiers tours, puis 3) et **Formes** (couleurs, formes, formes+couleurs ; SVG). **Compter** passe à 1-5 (2 étapes). Parcours 2-4 = compter → trouve → formes.
+- Voix : 122 clips Piper ajoutés (question + félicitation par item, FR/EN, `audio/*/p_*.mp3`) + consignes `inst_trouver`, `inst_formes` et `newland` (« Un nouveau pays t'attend ! »). Provisoires, à réenregistrer.
+- Moteur : `buildPetits()` appelé par `build()`; items avec `praise`; `ACTIVITIES` étendu. `sw.js` v22.
+- Non fait : lignes d'enregistrement dans l'espace adulte pour ces 2 activités (seules leurs stats y apparaissent) ; sons d'animaux ; essai avec un enfant de 2-4 ans ; pomme avec visage (reste) ; litchi/coco/orange/banane = reconnaissance seulement.
+- Reste : contenu 8-10 ans, espace parents, banc de perf.
+
 ## 2026-12-20 (Claude, session cloud) — 4 mondes
 - Fait : décors rizière, plage, plateaux (Codex, style identique à la forêt) intégrés : `img/monde-<id>.webp` (720 px) + `-flou.webp`. Le fond du corps de page suit `body[data-w]` (accueil/cadeau/sommeil = image nette, jeux = flou).
 - Règle d'ouverture (`WORLDS` dans `js/world.js`) : forêt 0, rizière 5, plage 15, plateaux 30 items maîtrisés. À la fin d'un parcours, si un pays s'ouvre : « Un nouveau pays t'attend ! » et on y part. Choix manuel depuis le sac (miniatures, 🔒 si fermé). `sw.js` v21.

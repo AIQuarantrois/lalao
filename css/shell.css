@@ -157,3 +157,8 @@ body.play[data-w="plateaux"]{background-image:linear-gradient(#fff4de47,#fff4de4
 .bagg{gap:8px}
 .bagg button{min-height:0;font-size:30px;border-width:3px}
 .bag h1{color:#fff;text-shadow:0 2px 0 #3d1c05}
+.tile img,.tile svg{width:78%;height:78%;object-fit:contain}
+.dti b{width:78px;height:78px;padding:6px}
+.dti b img,.dti b svg{width:100%;height:100%;object-fit:contain}
+.sign .glyph img,.sign .glyph svg{width:56px;height:56px;object-fit:contain}
+.adult td img,.adult td svg{height:30px;width:auto;display:inline-block}
