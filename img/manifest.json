@@ -1,132 +1,23 @@
-{
- "lemy": {
-  "1": {
-   "idle": "img/lemy1/idle.webp",
-   "cheer": "img/lemy1/cheer.webp",
-   "oops": "img/lemy1/oops.webp",
-   "wave": "img/lemy1/wave.webp",
-   "sleep": "img/lemy1/sleep.webp",
-   "head": "img/lemy1/head.webp"
-  },
-  "2": {
-   "idle": "img/lemy2/idle.webp",
-   "cheer": "img/lemy2/cheer.webp",
-   "oops": "img/lemy2/oops.webp",
-   "wave": "img/lemy2/wave.webp",
-   "sleep": "img/lemy2/sleep.webp",
-   "head": "img/lemy2/head.webp"
-  },
-  "3": {
-   "idle": "img/lemy3/idle.webp",
-   "cheer": "img/lemy3/cheer.webp",
-   "oops": "img/lemy3/oops.webp",
-   "wave": "img/lemy3/wave.webp",
-   "sleep": "img/lemy3/sleep.webp",
-   "head": "img/lemy3/head.webp"
-  }
+[
+ {
+  "name": "mot-zebu",
+  "file": "mot-zebu.webp",
+  "w": 512,
+  "h": 422,
+  "bytes": 36152
  },
- "cameo": {
-  "1": {
-   "idle": "img/cameo1/idle.webp",
-   "cheer": "img/cameo1/cheer.webp",
-   "oops": "img/cameo1/oops.webp",
-   "wave": "img/cameo1/wave.webp",
-   "sleep": "img/cameo1/sleep.webp",
-   "head": "img/cameo1/head.webp"
-  },
-  "2": {
-   "idle": "img/cameo2/idle.webp",
-   "cheer": "img/cameo2/cheer.webp",
-   "oops": "img/cameo2/oops.webp",
-   "wave": "img/cameo2/wave.webp",
-   "sleep": "img/cameo2/sleep.webp",
-   "head": "img/cameo2/head.webp"
-  },
-  "3": {
-   "idle": "img/cameo3/idle.webp",
-   "cheer": "img/cameo3/cheer.webp",
-   "oops": "img/cameo3/oops.webp",
-   "wave": "img/cameo3/wave.webp",
-   "sleep": "img/cameo3/sleep.webp",
-   "head": "img/cameo3/head.webp"
-  }
+ {
+  "name": "mot-cameleon",
+  "file": "mot-cameleon.webp",
+  "w": 512,
+  "h": 399,
+  "bytes": 40682
  },
- "zebo": {
-  "1": {
-   "idle": "img/zebo1/oops.webp",
-   "cheer": "img/zebo1/cheer.webp",
-   "oops": "img/zebo1/oops.webp",
-   "wave": "img/zebo1/oops.webp",
-   "sleep": "img/zebo1/sleep.webp",
-   "head": "img/zebo1/head.webp"
-  },
-  "2": {
-   "idle": "img/zebo2/idle.webp",
-   "cheer": "img/zebo2/cheer.webp",
-   "oops": "img/zebo2/oops.webp",
-   "wave": "img/zebo2/wave.webp",
-   "sleep": "img/zebo2/sleep.webp",
-   "head": "img/zebo2/head.webp"
-  },
-  "3": {
-   "idle": "img/zebo3/idle.webp",
-   "cheer": "img/zebo3/cheer.webp",
-   "oops": "img/zebo3/oops.webp",
-   "wave": "img/zebo3/wave.webp",
-   "sleep": "img/zebo3/sleep.webp",
-   "head": "img/zebo3/head.webp"
-  }
- },
- "fosa": {
-  "1": {
-   "idle": "img/fosa1/idle.webp",
-   "cheer": "img/fosa1/cheer.webp",
-   "oops": "img/fosa1/oops.webp",
-   "wave": "img/fosa1/wave.webp",
-   "sleep": "img/fosa1/sleep.webp",
-   "head": "img/fosa1/head.webp"
-  },
-  "2": {
-   "idle": "img/fosa2/idle.webp",
-   "cheer": "img/fosa2/cheer.webp",
-   "oops": "img/fosa2/oops.webp",
-   "wave": "img/fosa2/wave.webp",
-   "sleep": "img/fosa2/sleep.webp",
-   "head": "img/fosa2/head.webp"
-  },
-  "3": {
-   "idle": "img/fosa3/idle.webp",
-   "cheer": "img/fosa3/cheer.webp",
-   "oops": "img/fosa3/oops.webp",
-   "wave": "img/fosa3/wave.webp",
-   "sleep": "img/fosa3/sleep.webp",
-   "head": "img/fosa3/head.webp"
-  }
- },
- "kely": {
-  "1": {
-   "idle": "img/kely1/idle.webp",
-   "cheer": "img/kely1/cheer.webp",
-   "oops": "img/kely1/oops.webp",
-   "wave": "img/kely1/wave.webp",
-   "sleep": "img/kely1/sleep.webp",
-   "head": "img/kely1/head.webp"
-  },
-  "2": {
-   "idle": "img/kely2/idle.webp",
-   "cheer": "img/kely2/cheer.webp",
-   "oops": "img/kely2/oops.webp",
-   "wave": "img/kely2/wave.webp",
-   "sleep": "img/kely2/sleep.webp",
-   "head": "img/kely2/head.webp"
-  },
-  "3": {
-   "idle": "img/kely3/idle.webp",
-   "cheer": "img/kely3/cheer.webp",
-   "oops": "img/kely3/oops.webp",
-   "wave": "img/kely3/wave.webp",
-   "sleep": "img/kely3/sleep.webp",
-   "head": "img/kely3/head.webp"
-  }
+ {
+  "name": "mot-lemurien",
+  "file": "mot-lemurien.webp",
+  "w": 488,
+  "h": 512,
+  "bytes": 42878
  }
-}
+]

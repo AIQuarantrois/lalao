@@ -3,12 +3,12 @@
    « Écris » : on entend le mot, on touche les lettres dans l'ordre.
    « Calcul »: additions, soustractions, tables ; les questions sont tirées au hasard dans une famille (la maîtrise se mesure par famille). */
 const MOTS8={ /* id:[image, mot FR, mot EN] — même banque que les 2-4 ans */
-  banane:['img/mot-banane.webp','banane','banana'],coco:['img/mot-coco.webp','coco','coconut'],zebu:['img/zebo1/oops.webp','zébu','zebu'],
+  banane:['img/mot-banane.webp','banane','banana'],coco:['img/mot-coco.webp','coco','coconut'],zebu:['img/mot-zebu.webp','zébu','zebu'],
   pomme:['img/mot-pomme.webp','pomme','apple'],mangue:['img/mot-mangue.webp','mangue','mango'],ananas:['img/mot-ananas.webp','ananas','pineapple'],
   papaye:['img/mot-papaye.webp','papaye','papaya'],litchi:['img/mot-litchi.webp','litchi','lychee'],tortue:['img/mot-tortue.webp','tortue','tortoise'],
   orange:['img/mot-orange.webp','orange','orange'],poisson:['img/mot-poisson.webp','poisson','fish'],abeille:['img/mot-abeille.webp','abeille','bee'],
   grenouille:['img/mot-grenouille.webp','grenouille','frog'],papillon:['img/mot-papillon.webp','papillon','butterfly'],
-  cameleon:['img/cameo1/idle.webp','caméléon','chameleon'],lemurien:['img/lemy1/idle.webp','lémurien','lemur']
+  cameleon:['img/mot-cameleon.webp','caméléon','chameleon'],lemurien:['img/mot-lemurien.webp','lémurien','lemur']
 };
 const NUMW={fr:['onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'],en:['eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']};
 const OPW={fr:{'+':'plus','−':'moins','×':'fois'},en:{'+':'plus','−':'minus','×':'times'}};
