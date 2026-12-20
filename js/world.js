@@ -89,7 +89,7 @@ function gift(){
   if(newW) setTimeout(()=>narr('newland'),600);
   app.innerHTML=`<section class="gift" style="display:flex;flex-direction:column">${worldHtml(`
     <div class="bois bubble">${newW?WX('newland'):WX('gift')}</div>
-    <div class="stars" aria-label="${J?J.stars:0} ★">${Array.from({length:J?J.stars:0},()=>ico.star).join('')}</div>
+    <div class="stars" aria-label="${J?J.stars:0} ★">${starsHtml(J?J.stars:0)}</div>
     <div class="pet big" id="pet"></div>
     <button class="giftbox" id="box" aria-label="${WX('tap')}">🎁</button>
     <div class="row2" id="acts" hidden></div>`)}</section>`;
@@ -101,7 +101,7 @@ function gift(){
     petMood('cheer',1800); try{jingle();confetti()}catch(e){}
     if(g&&g.kind==='hat') bindPet('#pet','big','cheer')('cheer',1800);
     const a=$('#acts'); a.hidden=false;
-    a.innerHTML=`<button class="big2 pri" id="sl">${WX('tomorrow')} 🌙</button><button class="big2" id="mo">${WX('more')}</button>`;
+    a.innerHTML=`<button class="big2 pri" id="sl">${WX('tomorrow')} ${IC('lune')}</button><button class="big2" id="mo">${WX('more')}</button>`;
     $('#sl').onclick=()=>{narr('tomorrow');show('sleep')}; $('#mo').onclick=()=>startJourney();
   };
 }
@@ -140,6 +140,7 @@ function intro(){
   const my=++introRun, live=()=>my===introRun&&document.querySelector('.intro');
   app.innerHTML=`<section class="intro">${worldHtml(`
     <div class="logo" id="logo"><span>Lalao</span></div>
+    <div class="buddy" id="intro-buddy" aria-hidden="true">${petHtml('lemy','wave')}</div>
     <div class="trio3" id="trio3" aria-hidden="true"><div class="ic r">a</div><div class="ic g">1</div><div class="ic b">${ico.crayon}</div></div>
     <div class="how" id="how" aria-hidden="true"><span>${IC('oreille')}</span><span>${ico.oeil}</span><span>${ico.main}</span></div>
     <button class="okbtn" id="start" aria-label="Jouer">${ico.play}</button>
@@ -193,3 +194,12 @@ function armIdle(){
   clearTimeout(S.idleT);
   S.idleT=setTimeout(()=>{ if(view==='game'&&!S.lock){ play(S.target.id); hintTile(); petMood('wave',1500); armIdle() } },9000);
 }
+
+/* ---------- Adaptation à la taille de l'écran : le jeu est dessiné pour ~420x820, on l'agrandit sur tablette/ordinateur ---------- */
+function fit(){
+  const vw=innerWidth, vh=innerHeight, land=vw/vh>1.25;
+  const k=Math.max(1,Math.min(vw/(land?1000:420),vh/820,2));
+  document.documentElement.style.setProperty('--k',k.toFixed(3));
+  if(document.body) document.body.classList.toggle('land',land);
+}
+addEventListener('resize',fit); addEventListener('orientationchange',fit); addEventListener('DOMContentLoaded',fit); fit();

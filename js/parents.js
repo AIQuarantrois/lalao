@@ -44,7 +44,7 @@ function gate(){
     <div class="note">${fr?'Cette zone est réservée aux adultes. Pour y entrer, résolvez ce calcul :':'This area is for adults. To enter, solve this sum:'}</div>
     <div class="gq">${GATE.txt}<span> = ?</span></div>
     <div class="gv" id="gv" aria-live="polite">${GATE.val||'&nbsp;'}</div>
-    <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="${fr?'Effacer':'Erase'}">⌫</button><button data-k="0">0</button><button data-k="ok" class="okk" aria-label="OK">✓</button></div>
+    <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="${fr?'Effacer':'Erase'}">⌫</button><button data-k="0">0</button><button data-k="ok" class="okk" aria-label="OK">${IC('valider')}</button></div>
     ${GATE.err?`<div class="msg">${fr?'Ce n\'est pas le bon résultat.':'That is not the right answer.'}</div>`:''}
   </section>`;
   $('#back').onclick=()=>{GATE=null;show('home')};

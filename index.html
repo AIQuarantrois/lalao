@@ -24,7 +24,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-ta
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:3px}
 .lamba{height:18px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,var(--ink) 28px 36px,var(--gold) 36px 64px,var(--ink) 64px 72px,var(--leaf) 72px 100px,var(--ink) 100px 108px)}
-#app{min-height:calc(100% - 18px);display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#app{zoom:var(--k,1);min-height:calc((100dvh - 18px) / var(--k,1));display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 svg{display:block}
 .icon{width:52px;height:52px;border-radius:16px;border:0;background:var(--card);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center}
 .icon:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
@@ -49,7 +49,7 @@ svg{display:block}
 /* Accueil : le monde (livre illustré) */
 body.world{background:#e8772e url(img/monde-foret.webp) center bottom/cover no-repeat fixed}
 body.world .lamba{display:none}
-body.world #app{min-height:100%}
+body.world #app{min-height:calc(100dvh / var(--k,1))}
 .scene{justify-content:flex-end;gap:2vh}
 .signs{display:flex;justify-content:center;gap:12px;width:100%;margin-bottom:auto;padding-top:5vh}
 .sign{flex:1;max-width:130px;min-height:152px;--ep:18px;font-weight:700;line-height:1;padding:2px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;position:relative;font-size:56px;margin-bottom:34px;filter:drop-shadow(0 6px 0 #3d1c0566)}
@@ -82,7 +82,7 @@ body.world #app{min-height:100%}
 /* Jeu : le décor adouci, et tout ce qu'on touche est en bois peint */
 body.play{background:linear-gradient(#fff4de47,#fff4de47),#e8a45c url(img/monde-foret-flou.webp) center/cover no-repeat fixed}
 body.play .lamba{display:none}
-body.play #app{min-height:100%}
+body.play #app{min-height:calc(100dvh / var(--k,1))}
 /* Planche de bois étirable, pour les formes de taille variable. */
 .bois,.sign,.pick,.praise,.setup h1,.end h1,.planche,.frame,.fresh .mc{border:solid transparent;border-width:var(--ep,16px);border-image:url(img/ui-carte.webp) 62 fill / var(--ep,16px) stretch;background:transparent;color:var(--brun)}
 .game{flex:1;display:flex;flex-direction:column;gap:14px}
@@ -95,7 +95,7 @@ body.play #app{min-height:100%}
 .prog{flex:1;height:30px;padding:4px;border:3px solid var(--trait);border-radius:20px;background:linear-gradient(#fdeec2,#fdeec2) content-box,repeating-linear-gradient(100deg,#f0a12a 0 18px,#d27d17 18px 22px,#f0a12a 22px 37px) border-box}
 .prog i{display:block;height:100%;border-radius:12px;background:#4caf3d;box-shadow:inset 0 4px 0 #ffffff59;transition:width .4s}
 .prompt{display:flex;align-items:center;gap:8px;position:relative}
-.mate{flex:none;width:clamp(96px,30vw,140px);height:clamp(110px,19vh,170px);display:flex;justify-content:center;align-items:flex-end}
+.mate{flex:none;width:clamp(112px,34vw,170px);height:clamp(132px,22vh,205px);display:flex;justify-content:center;align-items:flex-end}
 .mate img,.mate svg{max-width:100%;max-height:100%;width:auto;height:auto}
 .mate svg{width:100%;height:100%}
 .ear{flex:1;min-width:0;max-width:300px;aspect-ratio:520/255;border:0;background:url(img/ui-bulle.webp) center/100% 100%;display:grid;place-items:center;padding:0 0 0 6%}
@@ -105,7 +105,7 @@ body.play #app{min-height:100%}
 .ear.pulse{animation:pulse .5s ease}
 @keyframes pulse{50%{transform:scale(1.07)}}
 /* Le bravo prend la place de la bulle : il ne cache jamais les réponses. */
-.praise{position:absolute;left:calc(clamp(96px,30vw,140px) + 8px);right:0;top:50%;translate:0 -50%;z-index:1;--ep:22px;color:#2f7d1c;font-size:38px;font-weight:700;text-align:center;padding:2px;animation:pop .25s ease-out}
+.praise{position:absolute;left:calc(clamp(112px,34vw,170px) + 8px);right:0;top:50%;translate:0 -50%;z-index:1;--ep:22px;color:#2f7d1c;font-size:38px;font-weight:700;text-align:center;padding:2px;animation:pop .25s ease-out}
 @keyframes pop{from{scale:.5;opacity:0}}
 /* Compagnon vivant : il respire doucement, et bouge plus quand il parle. */
 .game.compter .mate img,.game.compter .mate svg{animation:souffle 3.2s ease-in-out infinite;transform-origin:50% 100%}
@@ -298,6 +298,7 @@ const fromOf=t=>(START[t]&&START[t][P.band])||0;
 const stagesOf=t=>TR[t].stages.slice(fromOf(t),maxStages(t));
 
 /* ---------- Icônes ---------- */
+const starsHtml=n=>n<=6?Array.from({length:n},()=>ico.star).join(''):`<span class="nstar">${ico.star}<b>× ${n}</b></span>`;
 const IC=n=>`<img class="ici" src="img/ic-${n}.webp" alt="" draggable="false">`;
 const ico={
   home:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12332b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>',
@@ -659,7 +660,7 @@ function end(){
   app.innerHTML=`<section class="end ${t}">
     ${t==='compter'?'<div class="mate fete" id="mate">'+petHtml(P.pet,'cheer')+'</div>':''}
     <h1>${U('bravo')}</h1>
-    <div class="stars" aria-label="${S.stars} étoiles">${Array.from({length:S.stars},()=>ico.star).join('')}</div>
+    <div class="stars" aria-label="${S.stars} étoiles">${starsHtml(S.stars)}</div>
     ${fresh.length?`<div class="fresh">${U('new')}<div class="mrow">${fresh.map(i=>`<span class="mc done">${i.text}</span>`).join('')}</div></div>`:''}
     <div class="row"><button class="icon" id="h" aria-label="${U('home')}">${ico.home}</button><button class="again" id="again" aria-label="${U('again')}">${ico.play}</button></div>
   </section>`;
