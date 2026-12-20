@@ -100,3 +100,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Remplacés : emojis 🔊🔇🎒❓👂, croix de retour (maintenant maison), engrenage, étoiles, bouton jouer, intro (titre sur plaque, tuiles a/1/crayon, bouton lancer, bouton passer).
 - Accueil à 5 activités (5-7 ans) sur deux rangées compactes au lieu d'une carte coupée.
 - Restent en emoji : 👀 (intro) et 👆 (main des démos) : il faut des icônes œil, main, crayon. Espace parents : icônes sombres inchangées volontairement (lisibilité sur fond clair). sw v29.
+
+## 2026-12-20 — Icônes 2 (œil, main, crayon…)
+- Planche `icones-ui-2` découpée : `ic-oeil|main|crayon|coeur|soleil|lune|plus|moins`. Remplacés : 👀 et 👆 (intro, démos de consigne, doigt d'aide de l'accueil), crayon de la tuile bleue. Panneaux de démo en bois.
+- Non utilisés pour l'instant : cœur, soleil, lune, plus, moins. Le crayon bleu SVG des cartes d'activité reste (le crème serait invisible sur la carte crème). sw v30.

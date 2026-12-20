@@ -304,7 +304,7 @@ const ico={
   ear:IC('ecoute'),
   play:IC('jouer'),
   gearsvg:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#587267" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
-  star:IC('etoile'),gear:IC('reglages'),accueil:IC('accueil'),sac:IC('sac'),aide:IC('aide'),son:IC('ecoute'),muet:IC('muet'),passer:IC('passer')
+  star:IC('etoile'),gear:IC('reglages'),main:IC('main'),oeil:IC('oeil'),crayon:IC('crayon'),accueil:IC('accueil'),sac:IC('sac'),aide:IC('aide'),son:IC('ecoute'),muet:IC('muet'),passer:IC('passer')
 };
 
 Object.assign(ico,{
@@ -551,7 +551,7 @@ function home(){
       return `<button class="go sign" data-t="${t}" aria-label="${U(t)}" style="--tc:var(--${c});--td:var(--${c}-dark)"><span class="glyph">${g}</span><small>${U(t)}</small>${stepsHtml(t)}</button>`}).join('')}
     </div>
     <div class="buddy" role="img" aria-label="${PETS[P.pet]}" id="buddy">${petHtml(P.pet)}</div>
-    <div class="pw"><button class="playbtn hop" id="play" aria-label="${WX('play')}">${ico.play}</button>${first?'<span class="finger fp">👆</span>':''}</div>
+    <div class="pw"><button class="playbtn hop" id="play" aria-label="${WX('play')}">${ico.play}</button>${first?'<span class="finger fp">'+ico.main+'</span>':''}</div>
     <div class="hrow"><button class="icon" id="bagb" aria-label="${WX('bag')}">${ico.sac}</button><button class="icon" id="mutehome" aria-label="Son">${P.mute?ico.muet:ico.son}</button><button class="icon" id="replay" aria-label="?">${ico.aide}</button></div>
     <div class="foot">
       ${langChips()}

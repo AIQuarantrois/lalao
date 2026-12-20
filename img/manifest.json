@@ -1,44 +1,58 @@
 [
  {
-  "name": "ui-plaque",
-  "file": "ui-plaque.webp",
-  "w": 512,
-  "h": 202,
-  "bytes": 15488
+  "name": "ic-oeil",
+  "file": "ic-oeil.webp",
+  "w": 192,
+  "h": 134,
+  "bytes": 7440
  },
  {
-  "name": "ui-tuile-rouge",
-  "file": "ui-tuile-rouge.webp",
-  "w": 355,
-  "h": 356,
-  "bytes": 11280
+  "name": "ic-main",
+  "file": "ic-main.webp",
+  "w": 146,
+  "h": 192,
+  "bytes": 6910
  },
  {
-  "name": "ui-tuile-verte",
-  "file": "ui-tuile-verte.webp",
-  "w": 356,
-  "h": 356,
-  "bytes": 11192
+  "name": "ic-crayon",
+  "file": "ic-crayon.webp",
+  "w": 186,
+  "h": 192,
+  "bytes": 8060
  },
  {
-  "name": "ui-tuile-bleue",
-  "file": "ui-tuile-bleue.webp",
-  "w": 358,
-  "h": 363,
-  "bytes": 13222
+  "name": "ic-coeur",
+  "file": "ic-coeur.webp",
+  "w": 192,
+  "h": 166,
+  "bytes": 6712
  },
  {
-  "name": "ui-bouton-grand",
-  "file": "ui-bouton-grand.webp",
-  "w": 394,
-  "h": 404,
-  "bytes": 21062
+  "name": "ic-soleil",
+  "file": "ic-soleil.webp",
+  "w": 192,
+  "h": 188,
+  "bytes": 10426
  },
  {
-  "name": "ui-bouton-creme",
-  "file": "ui-bouton-creme.webp",
-  "w": 313,
-  "h": 318,
-  "bytes": 14524
+  "name": "ic-lune",
+  "file": "ic-lune.webp",
+  "w": 190,
+  "h": 192,
+  "bytes": 10230
+ },
+ {
+  "name": "ic-plus",
+  "file": "ic-plus.webp",
+  "w": 192,
+  "h": 190,
+  "bytes": 5814
+ },
+ {
+  "name": "ic-moins",
+  "file": "ic-moins.webp",
+  "w": 192,
+  "h": 72,
+  "bytes": 2752
  }
 ]
