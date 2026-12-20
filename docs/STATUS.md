@@ -75,3 +75,9 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Fait : plan consolidé (`docs/PLAN.md`), `art/sheets.json` (27 planches), `art/CODEX.md`, `guide-images/`, maquette `maquette/`.
 - Reste : générer `perso-lemy-1` (Codex) → validation; phase 1 (fondations) côté Claude.
 - Attention : `assets-src/` est vide; ne pas modifier `index.html` pendant que Codex génère.
+
+## 2026-12-20 — Contenu 8-10 ans
+- `js/grands.js` : 3 activités pour la tranche 8-10 (remplacent lire/compter/écrire pour cette tranche) : **Mots** (image → bon mot écrit), **Écris** (on entend le mot, on touche les lettres dans l'ordre, 16 mots), **Calcul** (additions/soustractions ≤10 puis ≤20, tables ×2/5/10, ×3-4, ×6-9 ; question aléatoire par famille, énoncé lu à voix haute).
+- Consignes `inst_mots/epeler/calcul` + démos animées ; 61 clips Piper (provisoires) FR/EN ; `sw.js` v23.
+- Testé Playwright (parcours complet, 0 erreur). Non testé : téléphone réel, enfants, anglais, difficulté des tables.
+- Limites : image de « zébu », « caméléon », « lémurien » = sprites des compagnons (pas d'images dédiées).
