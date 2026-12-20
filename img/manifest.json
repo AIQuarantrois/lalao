@@ -1,23 +1,44 @@
 [
  {
-  "name": "mot-zebu",
-  "file": "mot-zebu.webp",
+  "name": "ui-plaque",
+  "file": "ui-plaque.webp",
   "w": 512,
-  "h": 422,
-  "bytes": 36152
+  "h": 202,
+  "bytes": 15488
  },
  {
-  "name": "mot-cameleon",
-  "file": "mot-cameleon.webp",
-  "w": 512,
-  "h": 399,
-  "bytes": 40682
+  "name": "ui-tuile-rouge",
+  "file": "ui-tuile-rouge.webp",
+  "w": 355,
+  "h": 356,
+  "bytes": 11280
  },
  {
-  "name": "mot-lemurien",
-  "file": "mot-lemurien.webp",
-  "w": 488,
-  "h": 512,
-  "bytes": 42878
+  "name": "ui-tuile-verte",
+  "file": "ui-tuile-verte.webp",
+  "w": 356,
+  "h": 356,
+  "bytes": 11192
+ },
+ {
+  "name": "ui-tuile-bleue",
+  "file": "ui-tuile-bleue.webp",
+  "w": 358,
+  "h": 363,
+  "bytes": 13222
+ },
+ {
+  "name": "ui-bouton-grand",
+  "file": "ui-bouton-grand.webp",
+  "w": 394,
+  "h": 404,
+  "bytes": 21062
+ },
+ {
+  "name": "ui-bouton-creme",
+  "file": "ui-bouton-creme.webp",
+  "w": 313,
+  "h": 318,
+  "bytes": 14524
  }
 ]
