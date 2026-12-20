@@ -465,7 +465,7 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){document.body.classList.remove('nuit');try{if(S)clearTimeout(S.idleT);clearTimeout(window.homeIdle)}catch(e){} view=v;window.scrollTo(0,0);document.body.classList.toggle('world',['home','intro','gift','sleep','bag'].includes(v));document.body.classList.toggle('play',v==='game'||v==='write'||v==='end');({home,intro,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
+function show(v){document.body.classList.remove('nuit');try{applyWorld()}catch(e){}try{if(S)clearTimeout(S.idleT);clearTimeout(window.homeIdle)}catch(e){} view=v;window.scrollTo(0,0);document.body.classList.toggle('world',['home','intro','gift','sleep','bag'].includes(v));document.body.classList.toggle('play',v==='game'||v==='write'||v==='end');({home,intro,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
 
 /* ---------- Compagnons : js/companion.js (sprites réels si présents dans img/manifest.json, sinon dessin provisoire) ---------- */
 const PETS=Object.fromEntries(CHAR_IDS.map(k=>[k,CHARS[k].name]));

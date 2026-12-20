@@ -2,6 +2,12 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-20 (Claude, session cloud) — 4 mondes
+- Fait : décors rizière, plage, plateaux (Codex, style identique à la forêt) intégrés : `img/monde-<id>.webp` (720 px) + `-flou.webp`. Le fond du corps de page suit `body[data-w]` (accueil/cadeau/sommeil = image nette, jeux = flou).
+- Règle d'ouverture (`WORLDS` dans `js/world.js`) : forêt 0, rizière 5, plage 15, plateaux 30 items maîtrisés. À la fin d'un parcours, si un pays s'ouvre : « Un nouveau pays t'attend ! » et on y part. Choix manuel depuis le sac (miniatures, 🔒 si fermé). `sw.js` v21.
+- Manque : clip voix « Un nouveau pays t'attend ! » (texte seul pour l'instant), seuils à régler avec des enfants.
+- `.vercelignore` : assets-src, art, docs, tools ne sont plus publiés (ils restent dans Git).
+
 ## 2026-12-19 (Claude, session cloud) — 5 compagnons × 3 stades découpés
 - Fait : planches Caméo, Zébo, Fosy, Kely (stades 1-3) découpées en `img/<perso><stade>/{idle,cheer,oops,wave,sleep,head}.webp` ; `img/manifest.json` complet (15 jeux de 6 sprites). Choix du compagnon : grille 3+2 avec les vrais visuels. `sw.js` v20.
 - `tools/slice_sheet.py` : nouvelle option `--grid CxR` (cases égales) ; utilisée pour Zébo-3 et Fosy-3 où la détection automatique perdait une pose. Fosy-3 : deux dessins touchent le bord de leur case, à surveiller (queue possiblement rognée).

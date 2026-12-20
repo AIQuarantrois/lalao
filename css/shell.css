@@ -141,3 +141,19 @@ body.nuit #app{position:relative;z-index:1}
 .setup .picks:has(.pick:nth-child(5)) .pick:nth-child(4){grid-column:2/4}
 .setup .picks:has(.pick:nth-child(5)) .pick:nth-child(5){grid-column:4/6}
 .setup .picks .pick img,.setup .picks .pick svg{height:105px}
+body.world[data-w="riziere"]{background-image:url(../img/monde-riziere.webp)}
+body.play[data-w="riziere"]{background-image:linear-gradient(#fff4de47,#fff4de47),url(../img/monde-riziere-flou.webp)}
+body.world[data-w="plage"]{background-image:url(../img/monde-plage.webp)}
+body.play[data-w="plage"]{background-image:linear-gradient(#fff4de47,#fff4de47),url(../img/monde-plage-flou.webp)}
+body.world[data-w="plateaux"]{background-image:url(../img/monde-plateaux.webp)}
+body.play[data-w="plateaux"]{background-image:linear-gradient(#fff4de47,#fff4de47),url(../img/monde-plateaux-flou.webp)}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.wgrid button{aspect-ratio:3/4;border:4px solid #8b5a1c;border-radius:14px;background-size:cover;background-position:center;position:relative;min-height:64px;padding:0}
+.wgrid button.on{border-color:#4caf3d;box-shadow:0 0 0 3px #4caf3d}
+.wgrid button.lock{filter:grayscale(1) brightness(.7)}
+.wgrid button.lock::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+.bag .pet.big{width:min(32vw,130px)}
+.bag{gap:10px}
+.bagg{gap:8px}
+.bagg button{min-height:0;font-size:30px;border-width:3px}
+.bag h1{color:#fff;text-shadow:0 2px 0 #3d1c05}
