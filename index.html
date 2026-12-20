@@ -298,12 +298,13 @@ const fromOf=t=>(START[t]&&START[t][P.band])||0;
 const stagesOf=t=>TR[t].stages.slice(fromOf(t),maxStages(t));
 
 /* ---------- Icônes ---------- */
+const IC=n=>`<img class="ici" src="img/ic-${n}.webp" alt="" draggable="false">`;
 const ico={
   home:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12332b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>',
-  ear:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
-  play:'<svg width="56" height="56" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>',
-  gear:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#587267" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
-  star:'<svg width="44" height="44" viewBox="0 0 24 24" fill="#f2b51d" stroke="#12332b" stroke-width="1.4" stroke-linejoin="round"><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9"/></svg>'
+  ear:IC('ecoute'),
+  play:IC('jouer'),
+  gearsvg:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#587267" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  star:IC('etoile'),gear:IC('reglages'),accueil:IC('accueil'),sac:IC('sac'),aide:IC('aide'),son:IC('ecoute'),muet:IC('muet'),passer:IC('passer')
 };
 
 Object.assign(ico,{
@@ -546,12 +547,12 @@ function home(){
   pdata(); const first=P.first; P.first=false; save();
   const tracks=bandTracks();
   app.innerHTML=`<section class="home scene">
-    <div class="signs">${tracks.map(t=>{const [c,g]=LOOK[t];
+    <div class="signs${tracks.length>3?' many':''}">${tracks.map(t=>{const [c,g]=LOOK[t];
       return `<button class="go sign" data-t="${t}" aria-label="${U(t)}" style="--tc:var(--${c});--td:var(--${c}-dark)"><span class="glyph">${g}</span><small>${U(t)}</small>${stepsHtml(t)}</button>`}).join('')}
     </div>
     <div class="buddy" role="img" aria-label="${PETS[P.pet]}" id="buddy">${petHtml(P.pet)}</div>
     <div class="pw"><button class="playbtn hop" id="play" aria-label="${WX('play')}">${ico.play}</button>${first?'<span class="finger fp">👆</span>':''}</div>
-    <div class="hrow"><button class="icon" id="bagb" aria-label="${WX('bag')}">🎒</button><button class="icon" id="mutehome" aria-label="Son">${P.mute?'🔇':'🔊'}</button><button class="icon" id="replay" aria-label="?">?</button></div>
+    <div class="hrow"><button class="icon" id="bagb" aria-label="${WX('bag')}">${ico.sac}</button><button class="icon" id="mutehome" aria-label="Son">${P.mute?ico.muet:ico.son}</button><button class="icon" id="replay" aria-label="?">${ico.aide}</button></div>
     <div class="foot">
       ${langChips()}
       <div class="gearwrap"><button id="gear" aria-label="Espace parents, appui long">${ico.gear}</button><span>Espace parents : appui long</span></div>
@@ -607,7 +608,7 @@ function renderGame(){
   const isC=S.track==='compter';
   const frame=isC?'<div class="frame">'+Array.from({length:10},(_,k)=>k<S.target.n?`<button class="fc fill" aria-label="${k+1}"></button>`:'<span class="fc"></span>').join('')+'</div>':'';
   app.innerHTML=`<section class="game ${S.track}">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div><button class="icon" id="help" aria-label="?">?</button><button class="icon" id="mute" aria-label="Son">${P.mute?'🔇':'🔊'}</button></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.accueil}</button><div class="prog" id="prog">${progHtml()}</div><button class="icon" id="help" aria-label="?">${ico.aide}</button><button class="icon" id="mute" aria-label="Son">${P.mute?ico.muet:ico.son}</button></div>
     ${journeyMarks()}
     <div class="prompt"><div class="mate" id="mate">${petHtml(P.pet)}</div><button class="ear" id="ear" aria-label="Écouter"><span>${ico.ear}</span></button></div>
     ${frame}${S.track==='mots'?`<div class="picbig"><img src="${S.target.img}" alt=""></div>`:S.track==='calcul'?`<div class="bois expr">${S.q.text}</div>`:''}
@@ -738,7 +739,7 @@ function glyphDone(){
 function renderWrite(){
   const my=W;
   app.innerHTML=`<section class="game ecrire">
-    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div><button class="icon" id="help" aria-label="?">?</button><button class="icon" id="mute" aria-label="Son">${P.mute?'🔇':'🔊'}</button></div>
+    <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.accueil}</button><div class="prog" id="prog">${progHtml()}</div><button class="icon" id="help" aria-label="?">${ico.aide}</button><button class="icon" id="mute" aria-label="Son">${P.mute?ico.muet:ico.son}</button></div>
     ${journeyMarks()}
     <div class="modele"><div class="mate">${petHtml(P.pet)}</div><div class="bois ardoise" id="ardoise" style="visibility:hidden"><canvas id="mini" width="160" height="192" aria-label="Modèle : ${W.item.glyph}"></canvas></div></div>
     <div class="board"><div class="planche"><canvas id="cv" aria-label="Zone d'écriture"></canvas></div></div>

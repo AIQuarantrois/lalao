@@ -94,3 +94,9 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - `js/parents.js` : le bouton engrenage (appui long 1,2 s ou clavier) ouvre une **barrière** : calcul posé en toutes lettres (addition/soustraction à 2 chiffres, ou produit 6-9 × 7-9), pavé numérique ; 3 erreurs = blocage 60 s ; l'accès se referme en quittant l'espace.
 - Espace parents : onglets **Suivi** (progression par activité de la tranche, notions à retravailler), **Enfant** (tranche, compagnon, son coupé, tout débloquer), **Voix** (ouvre l'ancien « studio » d'enregistrement, renommé « Voix et réglages »), **Données** (vie privée, export JSON de la progression, remise à zéro).
 - Limite : barrière = dissuasion, pas de la sécurité. Un enfant de 10 ans motivé peut la franchir. Interface parents en français seulement. sw v27.
+
+## 2026-12-20 — Icônes et intro en bois peint
+- Planches Codex `icones-ui-1` (12 glyphes crème) et `intro-ui-1` (plaque, 3 tuiles, 2 boutons ronds) découpées en `img/ic-*.webp` et `img/ui-plaque|tuile-*|bouton-grand|bouton-creme.webp`.
+- Remplacés : emojis 🔊🔇🎒❓👂, croix de retour (maintenant maison), engrenage, étoiles, bouton jouer, intro (titre sur plaque, tuiles a/1/crayon, bouton lancer, bouton passer).
+- Accueil à 5 activités (5-7 ans) sur deux rangées compactes au lieu d'une carte coupée.
+- Restent en emoji : 👀 (intro) et 👆 (main des démos) : il faut des icônes œil, main, crayon. Espace parents : icônes sombres inchangées volontairement (lisibilité sur fond clair). sw v29.

@@ -195,3 +195,42 @@ body.play[data-w="plateaux"]{background-image:linear-gradient(#fff4de47,#fff4de4
 .kp button{height:64px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-size:26px;font-weight:700;font-family:inherit}
 .kp .okk{background:var(--leaf);color:#fff;border-color:var(--leaf-dark)}
 .gate .msg{color:var(--red);text-align:center;font-weight:700}
+
+/* Icônes bois peint */
+.ici{width:62%;height:62%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.icon .ici{width:70%;height:70%}
+.playbtn .ici{width:46%;height:auto;margin-left:6%}
+.ear span .ici{width:60%;height:auto}
+.dear .ici{width:60%;height:auto}
+.again .ici{width:50%;margin-left:8%}
+.stars .ici{width:44px;height:44px}
+#gear{background:url(../img/ui-bouton-creme.webp) center/100% 100%;border:0;overflow:visible}
+#gear .ici{width:60%;height:60%}
+.scene #gear{background:url(../img/ui-bouton.webp) center/100% 100%}
+/* intro : titre sur plaque, tuiles et boutons peints */
+.logo{background:url(../img/ui-plaque.webp) center/100% 100%;color:var(--brun);text-shadow:0 2px 0 rgba(255,255,255,.6);padding:.08em .7em .14em;font-size:clamp(46px,16vw,84px)}
+.ic{border-radius:0;box-shadow:none;width:92px;height:92px;background-size:100% 100%!important;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+.ic.r{background:url(../img/ui-tuile-rouge.webp) center}.ic.g{background:url(../img/ui-tuile-verte.webp) center}.ic.b{background:url(../img/ui-tuile-bleue.webp) center}
+.how .ici{width:64px;height:64px}
+.okbtn{background:url(../img/ui-bouton-grand.webp) center/100% 100%;border:0!important;box-shadow:none;width:112px;height:112px;min-width:0;padding:0;border-radius:50%;display:grid;place-items:center}
+.okbtn:active:not(:disabled){transform:scale(.94);box-shadow:none}
+.okbtn .ici{width:46%;height:auto;margin-left:8%}
+.intro .okbtn{min-width:0}
+.skip{background:url(../img/ui-bouton-creme.webp) center/100% 100%!important;box-shadow:none!important;border:0}
+.skip .ici{width:60%;height:60%}
+/* accueil : 5 activités sur deux rangées plutôt qu'une carte coupée */
+.signs{flex-wrap:wrap;row-gap:50px;gap:12px;row-gap:50px}
+.sign{flex:0 1 calc((100% - 24px)/3);min-width:0;max-width:130px}
+.playbtn{background:url(../img/ui-bouton-grand.webp) center/100% 100%;box-shadow:none}
+.playbtn:active{box-shadow:none}
+.signs.many{row-gap:36px;padding-top:3vh}
+.signs.many .sign{min-height:112px;font-size:40px;margin-bottom:26px}
+.signs.many .sign .glyph{height:44px}
+.signs.many .sign .glyph svg,.signs.many .sign .glyph img{width:40px;height:40px}
+.sign .glyph{font-size:inherit;max-width:100%;overflow:hidden}
+.sign small{font-size:14px}
+.scene:has(.signs.many) .buddy{height:min(15vh,120px)}
+.scene:has(.signs.many) .playbtn{width:min(30vw,118px)}
+.scene:has(.signs.many){gap:1vh}
+.sign .glyph{font-size:.7em;white-space:nowrap}
+.signs.many .sign .glyph{font-size:.82em}

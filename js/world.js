@@ -46,7 +46,7 @@ function bindHome(first){
   $('#play').onclick=()=>{ctx();startJourney()};
   $('#bagb').onclick=()=>show('bag');
   $('#replay').onclick=()=>{P.introDone=false;save();show('intro')};
-  $('#mutehome').onclick=()=>{P.mute=!P.mute;save();$('#mutehome').textContent=P.mute?'🔇':'🔊';stopSay()};
+  $('#mutehome').onclick=()=>{P.mute=!P.mute;save();$('#mutehome').innerHTML=P.mute?ico.muet:ico.son;stopSay()};
   $('#buddy').onclick=()=>{ctx();anim('fete');try{chime()}catch(e){}};
   if(first) setTimeout(()=>{if(document.querySelector('#play'))narr('tap_play')},900);
   window.homeIdle=setTimeout(()=>{ if(!document.querySelector('#play'))return; const pw=document.querySelector('.pw'); if(pw&&!pw.querySelector('.finger')) pw.insertAdjacentHTML('beforeend','<span class="finger fp">👆</span>'); anim('salue'); narr('tap_play') },10000);
@@ -72,7 +72,7 @@ function interlude(t){
 function bindBar(){
   const h=$('#help'),m=$('#mute'); if(!h) return;
   h.onclick=()=>{ctx();narr('inst_'+S.track)};
-  m.onclick=()=>{P.mute=!P.mute;save();m.textContent=P.mute?'🔇':'🔊';stopSay()};
+  m.onclick=()=>{P.mute=!P.mute;save();m.innerHTML=P.mute?ico.muet:ico.son;stopSay()};
 }
 function journeyMarks(){return !S||!S.journey||!J?'':`<div class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<b class="${k<J.i?'ok':k===J.i?'now':''}">${k<J.i?'✓':({lire:'a',compter:'1',ecrire:'✎',trouver:'🍌',formes:'▲',mots:'Ab',epeler:'✎',calcul:'+'})[s[0]]}</b>`).join('<em></em>')}</div>`}
 
@@ -139,11 +139,11 @@ const sayMin=async(k,min)=>{await Promise.all([narr(k),wait(min)])};
 function intro(){
   const my=++introRun, live=()=>my===introRun&&document.querySelector('.intro');
   app.innerHTML=`<section class="intro">${worldHtml(`
-    <div class="logo" id="logo">Lalao</div>
+    <div class="logo" id="logo"><span>Lalao</span></div>
     <div class="trio3" id="trio3" aria-hidden="true"><div class="ic r">a</div><div class="ic g">1</div><div class="ic b">${ico.pencil}</div></div>
-    <div class="how" id="how" aria-hidden="true"><span>👂</span><span>👀</span><span>👆</span></div>
-    <button class="okbtn" id="start">▶</button>
-    <button class="skip" id="skip" aria-label="Passer">⏭</button>`,'jour')}</section>`;
+    <div class="how" id="how" aria-hidden="true"><span>${IC('oreille')}</span><span>👀</span><span>👆</span></div>
+    <button class="okbtn" id="start" aria-label="Jouer">${ico.play}</button>
+    <button class="skip" id="skip" aria-label="Passer">${ico.passer}</button>`,'jour')}</section>`;
   const go=()=>{introRun++;stopSay();P.introDone=true;save();show('home')};
   $('#skip').onclick=go;
   $('#start').onclick=async()=>{
@@ -176,7 +176,7 @@ function instruct(t,cb){
    formes:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt dti"><b>${shapeSvg('carre','#2f6fb2')}</b><b class="ok">${shapeSvg('rond','#e0412a')}</b></div><span class="finger f1">👆</span></div>`}[t];
   app.innerHTML=`<section class="instr">${worldHtml(`
     <div class="pet sm2" id="pet"></div>${demo}
-    <button class="okbtn" id="go" aria-label="OK">▶</button>`)}</section>`;
+    <button class="okbtn" id="go" aria-label="OK">${ico.play}</button>`)}</section>`;
   bindPet('#pet','sm2','idle');
   $('#go').onclick=next;
   narr('inst_'+t).then(()=>wait(900)).then(()=>{if(my===introRun)next()});
