@@ -85,3 +85,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## 2026-12-20 — Enrichissement 5-7 ans
 - 5-7 ans reçoivent aussi **Mots** (2 premiers paliers : mots courts) et **Calcul** (famille additions/soustractions ≤10, palier 1). Parcours 5-7 : lire, compter, écrire, mots (4 tours), calcul (4 tours). Pas d'« Écris » (épeler) en 5-7 : l'écriture reste le tracé. sw v25.
 - Testé Playwright (sessions mots/calcul en 5-7, 0 erreur). Le parcours complet avec tracé réel n'est pas automatisé. Difficulté à valider avec des enfants de 5-7 ans (soustraction ≤10 peut être dure pour 5 ans).
+
+## 2026-12-20 — Palier facile du calcul (≤5)
+- Nouveau palier 0 du calcul : additions/soustractions ≤5. 5-7 ans : paliers 0 et 1 (≤5 puis ≤10). 8-10 ans : démarrent au palier 1 (`START` / `fromOf` dans index.html), donc ne voient pas le palier ≤5.
+- Mauvaises réponses de calcul resserrées (±1 à ±3, opérandes ; ±10 seulement pour les multiplications). sw v26.

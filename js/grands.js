@@ -13,9 +13,9 @@ const MOTS8={ /* id:[image, mot FR, mot EN] — même banque que les 2-4 ans */
 const NUMW={fr:['onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'],en:['eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']};
 const OPW={fr:{'+':'plus','−':'moins','×':'fois'},en:{'+':'plus','−':'minus','×':'times'}};
 const mots8Stages=l=>{const k=l==='fr'?1:2;const a=Object.keys(MOTS8).sort((x,y)=>MOTS8[x][k].length-MOTS8[y][k].length||MOTS8[x][k].localeCompare(MOTS8[y][k]));return [0,1,2,3].map(i=>a.slice(i*4,i*4+4))};
-const CALC_STAGES=[['add10','sub10'],['add20','sub20'],['mul2','mul5','mul10'],['mul34','mul6789']];
-const CALC_LABELS={fr:{add10:'additions jusqu’à 10',sub10:'soustractions jusqu’à 10',add20:'additions jusqu’à 20',sub20:'soustractions jusqu’à 20',mul2:'table de 2',mul5:'table de 5',mul10:'table de 10',mul34:'tables de 3 et 4',mul6789:'tables de 6 à 9'},
- en:{add10:'adding up to 10',sub10:'subtracting up to 10',add20:'adding up to 20',sub20:'subtracting up to 20',mul2:'2 times table',mul5:'5 times table',mul10:'10 times table',mul34:'3 and 4 times tables',mul6789:'6 to 9 times tables'}};
+const CALC_STAGES=[['add5','sub5'],['add10','sub10'],['add20','sub20'],['mul2','mul5','mul10'],['mul34','mul6789']];
+const CALC_LABELS={fr:{add5:'additions jusqu’à 5',sub5:'soustractions jusqu’à 5',add10:'additions jusqu’à 10',sub10:'soustractions jusqu’à 10',add20:'additions jusqu’à 20',sub20:'soustractions jusqu’à 20',mul2:'table de 2',mul5:'table de 5',mul10:'table de 10',mul34:'tables de 3 et 4',mul6789:'tables de 6 à 9'},
+ en:{add5:'adding up to 5',sub5:'subtracting up to 5',add10:'adding up to 10',sub10:'subtracting up to 10',add20:'adding up to 20',sub20:'subtracting up to 20',mul2:'2 times table',mul5:'5 times table',mul10:'10 times table',mul34:'3 and 4 times tables',mul6789:'6 to 9 times tables'}};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const numWord=n=>n===0?LANGS[LANG].zero:n<=10?LANGS[LANG].words[n-1]:(NUMW[LANG]||NUMW.fr)[n-11];
 
@@ -36,6 +36,8 @@ function buildGrands(L,ITEMS,TR){
 function makeQ(skill){
   let a,b,op,ans;
   switch(skill){
+    case 'add5': a=rnd(1,4); b=rnd(1,5-a); op='+'; break;
+    case 'sub5': a=rnd(2,5); b=rnd(1,a-1); op='−'; break;
     case 'add10': a=rnd(1,8); b=rnd(1,10-a); op='+'; break;
     case 'sub10': a=rnd(3,10); b=rnd(1,a-1); op='−'; break;
     case 'add20': do{a=rnd(2,18); b=rnd(2,20-a)}while(a+b<=10); op='+'; break;
@@ -51,7 +53,7 @@ function makeQ(skill){
   return {a,b,op,ans,text:`${a} ${op} ${b} = ?`};
 }
 function calcOptions(q,target){
-  const c=[1,-1,2,-2,10,-10,q.a,-q.a,q.b,-q.b].map(d=>q.ans+d).filter(v=>v>=0&&v!==q.ans);
+  const c=[1,-1,2,-2,3,-3,q.a,-q.a,q.b,-q.b,...(q.op==='×'?[10,-10]:[])].map(d=>q.ans+d).filter(v=>v>=0&&v!==q.ans);
   const pick=shuffle([...new Set(c)]).slice(0,2);
   return shuffle([{id:target.id,text:String(q.ans)},...pick.map(v=>({id:'x'+v,text:String(v)}))]);
 }

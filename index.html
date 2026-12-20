@@ -288,11 +288,13 @@ const ACTIVITIES={
   ecrire:{'5-7':Infinity},
   mots:{'5-7':2,'8-10':Infinity},
   epeler:{'8-10':Infinity},
-  calcul:{'5-7':1,'8-10':Infinity}
+  calcul:{'5-7':2,'8-10':Infinity}
 };
 const maxStages=t=>ACTIVITIES[t][P.band]||0;
 const bandTracks=()=>Object.keys(ACTIVITIES).filter(t=>maxStages(t)>0);
-const stagesOf=t=>TR[t].stages.slice(0,maxStages(t));
+const START={calcul:{'8-10':1}}; /* premier palier proposé dans la tranche (les paliers d'avant sont trop faciles) */
+const fromOf=t=>(START[t]&&START[t][P.band])||0;
+const stagesOf=t=>TR[t].stages.slice(fromOf(t),maxStages(t));
 
 /* ---------- Icônes ---------- */
 const ico={
@@ -380,7 +382,7 @@ function mastered(id){const h=P.hist[id]; return !!(h&&h.last.length>=MASTERY_MI
 function stageMastered(t,si){return TR[t].stages[si].items.every(i=>mastered(i.id))}
 function unlocked(t){
   const L=Math.min(TR[t].stages.length,maxStages(t)); if(P.unlockAll) return L;
-  let n=1; while(n<L&&stageMastered(t,n-1)) n++; return n;
+  let n=fromOf(t)+1; while(n<L&&stageMastered(t,n-1)) n++; return n;
 }
 
 /* ---------- Son ---------- */
@@ -535,7 +537,7 @@ function fete(session,target){
 /* Un point par étape : plein = réussie, clair = ouverte, vide = à venir. */
 function stepsHtml(t){
   const un=unlocked(t);
-  return '<span class="steps" aria-hidden="true">'+stagesOf(t).map((s,si)=>`<i class="${s.items.every(i=>mastered(i.id))?'done':si<un?'open':''}"></i>`).join('')+'</span>';
+  return '<span class="steps" aria-hidden="true">'+stagesOf(t).map((s,si)=>`<i class="${s.items.every(i=>mastered(i.id))?'done':si+fromOf(t)<un?'open':''}"></i>`).join('')+'</span>';
 }
 function home(){
   if(!P.introDone) return intro();
@@ -574,7 +576,7 @@ function startSession(t,o){
   if(t==='ecrire') nextGlyph(); else nextRound();
 }
 function pickTarget(t){
-  const un=unlocked(t), pool=ITEMS.filter(i=>i.track===t&&i.stage<un);
+  const un=unlocked(t), pool=ITEMS.filter(i=>i.track===t&&i.stage<un&&i.stage>=fromOf(t));
   const cand=pool.filter(i=>i.id!==S.last);
   const w=cand.map(i=>{const a=acc(i.id); return 1+(a===null?1:2*(1-a))+(i.stage===un-1?1:0)});
   let r=Math.random()*w.reduce((a,b)=>a+b,0), target=cand[cand.length-1];
