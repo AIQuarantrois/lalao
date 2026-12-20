@@ -4,10 +4,10 @@
 const WT={
  fr:{play:'Jouer',choose:'Choisis ton ami !',friend:"C'est mon ami",hi:n=>`Salut ! Moi, c'est ${n} !`,back:n=>`Coucou ! ${n} t'attendait !`,
      go_lire:'On va lire !',go_compter:'On va compter !',go_ecrire:'On va écrire !',gift:'Un cadeau pour toi !',tap:'Touche le cadeau',
-     tomorrow:'À demain',more:'Encore une fois',bag:'Mon sac',empty:'Pas encore',coucou:'Coucou !',swap:'Changer d\'ami',bravo:'Bravo !',allin:'Ton sac est plein !'},
+     tomorrow:'À demain',newland:'Un nouveau pays t\'attend !',more:'Encore une fois',bag:'Mon sac',empty:'Pas encore',coucou:'Coucou !',swap:'Changer d\'ami',bravo:'Bravo !',allin:'Ton sac est plein !'},
  en:{play:'Play',choose:'Pick your friend!',friend:'This is my friend',hi:n=>`Hi! I'm ${n}!`,back:n=>`Hello! ${n} was waiting for you!`,
      go_lire:"Let's read!",go_compter:"Let's count!",go_ecrire:"Let's write!",gift:'A gift for you!',tap:'Tap the gift',
-     tomorrow:'See you tomorrow',more:'Once more',bag:'My bag',empty:'Not yet',coucou:'Hello!',swap:'Change friend',bravo:'Great!',allin:'Your bag is full!'}
+     tomorrow:'See you tomorrow',newland:'A new land is waiting for you!',more:'Once more',bag:'My bag',empty:'Not yet',coucou:'Hello!',swap:'Change friend',bravo:'Great!',allin:'Your bag is full!'}
 };
 const WX=k=>{const t=WT[LANG]&&WT[LANG][k]!==undefined?WT[LANG][k]:WT.fr[k];return t};
 /* Objets à collectionner (provisoires, emoji). La structure est prête pour des sprites. */
@@ -18,6 +18,11 @@ const GOODS=[
 const goodBy=id=>GOODS.find(g=>g.id===id);
 const DECO_SLOTS=[[60,'33%'],[12,'46%'],[76,'46%'],[28,'24%'],[48,'20%'],[82,'30%'],[20,'38%']];
 
+const WORLDS=[['foret',0],['riziere',5],['plage',15],['plateaux',30]]; /* [id, items maîtrisés pour ouvrir] */
+const nMastered=()=>Object.keys(P.hist).filter(mastered).length;
+const worldOpen=id=>{const w=WORLDS.find(x=>x[0]===id);return !!w&&nMastered()>=w[1]};
+const curWorld=()=>worldOpen(P.world)?P.world:'foret';
+const applyWorld=()=>{document.body.dataset.w=curWorld()};
 function pdata(){P.owned=P.owned||[];P.sessions=P.sessions||0;return P}
 function petStage(){const n=Object.keys(P.hist).filter(mastered).length;return n>=30?3:n>=10?2:1}
 function tod(){const h=new Date().getHours();return h>=6&&h<17?'jour':h>=17&&h<20?'soir':'nuit'}
@@ -48,7 +53,7 @@ function bindHome(first){
 }
 
 /* ---------- Parcours : 3 étapes, puis cadeau ---------- */
-const JLEN={lire:5,compter:4,ecrire:2};
+const JLEN={lire:5,compter:4,ecrire:2,trouver:5,formes:5,mots:5,epeler:3,calcul:5};
 let JSTOPS=[];
 let J=null;
 function startJourney(){JSTOPS=bandTracks().map(t=>[t,JLEN[t]||5]); J={i:0,stars:0,gained:0}; runStop()}
@@ -69,7 +74,7 @@ function bindBar(){
   h.onclick=()=>{ctx();narr('inst_'+S.track)};
   m.onclick=()=>{P.mute=!P.mute;save();m.textContent=P.mute?'🔇':'🔊';stopSay()};
 }
-function journeyMarks(){return !S||!S.journey||!J?'':`<div class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<b class="${k<J.i?'ok':k===J.i?'now':''}">${k<J.i?'✓':({lire:'a',compter:'1',ecrire:'✎'})[s[0]]}</b>`).join('<em></em>')}</div>`}
+function journeyMarks(){return !S||!S.journey||!J?'':`<div class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<b class="${k<J.i?'ok':k===J.i?'now':''}">${k<J.i?'✓':({lire:'a',compter:'1',ecrire:'✎',trouver:'🍌',formes:'▲',mots:'Ab',epeler:'✎',calcul:'+'})[s[0]]}</b>`).join('<em></em>')}</div>`}
 
 /* ---------- Cadeau ---------- */
 function drawGift(){
@@ -78,9 +83,12 @@ function drawGift(){
   return free[Math.floor(Math.random()*free.length)];
 }
 function gift(){
-  pdata(); P.sessions++; save();
+  pdata(); P.sessions++;
+  const nOpen=WORLDS.filter(([id])=>worldOpen(id)).length, newW=nOpen>(P.wSeen||1);
+  if(newW){P.world=WORLDS[nOpen-1][0];applyWorld()} P.wSeen=nOpen; save();
+  if(newW) setTimeout(()=>narr('newland'),600);
   app.innerHTML=`<section class="gift" style="display:flex;flex-direction:column">${worldHtml(`
-    <div class="bois bubble">${WX('gift')}</div>
+    <div class="bois bubble">${newW?WX('newland'):WX('gift')}</div>
     <div class="stars" aria-label="${J?J.stars:0} ★">${Array.from({length:J?J.stars:0},()=>ico.star).join('')}</div>
     <div class="pet big" id="pet"></div>
     <button class="giftbox" id="box" aria-label="${WX('tap')}">🎁</button>
@@ -113,11 +121,13 @@ function bag(){
   pdata();
   app.innerHTML=`<section class="bag"><div style="display:flex;gap:12px;align-items:center;align-self:stretch"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><h1>${WX('bag')}</h1></div>
     <div class="pet big" id="pet"></div>
+    <div class="wgrid">${WORLDS.map(([id])=>`<button data-w="${id}" aria-label="${id}" class="${worldOpen(id)?(curWorld()===id?'on':''):'lock'}" style="background-image:url(img/monde-${id}-flou.webp)"></button>`).join('')}</div>
     <div class="bagg">${GOODS.map(g=>{const has=P.owned.includes(g.id);return `<button data-id="${g.id}" class="${has?(P.hat===g.id?'on':''):'empty'}" ${has?'':'aria-label="'+WX('empty')+'"'}>${has?g.e:'?'}</button>`}).join('')}</div>
     <button class="big2" id="swap">${WX('swap')}</button></section>`;
   bindPet('#pet','big','idle');
   $('#back').onclick=()=>show('home');
   $('#swap').onclick=()=>{P.pet=null;save();show('home')};
+  document.querySelectorAll('.wgrid button:not(.lock)').forEach(b=>b.onclick=()=>{P.world=b.dataset.w;save();applyWorld();show('bag')});
   document.querySelectorAll('.bagg button:not(.empty)').forEach(b=>b.onclick=()=>{
     const g=goodBy(b.dataset.id); if(g.kind==='hat'){P.hat=P.hat===g.id?null:g.id;save();show('bag')} else petMood('cheer',900);
   });
@@ -158,7 +168,12 @@ function instruct(t,cb){
   const demo={
    lire:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt"><b>a</b><b class="ok">i</b><b>o</b></div><span class="finger f1">👆</span></div>`,
    compter:`<div class="dm"><div class="dc"><i>1</i><i>2</i><i>3</i></div><div class="dt"><b>2</b><b class="ok">3</b><b>4</b></div><span class="finger f2">👆</span></div>`,
-   ecrire:`<div class="dm"><svg viewBox="0 0 60 80" class="dw"><path d="M30 8 L30 68" pathLength="1"/></svg><span class="finger f3">👆</span></div>`}[t];
+   ecrire:`<div class="dm"><svg viewBox="0 0 60 80" class="dw"><path d="M30 8 L30 68" pathLength="1"/></svg><span class="finger f3">👆</span></div>`,
+   trouver:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt dti"><b><img src="img/mot-pomme.webp" alt=""></b><b class="ok"><img src="img/mot-banane.webp" alt=""></b></div><span class="finger f1">👆</span></div>`,
+   mots:`<div class="dm"><div class="picbig"><img src="img/mot-banane.webp" alt=""></div><div class="dt"><b>pomme</b><b class="ok">banane</b></div><span class="finger f1">👆</span></div>`,
+   epeler:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt"><b class="ok">c</b><b class="ok">o</b><b>t</b></div><span class="finger f1">👆</span></div>`,
+   calcul:`<div class="dm"><div class="dt"><b>3 + 4</b><b class="ok">7</b></div><span class="finger f2">👆</span></div>`,
+   formes:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt dti"><b>${shapeSvg('carre','#2f6fb2')}</b><b class="ok">${shapeSvg('rond','#e0412a')}</b></div><span class="finger f1">👆</span></div>`}[t];
   app.innerHTML=`<section class="instr">${worldHtml(`
     <div class="pet sm2" id="pet"></div>${demo}
     <button class="okbtn" id="go" aria-label="OK">▶</button>`)}</section>`;

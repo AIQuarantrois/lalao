@@ -2,6 +2,19 @@
 
 Lire `docs/PLAN.md` d'abord. Chaque agent ajoute une entrée en haut en terminant son travail.
 
+## 2026-12-20 (Claude, session cloud) — contenu 2-4 ans
+- Fait : 2 nouvelles activités pour les 2-4 ans, tout en images et en voix (`js/petits.js`) : **Trouve** (« Où est la banane ? », 16 mots de la banque lot 1 en 4 étapes de 4 ; 2 images aux tout premiers tours, puis 3) et **Formes** (couleurs, formes, formes+couleurs ; SVG). **Compter** passe à 1-5 (2 étapes). Parcours 2-4 = compter → trouve → formes.
+- Voix : 122 clips Piper ajoutés (question + félicitation par item, FR/EN, `audio/*/p_*.mp3`) + consignes `inst_trouver`, `inst_formes` et `newland` (« Un nouveau pays t'attend ! »). Provisoires, à réenregistrer.
+- Moteur : `buildPetits()` appelé par `build()`; items avec `praise`; `ACTIVITIES` étendu. `sw.js` v22.
+- Non fait : lignes d'enregistrement dans l'espace adulte pour ces 2 activités (seules leurs stats y apparaissent) ; sons d'animaux ; essai avec un enfant de 2-4 ans ; pomme avec visage (reste) ; litchi/coco/orange/banane = reconnaissance seulement.
+- Reste : contenu 8-10 ans, espace parents, banc de perf.
+
+## 2026-12-20 (Claude, session cloud) — 4 mondes
+- Fait : décors rizière, plage, plateaux (Codex, style identique à la forêt) intégrés : `img/monde-<id>.webp` (720 px) + `-flou.webp`. Le fond du corps de page suit `body[data-w]` (accueil/cadeau/sommeil = image nette, jeux = flou).
+- Règle d'ouverture (`WORLDS` dans `js/world.js`) : forêt 0, rizière 5, plage 15, plateaux 30 items maîtrisés. À la fin d'un parcours, si un pays s'ouvre : « Un nouveau pays t'attend ! » et on y part. Choix manuel depuis le sac (miniatures, 🔒 si fermé). `sw.js` v21.
+- Manque : clip voix « Un nouveau pays t'attend ! » (texte seul pour l'instant), seuils à régler avec des enfants.
+- `.vercelignore` : assets-src, art, docs, tools ne sont plus publiés (ils restent dans Git).
+
 ## 2026-12-19 (Claude, session cloud) — 5 compagnons × 3 stades découpés
 - Fait : planches Caméo, Zébo, Fosy, Kely (stades 1-3) découpées en `img/<perso><stade>/{idle,cheer,oops,wave,sleep,head}.webp` ; `img/manifest.json` complet (15 jeux de 6 sprites). Choix du compagnon : grille 3+2 avec les vrais visuels. `sw.js` v20.
 - `tools/slice_sheet.py` : nouvelle option `--grid CxR` (cases égales) ; utilisée pour Zébo-3 et Fosy-3 où la détection automatique perdait une pose. Fosy-3 : deux dessins touchent le bord de leur case, à surveiller (queue possiblement rognée).
@@ -62,3 +75,9 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Fait : plan consolidé (`docs/PLAN.md`), `art/sheets.json` (27 planches), `art/CODEX.md`, `guide-images/`, maquette `maquette/`.
 - Reste : générer `perso-lemy-1` (Codex) → validation; phase 1 (fondations) côté Claude.
 - Attention : `assets-src/` est vide; ne pas modifier `index.html` pendant que Codex génère.
+
+## 2026-12-20 — Contenu 8-10 ans
+- `js/grands.js` : 3 activités pour la tranche 8-10 (remplacent lire/compter/écrire pour cette tranche) : **Mots** (image → bon mot écrit), **Écris** (on entend le mot, on touche les lettres dans l'ordre, 16 mots), **Calcul** (additions/soustractions ≤10 puis ≤20, tables ×2/5/10, ×3-4, ×6-9 ; question aléatoire par famille, énoncé lu à voix haute).
+- Consignes `inst_mots/epeler/calcul` + démos animées ; 61 clips Piper (provisoires) FR/EN ; `sw.js` v23.
+- Testé Playwright (parcours complet, 0 erreur). Non testé : téléphone réel, enfants, anglais, difficulté des tables.
+- Limites : image de « zébu », « caméléon », « lémurien » = sprites des compagnons (pas d'images dédiées).

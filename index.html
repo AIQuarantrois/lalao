@@ -14,7 +14,7 @@
 :root{
   /* Layout: one column, phone first. The woven-stripe band (lamba) is the single bold motif; the rest stays quiet. */
   --brun:#4a2408; --trait:#3d1c05; --ink:#12332b; --paper:#eaf3ef; --card:#ffffff; --red:#e0412a; --red-dark:#8d2616;
-  --gold:#f2b51d; --leaf:#2b8a57; --leaf-dark:#17583a; --blue:#2f6fb2; --blue-dark:#1b4778; --mute:#8fa79d;
+  --gold:#f2b51d; --gold-dark:#b8860b; --leaf:#2b8a57; --leaf-dark:#17583a; --blue:#2f6fb2; --blue-dark:#1b4778; --mute:#8fa79d;
   --font:'Andika','Atkinson Hyperlegible',system-ui,sans-serif;
   color-scheme:light;
 }
@@ -183,6 +183,8 @@ label.chk input{width:22px;height:22px}
 </style>
 <link rel="stylesheet" href="css/shell.css">
 <script src="js/companion.js"></script>
+<script src="js/petits.js"></script>
+<script src="js/grands.js"></script>
 <script src="js/say.js"></script>
 <script src="js/world.js"></script>
 </head>
@@ -202,13 +204,13 @@ const WRITE_LABELS=['i l t v','1 7 4','o a c e','0 2 3','d u n r','5 6 8 9','m h
 const WRITE_STAGES=[['i','l','t','v'],['1','7','4'],['o','a','c','e'],['0','2','3'],['d','u','n','r'],['5','6','8','9'],['m','h','b','p'],['k','s','f','j'],['g','q','y','w','x','z']];
 const LANGS={
   fr:{name:'Français',label:'FR',tts:'fr-FR',zero:'zéro',
-    ui:{bravo:'Bravo !',new:'Nouveau !',again:'Rejouer',lire:'Lire',compter:'Compter',ecrire:'Écrire',home:'Accueil',age:'Quel âge as-tu ?',years:'ans',friend:'Choisis ton ami !'},
+    ui:{bravo:'Bravo !',new:'Nouveau !',again:'Rejouer',lire:'Lire',compter:'Compter',ecrire:'Écrire',trouver:'Trouve',formes:'Formes',mots:'Mots',epeler:'Écris',calcul:'Calcul',home:'Accueil',age:'Quel âge as-tu ?',years:'ans',friend:'Choisis ton ami !'},
     words:['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'],
     lire:{labels:['a i o u','ma na la ra','pa ta ba da','sa fa va ca','mi mo mu mé','li lo lu lé'],
       stages:[['a','i','o','u'],['ma','na','la','ra'],['pa','ta','ba','da'],['sa','fa','va','ca'],['mi','mo','mu','mé'],['li','lo','lu','lé']]},
     ecrire:{labels:WRITE_LABELS,stages:WRITE_STAGES}},
   en:{name:'English',label:'EN',tts:'en-US',zero:'zero',kw:true,
-    ui:{bravo:'Great!',new:'New!',again:'Play again',lire:'Read',compter:'Count',ecrire:'Write',home:'Home',age:'How old are you?',years:'years',friend:'Choose your friend!'},
+    ui:{bravo:'Great!',new:'New!',again:'Play again',lire:'Read',compter:'Count',ecrire:'Write',trouver:'Find',formes:'Shapes',mots:'Words',epeler:'Spell',calcul:'Maths',home:'Home',age:'How old are you?',years:'years',friend:'Choose your friend!'},
     words:['one','two','three','four','five','six','seven','eight','nine','ten'],
     /* Anglais : la voix de l'appareil lit mal un son isolé. On prononce un mot-clé : l'enfant choisit la lettre par laquelle il commence. */
     lire:{labels:['s a t p','i n m d','g o k e','u r h b','f l'],
@@ -243,6 +245,8 @@ function build(){
       it.track=key; it.stage=si; ITEMS.push(it); return it;
     })}))};
   }
+  buildPetits(LANG,ITEMS,TR);
+  buildGrands(LANG,ITEMS,TR);
   byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
   document.documentElement.lang=LANG;
 }
@@ -277,9 +281,14 @@ const PHRASES={
    Provisoire : les 8-10 ans ont pour l'instant le même contenu que les 5-7 ans. */
 const BANDS=['2-4','5-7','8-10'];
 const ACTIVITIES={
-  lire:{'5-7':Infinity,'8-10':Infinity},
-  compter:{'2-4':1,'5-7':Infinity,'8-10':Infinity},
-  ecrire:{'5-7':Infinity,'8-10':Infinity}
+  lire:{'5-7':Infinity},
+  compter:{'2-4':2,'5-7':Infinity},
+  trouver:{'2-4':Infinity},
+  formes:{'2-4':Infinity},
+  ecrire:{'5-7':Infinity},
+  mots:{'8-10':Infinity},
+  epeler:{'8-10':Infinity},
+  calcul:{'8-10':Infinity}
 };
 const maxStages=t=>ACTIVITIES[t][P.band]||0;
 const bandTracks=()=>Object.keys(ACTIVITIES).filter(t=>maxStages(t)>0);
@@ -441,6 +450,7 @@ function play(id){
       return;
     }
     const it=byId[id];
+    if(it&&it.speak) return it.speak().then(res,res);
     if(it&&it.spk) speakTts(it.spk).then(ok=>ok?res():tone(id).then(res)); else tone(id).then(res);
   });
 }
@@ -465,7 +475,7 @@ function voiceInfo(){
 const $=s=>document.querySelector(s), app=$('#app');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S=null, view='home';
-function show(v){document.body.classList.remove('nuit');try{if(S)clearTimeout(S.idleT);clearTimeout(window.homeIdle)}catch(e){} view=v;window.scrollTo(0,0);document.body.classList.toggle('world',['home','intro','gift','sleep','bag'].includes(v));document.body.classList.toggle('play',v==='game'||v==='write'||v==='end');({home,intro,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
+function show(v){document.body.classList.remove('nuit');try{applyWorld()}catch(e){}try{if(S)clearTimeout(S.idleT);clearTimeout(window.homeIdle)}catch(e){} view=v;window.scrollTo(0,0);document.body.classList.toggle('world',['home','intro','gift','sleep','bag'].includes(v));document.body.classList.toggle('play',v==='game'||v==='write'||v==='end');({home,intro,game:renderGame,write:renderWrite,end,gift,sleep,bag,studio,guided})[v]()}
 
 /* ---------- Compagnons : js/companion.js (sprites réels si présents dans img/manifest.json, sinon dessin provisoire) ---------- */
 const PETS=Object.fromEntries(CHAR_IDS.map(k=>[k,CHARS[k].name]));
@@ -497,7 +507,7 @@ function setLang(l){
   if(!LANGS[l]||LANGS[l].enabled===false||l===LANG) return;
   LANG=l; P.lang=l; save(); build(); show('home');
 }
-const LOOK={lire:['red','a'],compter:['leaf','1'],ecrire:['blue',ico.pencil]};
+const LOOK={lire:['red','a'],compter:['leaf','1'],ecrire:['blue',ico.pencil],trouver:['gold','<img src="img/mot-banane.webp" alt="">'],formes:['blue',shapeSvg('triangle','#e0412a')],mots:['red','Abc'],epeler:['blue',ico.pencil],calcul:['leaf','+']};
 const petHtml=(k,m='idle')=>Pet.html(k,petStage(),m,hatEmoji());
 const mood=m=>{const e=$('#mate'); if(e) e.innerHTML=petHtml(P.pet,m)};
 const anim=c=>{const e=$('#mate'); if(!e) return; e.classList.remove('salue','montre','fete','doute'); void e.offsetWidth; e.classList.add(c)};
@@ -579,8 +589,10 @@ function nextRound(){
   clearTimeout(S.timer);
   if(S.n>=S.len) return finishSession();
   const {target,pool}=pickTarget(S.track);
-  const distr=shuffle(pool.filter(i=>i!==target)).slice(0,2);
+  const distr=shuffle(pool.filter(i=>i!==target)).slice(0,(S.track==='trouver'||S.track==='formes')&&unlocked(S.track)===1?1:2); /* 2 images pour les tout-petits */
   S.target=target; S.last=target.id; S.missed=false; S.wrongs=0; S.lock=false; S.counted=0; S.options=shuffle([target,...distr]);
+  if(S.track==='calcul'){S.q=makeQ(target.skill);S.options=calcOptions(S.q,target);target.praise=S.q.ans<=20?numWord(S.q.ans):''}
+  if(S.track==='epeler'){S.options=[];S.spell=null}
   show('game');
   const session=S, compte=S.track==='compter';
   setTimeout(()=>{ if(compte) presente(session,target); else if(view==='game'&&S.target===target) play(target.id) },350);
@@ -595,14 +607,15 @@ function renderGame(){
     <div class="bar"><button class="icon" id="back" aria-label="${U('home')}">${ico.erase}</button><div class="prog" id="prog">${progHtml()}</div><button class="icon" id="help" aria-label="?">?</button><button class="icon" id="mute" aria-label="Son">${P.mute?'🔇':'🔊'}</button></div>
     ${journeyMarks()}
     <div class="prompt"><div class="mate" id="mate">${petHtml(P.pet)}</div><button class="ear" id="ear" aria-label="Écouter"><span>${ico.ear}</span></button></div>
-    ${frame}
-    <div class="tiles">${S.options.map(o=>`<button class="tile" data-id="${o.id}">${o.text}</button>`).join('')}</div>
+    ${frame}${S.track==='mots'?`<div class="picbig"><img src="${S.target.img}" alt=""></div>`:S.track==='calcul'?`<div class="bois expr">${S.q.text}</div>`:''}
+    ${S.track==='epeler'?spellHtml():`<div class="tiles">${S.options.map(o=>`<button class="tile" data-id="${o.id}">${o.text}</button>`).join('')}</div>`}
   </section>`;
   bindBar();
   $('#back').onclick=()=>{clearTimeout(S.timer);hush();show('home')};
   $('#ear').onclick=()=>{const e=$('#ear');e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');
     if(S.track==='compter'){ if(!S.lock){mood('point');anim('montre');say('ask')} } else play(S.target.id)};
   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>choose(b));
+  if(S.track==='epeler') bindSpell();
   document.querySelectorAll('.fc.fill').forEach(b=>b.onclick=()=>{ /* compter en touchant chaque objet, à voix haute */
     if(b.classList.contains('on')||S.lock) return;
     hush(); S.counted++; b.classList.add('on'); b.dataset.n=S.counted; play(LANG+'/n'+S.counted);
@@ -621,7 +634,7 @@ function choose(btn){
     mood('cheer'); $('.prompt').insertAdjacentHTML('beforeend',`<div class="bois praise" role="status">${U('bravo')}</div>`);
     const session=S;
     if(S.track==='compter') return fete(session,target);
-    setTimeout(()=>{if(view==='game'&&S.target===target) play(target.id)},380); /* on réentend le son avec la bonne réponse */
+    setTimeout(()=>{if(view==='game'&&S.target===target) target.praise!==undefined?(target.praise&&speakTts(target.praise)):play(target.id)},380); /* on réentend le son avec la bonne réponse */
     setTimeout(()=>{if(view==='game'&&S===session) nextRound()},1700); /* rien si l'enfant a quitté entre-temps */
   }else{
     if(!S.missed){S.missed=true;rec(target.id,false)}

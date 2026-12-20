@@ -141,3 +141,42 @@ body.nuit #app{position:relative;z-index:1}
 .setup .picks:has(.pick:nth-child(5)) .pick:nth-child(4){grid-column:2/4}
 .setup .picks:has(.pick:nth-child(5)) .pick:nth-child(5){grid-column:4/6}
 .setup .picks .pick img,.setup .picks .pick svg{height:105px}
+body.world[data-w="riziere"]{background-image:url(../img/monde-riziere.webp)}
+body.play[data-w="riziere"]{background-image:linear-gradient(#fff4de47,#fff4de47),url(../img/monde-riziere-flou.webp)}
+body.world[data-w="plage"]{background-image:url(../img/monde-plage.webp)}
+body.play[data-w="plage"]{background-image:linear-gradient(#fff4de47,#fff4de47),url(../img/monde-plage-flou.webp)}
+body.world[data-w="plateaux"]{background-image:url(../img/monde-plateaux.webp)}
+body.play[data-w="plateaux"]{background-image:linear-gradient(#fff4de47,#fff4de47),url(../img/monde-plateaux-flou.webp)}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.wgrid button{aspect-ratio:3/4;border:4px solid #8b5a1c;border-radius:14px;background-size:cover;background-position:center;position:relative;min-height:64px;padding:0}
+.wgrid button.on{border-color:#4caf3d;box-shadow:0 0 0 3px #4caf3d}
+.wgrid button.lock{filter:grayscale(1) brightness(.7)}
+.wgrid button.lock::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+.bag .pet.big{width:min(32vw,130px)}
+.bag{gap:10px}
+.bagg{gap:8px}
+.bagg button{min-height:0;font-size:30px;border-width:3px}
+.bag h1{color:#fff;text-shadow:0 2px 0 #3d1c05}
+.tile img,.tile svg{width:78%;height:78%;object-fit:contain}
+.dti b{width:78px;height:78px;padding:6px}
+.dti b img,.dti b svg{width:100%;height:100%;object-fit:contain}
+.sign .glyph img,.sign .glyph svg{width:56px;height:56px;object-fit:contain}
+.adult td img,.adult td svg{height:30px;width:auto;display:inline-block}
+
+/* 8-10 ans */
+.picbig{display:grid;place-items:center;margin:4px auto}
+.picbig img{width:min(36vw,160px);height:min(36vw,160px);object-fit:contain}
+.expr{font-size:clamp(34px,11vw,56px);font-weight:800;text-align:center;padding:14px 22px;margin:6px auto;color:var(--brun);min-width:60%}
+.mots .tile{font-size:clamp(22px,7.5vw,38px)}
+.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.slot{width:48px;height:60px;border-bottom:5px solid var(--gold-dark,#b8892b);display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--brun)}
+.slot.ok{border-color:#3f9b4a}
+.letters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 6px 4vh;max-width:min(100%,520px);margin:0 auto}
+.lk{min-width:64px;height:72px;border:0;border-radius:16px;background:var(--gold,#f2c14e);color:var(--brun);font-size:36px;font-weight:700;box-shadow:0 4px 0 var(--gold-dark,#b8892b);font-family:inherit}
+.lk.used{opacity:.25;pointer-events:none}
+.lk.wrong{animation:shk .35s;background:#e8a49a}
+.lk.hint{outline:4px solid #3f9b4a;animation:pulse .8s infinite}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mots .tile{font-size:clamp(17px,5.6vw,30px);letter-spacing:-.3px}
+.mots .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dm .dt b{font-size:min(5vw,20px);padding:0 10px;white-space:nowrap}
