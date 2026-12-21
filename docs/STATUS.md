@@ -187,3 +187,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## Cercles de comptage < 360 px
 - 5 colonnes de 64 px exigent ≥336 px de large : impossible à 320 px. Essayé : cadre en 2 colonnes de 5 → cercles 66 px mais la page défile (768 px pour 640) et les réponses sortent de l'écran : rejeté.
 - Retenu : à ≤345 px, cadre resserré (bordure 4u, écart 1u) → 62 px à 320 px (57 avant). ≥360 px : 65 px et plus. Écart de 2 px à 320 px assumé. sw `lalao-v53`.
+
+## Audit complet du 21/12 (après étincelles, flèche/clé, studio, consignes, cercles)
+- 23 écrans × 3 formats : 1 régression trouvée (roue des réglages 51×64 px sur l'accueil téléphone, écrasée par son libellé en ligne) → `#gear{flex:none;min-width:64u}`. Réaudit : 0 cible <64 px, 0 emoji, 0 texte minuscule, 0 erreur JS. layout.js et sprites.js OK. sw `lalao-v54`.
+- Limites inchangées : mesures automatiques + captures, pas d'appareil réel, pas d'enfant ; critères humains non évalués ; cercles de comptage 62 px à 320 px.

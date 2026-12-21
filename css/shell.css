@@ -442,3 +442,4 @@ body[data-w="plage"] .buddy::after{content:"";position:absolute;right:-6%;bottom
 @media (max-width:345px){
 .frame{--ep:calc(4*var(--u));gap:calc(1*var(--u));width:min(calc(100% + 32*var(--u)),calc(420*var(--u)))}
 }
+#gear{flex:none;min-width:calc(64*var(--u));min-height:calc(64*var(--u))}
