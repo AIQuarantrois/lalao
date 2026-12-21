@@ -168,3 +168,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## Coquillage dans le monde plage
 - Accueil, monde plage : `img/obj/coquillage.webp` posé au pied du compagnon (`body[data-w=plage] .buddy::after`, décoratif, sans clic). Vérifié portrait + paysage. sw `lalao-v48`.
+
+## Étincelles sur les bonnes réponses
+- `spark(el)` (world.js) : 6 étincelles (`img/obj/etincelle.webp`) jaillissent de la tuile choisie (choix) ou de l'invite (épeler). Coupé si reduced-motion. Écriture non couverte. sw `lalao-v49`.

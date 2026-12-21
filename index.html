@@ -632,7 +632,7 @@ function choose(btn){
   if(btn.dataset.id===target.id){
     S.lock=true; clearTimeout(S.timer); clearTimeout(S.idleT);
     document.querySelectorAll('.tile.hint').forEach(x=>x.classList.remove('hint'));
-    btn.classList.add('right'); chime();
+    btn.classList.add('right'); chime(); spark(btn);
     if(!S.missed){rec(target.id,true);S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
     P.rounds++; save();
     S.n++; $('#prog').innerHTML=progHtml();

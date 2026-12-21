@@ -186,6 +186,17 @@ function instruct(t,cb){
   narr('inst_'+t).then(()=>wait(900)).then(()=>{if(my===introRun)next()});
 }
 
+/* Étincelles autour d'un élément (bonne réponse) */
+function spark(el){
+  if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const r=el.getBoundingClientRect(), n=6;
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n+Math.random()*.5, d=Math.max(r.width,r.height)*.5+14, e=document.createElement('img');
+    e.src='img/obj/etincelle.webp'; e.alt=''; e.className='spk'; e.draggable=false;
+    e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;animation-delay:${i*.03}s`;
+    document.body.appendChild(e); setTimeout(()=>e.remove(),1000);
+  }
+}
 function confetti(){
   const host=document.querySelector('.world'); if(!host||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const cols=['#e0412a','#f2b51d','#2b8a57','#2f6fb2','#fff'];
