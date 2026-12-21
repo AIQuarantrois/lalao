@@ -136,3 +136,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Départ : compagnon à gauche, titre et bouton Jouer à droite (le bouton Jouer sortait de l'écran sur téléphone couché : corrigé). Âge et compagnon : cartes plus grandes, les cinq compagnons sur une ligne, puces de langue sous les cartes au lieu de flotter par-dessus (elles les chevauchaient sur écran bas). Cadeau : compagnon à gauche, bulle/étoiles/cadeau à droite, boîte plus grande. Sac : compagnon + mondes à gauche, objets à droite (5 colonnes, cases de 64 px sur écran bas). Sommeil : compagnon plus grand.
 - Mesuré à 1440×900, 1024×640, 844×390 : plus de défilement, sauf le sac sur téléphone couché (68 px, accepté pour garder des cibles de 64 px). sw v39.
 - Reste en colonne étroite : espace parents (barrière, suivi).
+
+## 2026-12-21 — Cercles de comptage à 64 px
+- Cadre des dix ronds : bordure 8 u au lieu de 16 u, écart 3 u, largeur = conteneur + 24 u (plafonnée à 420 u), centré. Taille mesurée des ronds : 65 px à 360 px de large, 68 px à 375, 71 px à 390, 78 à 113 px sur tablette/ordinateur. En dessous de 360 px de large (320 px : 57 px) la barre n'est pas tenue : cinq colonnes ne le permettent pas. sw v40.

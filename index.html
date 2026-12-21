@@ -119,7 +119,7 @@ body.play #app{min-height:100dvh}
 @keyframes saut{40%{translate:0 calc(-20*var(--u));scale:1.08}}
 .fc.appel::after{animation:pulse .9s ease 3}
 .end .mate{height:calc(130*var(--u))}
-.frame{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(6*var(--u));width:100%;max-width:calc(340*var(--u));margin:0 auto}
+.frame{--ep:calc(8*var(--u));display:grid;grid-template-columns:repeat(5,1fr);gap:calc(3*var(--u));width:min(calc(100% + 24*var(--u)),calc(420*var(--u)));align-self:center;justify-self:center;margin:0}
 .fc{aspect-ratio:1;border-radius:50%;border:calc(3*var(--u)) dashed #c99a5b;background:transparent;display:grid;place-items:center;padding:0}
 .fc.fill{cursor:pointer;border:0}
 .fc.fill::after{content:"";width:86%;aspect-ratio:1;border-radius:50%;background:var(--gold);border:calc(3*var(--u)) solid var(--trait);box-shadow:inset 0 calc(4*var(--u)) 0 #ffffff80;display:grid;place-items:center}
