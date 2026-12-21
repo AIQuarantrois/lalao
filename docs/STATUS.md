@@ -174,3 +174,8 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## Flèche et clé
 - `ico.fleche` sur le bouton « continuer » des consignes d'activité (remplace le triangle « jouer »). `ico.cle` devant le titre de la barrière parentale. Toutes les icônes UI de la planche 3 sont maintenant utilisées. sw `lalao-v50`.
+
+## Studio de voix refait
+- Avant : une seule page de ~13 300 px (106 lignes d'enregistrement + tableaux). Maintenant : 4 onglets (Enfant, Voix, Suivi par son, Copie et réglages), réutilisant le gabarit de l'espace parents (onglets latéraux ≥760 px).
+- Onglet Voix : étapes repliables (`<details>`) avec compteur enregistrés/total ; seule la première étape incomplète de chaque piste est ouverte ; lignes sur une ligne ≥760 px. Hauteur 390 px : ~2 700 px ; bureau ~2 000 px.
+- Testé : onglets, tranche d'âge, déblocage, dépliage, lancement de l'enregistrement guidé. Enregistrement micro réel non testé. sw `lalao-v51`.
