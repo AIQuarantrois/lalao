@@ -139,3 +139,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## 2026-12-21 — Cercles de comptage à 64 px
 - Cadre des dix ronds : bordure 8 u au lieu de 16 u, écart 3 u, largeur = conteneur + 24 u (plafonnée à 420 u), centré. Taille mesurée des ronds : 65 px à 360 px de large, 68 px à 375, 71 px à 390, 78 à 113 px sur tablette/ordinateur. En dessous de 360 px de large (320 px : 57 px) la barre n'est pas tenue : cinq colonnes ne le permettent pas. sw v40.
+
+## 2026-12-21 — Espace parents en deux colonnes
+- À partir de 760 px de large : menu vertical (Suivi, Enfant, Voix, Données) à gauche, contenu à droite ; les lignes de progression passent sur deux colonnes ; la barrière affiche le calcul à gauche et le clavier à droite. Sous 760 px : inchangé (une colonne). `parents.js` : section `.pspace` + conteneur `.pbody`. sw v41.

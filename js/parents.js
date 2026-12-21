@@ -111,10 +111,10 @@ function parents(){
   if(!parentsOK) return show('gate');
   const y=window.scrollY;
   const body={suivi:pSuivi,enfant:pEnfant,voix:pVoix,donnees:pDonnees}[pTab]();
-  app.innerHTML=`<section class="adult">
+  app.innerHTML=`<section class="adult pspace">
     <header><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><h1>Espace parents</h1></header>
     <div class="ptabs" role="tablist">${PTABS.map(([k,l])=>`<button role="tab" aria-selected="${pTab===k}" class="${pTab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
-    <div class="msg" id="msg">${pMsg}</div>${body}
+    <div class="pbody"><div class="msg" id="msg">${pMsg}</div>${body}</div>
   </section>`;
   window.scrollTo(0,y);
   $('#back').onclick=()=>{parentsOK=false;show('home')};
