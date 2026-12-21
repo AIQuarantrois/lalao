@@ -180,7 +180,7 @@ function instruct(t,cb){
    formes:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt dti"><b>${shapeSvg('carre','#2f6fb2')}</b><b class="ok">${shapeSvg('rond','#e0412a')}</b></div><span class="finger f1">${ico.main}</span></div>`}[t];
   app.innerHTML=`<section class="instr">${worldHtml(`
     <div class="pet sm2" id="pet"></div>${demo}
-    <button class="okbtn" id="go" aria-label="OK">${ico.play}</button>`)}</section>`;
+    <button class="okbtn" id="go" aria-label="OK">${ico.fleche}</button>`)}</section>`;
   bindPet('#pet','sm2','idle');
   $('#go').onclick=next;
   narr('inst_'+t).then(()=>wait(900)).then(()=>{if(my===introRun)next()});

@@ -171,3 +171,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## Étincelles sur les bonnes réponses
 - `spark(el)` (world.js) : 6 étincelles (`img/obj/etincelle.webp`) jaillissent de la tuile choisie (choix) ou de l'invite (épeler). Coupé si reduced-motion. Écriture non couverte. sw `lalao-v49`.
+
+## Flèche et clé
+- `ico.fleche` sur le bouton « continuer » des consignes d'activité (remplace le triangle « jouer »). `ico.cle` devant le titre de la barrière parentale. Toutes les icônes UI de la planche 3 sont maintenant utilisées. sw `lalao-v50`.

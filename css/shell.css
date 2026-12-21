@@ -411,3 +411,5 @@ body[data-w="plage"] .buddy{position:relative}
 body[data-w="plage"] .buddy::after{content:"";position:absolute;right:-6%;bottom:2%;width:calc(44*var(--u));height:calc(44*var(--u));background:url(../img/obj/coquillage.webp) center/contain no-repeat;transform:rotate(-14deg);filter:drop-shadow(0 calc(3*var(--u)) 0 rgba(0,0,0,.25));pointer-events:none}
 .spk{position:fixed;width:calc(30*var(--u));height:calc(30*var(--u));margin:calc(-15*var(--u)) 0 0 calc(-15*var(--u));pointer-events:none;z-index:50;animation:spk .8s ease-out both}
 @keyframes spk{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(60deg)}}
+.okbtn .ici{width:calc(56*var(--u));height:calc(40*var(--u))}
+.adult h1 .ici{width:calc(34*var(--u));height:calc(34*var(--u));vertical-align:middle;margin-right:calc(8*var(--u))}
