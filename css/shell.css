@@ -398,3 +398,12 @@ body:not(.l) .bag #swap{grid-row:4;grid-column:1/-1}
 .scene .gearwrap{flex-direction:row;align-items:center;gap:calc(8*var(--u));max-width:100%}
 .scene .gearwrap span{order:-1;text-align:right;line-height:1.2}
 }
+
+.wunlock{position:relative;width:calc(150*var(--u));height:calc(84*var(--u));border-radius:calc(14*var(--u));border:calc(3*var(--u)) solid #fff;background-size:cover;background-position:center;box-shadow:0 calc(3*var(--u)) calc(8*var(--u)) rgba(0,0,0,.25);overflow:hidden;flex:none}
+.wunlock img{position:absolute;left:50%;top:50%;width:calc(52*var(--u));height:calc(52*var(--u));object-fit:contain;transform:translate(-50%,-50%)}
+.wunlock .lk-c{animation:lkc 1.6s ease-in-out both}
+.wunlock .lk-o{opacity:0;animation:lko 1.6s ease-in-out both}
+@keyframes lkc{0%,25%{opacity:1;transform:translate(-50%,-50%)}32%{transform:translate(-50%,-50%) rotate(-10deg)}40%{transform:translate(-50%,-50%) rotate(10deg)}48%,100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+@keyframes lko{0%,45%{opacity:0;transform:translate(-50%,-50%) scale(.6)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.wunlock .lk-c{animation:none;opacity:0}.wunlock .lk-o{animation:none;opacity:1}}
+@media (max-height:520px){.wunlock{width:calc(80*var(--u));height:calc(34*var(--u))}.wunlock img{width:calc(28*var(--u));height:calc(28*var(--u))}}

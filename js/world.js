@@ -91,6 +91,7 @@ function gift(){
   if(newW) setTimeout(()=>narr('newland'),600);
   app.innerHTML=`<section class="gift" style="display:flex;flex-direction:column">${worldHtml(`
     <div class="bois bubble">${newW?WX('newland'):WX('gift')}</div>
+    ${newW?`<div class="wunlock" aria-hidden="true" style="background-image:url(img/monde-${P.world}-flou.webp)"><img class="lk-c" src="img/ic-cadenas.webp" alt=""><img class="lk-o" src="img/ic-cadenas-ouvert.webp" alt=""></div>`:''}
     <div class="stars" aria-label="${J?J.stars:0} ★">${starsHtml(J?J.stars:0)}</div>
     <div class="pet big" id="pet"></div>
     <button class="giftbox" id="box" aria-label="${WX('tap')}"><img src="img/obj/cadeau.webp" alt="" draggable="false"></button>

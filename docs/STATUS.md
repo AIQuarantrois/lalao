@@ -161,3 +161,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Émoji 🔒 des mondes verrouillés du sac remplacé par `ic-cadenas.webp` (plus aucun émoji côté enfant).
 - Cadenas ouvert, clé et flèche : en stock, non utilisés (idée : cadenas ouvert à l'ouverture d'un monde).
 - sw `lalao-v46`. layout.js et sprites.js OK.
+
+## Ouverture d'un monde : cadenas ouvert
+- Écran cadeau, quand un nouveau monde s'ouvre : vignette du monde (`monde-<id>-flou`) avec cadenas fermé qui vibre puis cadenas ouvert qui apparaît (1,6 s). Reduced-motion : cadenas ouvert direct.
+- Paysage court (≤520 px de haut) : vignette réduite (80×34) pour ne pas déborder. sw `lalao-v47`.
