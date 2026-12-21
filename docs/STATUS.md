@@ -152,3 +152,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## 2026-12-21 — Accueil 5-7 ans : compagnon agrandi
 - Portrait, cinq activités : panneaux compacts, compagnon à gauche (largeur ≈ 20 vh) et bouton Jouer à droite, icônes sac/son/aide puis pied de page dessous ; l'étiquette « Espace parents : appui long » passe à gauche de l'engrenage (pied de page 64 px au lieu de 90-112). Hauteur du compagnon à 390×800 : 207 px (avant : 120). Mesuré 360×740, 375×667, 390×800, 412×915, 820×1180 : aucun défilement. Paysage inchangé. `layout.js` : l'accueil 5-7 ans est désormais attendu en grille en portrait. sw v44.
+
+## 2026-12-21 — Sac : silhouettes à la place des « ? »
+- Les objets pas encore gagnés apparaissent en silhouette sombre (même sprite, `brightness(0)`, opacité 32 %) sur une case claire à bordure pointillée ; l'étiquette d'accessibilité « Pas encore » est conservée. Aucun mécanisme de manque ajouté : le cadeau reste inconditionnel et tiré au hasard. Restent en emoji : 🔒 sur les mondes verrouillés (pas d'icône cadenas dans les planches). sw v45.

@@ -124,7 +124,7 @@ function bag(){
   app.innerHTML=`<section class="bag"><div style="display:flex;gap:12px;align-items:center;align-self:stretch"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><h1>${WX('bag')}</h1></div>
     <div class="pet big" id="pet"></div>
     <div class="wgrid">${WORLDS.map(([id])=>`<button data-w="${id}" aria-label="${id}" class="${worldOpen(id)?(curWorld()===id?'on':''):'lock'}" style="background-image:url(img/monde-${id}-flou.webp)"></button>`).join('')}</div>
-    <div class="bagg">${GOODS.map(g=>{const has=P.owned.includes(g.id);return `<button data-id="${g.id}" class="${has?(P.hat===g.id?'on':''):'empty'}" ${has?'':'aria-label="'+WX('empty')+'"'}>${has?GI(g,'gi'):'?'}</button>`}).join('')}</div>
+    <div class="bagg">${GOODS.map(g=>{const has=P.owned.includes(g.id);return `<button data-id="${g.id}" class="${has?(P.hat===g.id?'on':''):'empty'}" ${has?'':'aria-label="'+WX('empty')+'"'}>${GI(g,has?'gi':'gi sil')}</button>`}).join('')}</div>
     <button class="big2" id="swap">${WX('swap')}</button></section>`;
   bindPet('#pet','big','idle');
   $('#back').onclick=()=>show('home');
