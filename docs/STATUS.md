@@ -165,3 +165,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## Ouverture d'un monde : cadenas ouvert
 - Écran cadeau, quand un nouveau monde s'ouvre : vignette du monde (`monde-<id>-flou`) avec cadenas fermé qui vibre puis cadenas ouvert qui apparaît (1,6 s). Reduced-motion : cadenas ouvert direct.
 - Paysage court (≤520 px de haut) : vignette réduite (80×34) pour ne pas déborder. sw `lalao-v47`.
+
+## Coquillage dans le monde plage
+- Accueil, monde plage : `img/obj/coquillage.webp` posé au pied du compagnon (`body[data-w=plage] .buddy::after`, décoratif, sans clic). Vérifié portrait + paysage. sw `lalao-v48`.
