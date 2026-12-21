@@ -149,3 +149,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## 2026-12-21 — Audit complet relancé
 - Rapport `docs/AUDIT-2026-12-21.md` : 0 cible < 64 px, 0 emoji côté enfant, 0 erreur de console ; régression portrait trouvée et corrigée (voir plus haut). Parents : deux colonnes seulement à partir de 1000 px. sw v43.
+
+## 2026-12-21 — Accueil 5-7 ans : compagnon agrandi
+- Portrait, cinq activités : panneaux compacts, compagnon à gauche (largeur ≈ 20 vh) et bouton Jouer à droite, icônes sac/son/aide puis pied de page dessous ; l'étiquette « Espace parents : appui long » passe à gauche de l'engrenage (pied de page 64 px au lieu de 90-112). Hauteur du compagnon à 390×800 : 207 px (avant : 120). Mesuré 360×740, 375×667, 390×800, 412×915, 820×1180 : aucun défilement. Paysage inchangé. `layout.js` : l'accueil 5-7 ans est désormais attendu en grille en portrait. sw v44.

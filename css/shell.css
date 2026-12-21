@@ -381,3 +381,19 @@ body:not(.l) .bag #swap{grid-row:4;grid-column:1/-1}
 @media (min-width:1000px){
 .adult.pspace .pbody{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Accueil à cinq activités (5-7 ans), portrait : panneaux compacts ; grand compagnon à gauche et Jouer à droite ; icônes et pied de page dessous */
+@media (max-aspect-ratio:124/100){
+.scene:has(.signs.many){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:calc(8*var(--u));row-gap:calc(6*var(--u));align-items:center;justify-items:center;align-content:stretch;padding-top:0}
+.scene:has(.signs.many) .signs{grid-column:1/-1;grid-row:1;margin:0;padding-top:2vh;row-gap:calc(26*var(--u))}
+.scene:has(.signs.many) .signs.many .sign{min-height:calc(104*var(--u));margin-bottom:calc(14*var(--u))}
+.scene:has(.signs.many) .buddy{grid-column:1;grid-row:2;height:auto;width:min(100%,20vh);display:block;align-self:center}
+.scene:has(.signs.many) .buddy .petin,.scene:has(.signs.many) .buddy .spr,.scene:has(.signs.many) .buddy img{width:100%;height:auto}
+.scene:has(.signs.many) .buddy .spr{display:block}
+.scene:has(.signs.many) .buddy .hat img{width:100%}
+.scene:has(.signs.many) .pw{grid-column:2;grid-row:2}
+.scene:has(.signs.many) .playbtn{width:min(34vw,16vh,calc(150*var(--u)))}
+.scene:has(.signs.many) .hrow{grid-column:1/-1;grid-row:3}
+.scene:has(.signs.many) .foot{grid-column:1/-1;grid-row:4;width:100%}
+.scene .gearwrap{flex-direction:row;align-items:center;gap:calc(8*var(--u));max-width:100%}
+.scene .gearwrap span{order:-1;text-align:right;line-height:1.2}
+}

@@ -21,8 +21,8 @@ const {chromium}=require('playwright');
       const d=await p.evaluate(s=>{const e=document.querySelector(s);return e?getComputedStyle(e).display:null},sel);
       const grid=d==='grid';
       // en portrait : aucun de ces conteneurs ne doit être une grille, sauf la page parents à partir de 760 px
-      const expectGrid = n==='parents' ? w>=760 : land;
-      const ok = d!==null && (n==='accueil'||n==='depart'||n==='cadeau'||n==='sac'||n==='jeu'||n==='parents' ? grid===expectGrid || (n==='accueil'&&!land&&d==='flex') : true);
+      const expectGrid = n==='parents' ? w>=760 : n==='accueil' ? true /* 5-7 ans : grille aussi en portrait (cinq activités) */ : land;
+      const ok = d!==null && (n==='accueil'||n==='depart'||n==='cadeau'||n==='sac'||n==='jeu'||n==='parents' ? grid===expectGrid : true);
       if(!ok){bad++;console.log('FAIL',w+'x'+h,n,'display='+d,'attendu grille='+expectGrid)}
     }
     await p.close();
