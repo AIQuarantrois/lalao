@@ -318,7 +318,6 @@ body:not(.l) .scene .playbtn,body:not(.l) .scene:has(.signs.many) .playbtn{width
 body:not(.l) .scene .hrow{grid-column:3;grid-row:2;align-self:start;gap:calc(6*var(--u))}
 body:not(.l) .scene .foot{grid-row:3}
 }
-}
 /* Écrans de choix et de récompense en paysage */
 body:not(.l) .setup h1{font-size:calc(36*var(--u));--ep:calc(24*var(--u));padding:0 calc(20*var(--u))}
 body:not(.l) .setup .picks{max-width:calc(860*var(--u));gap:calc(20*var(--u))}

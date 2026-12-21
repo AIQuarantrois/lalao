@@ -142,3 +142,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## 2026-12-21 — Espace parents en deux colonnes
 - À partir de 760 px de large : menu vertical (Suivi, Enfant, Voix, Données) à gauche, contenu à droite ; les lignes de progression passent sur deux colonnes ; la barrière affiche le calcul à gauche et le clavier à droite. Sous 760 px : inchangé (une colonne). `parents.js` : section `.pspace` + conteneur `.pbody`. sw v41.
+
+## 2026-12-21 — Correctif : écrans de choix et de récompense cassés en portrait
+- Cause : une accolade fermante de trop fermait la media query paysage avant le bloc « écrans de choix et de récompense » (commit `01ed2b0`). Ces règles s'appliquaient donc aussi en portrait : départ, âge, compagnon, cadeau et sac étaient en disposition paysage sur téléphone et tablette. Mes tests de ce commit ne regardaient que le paysage.
+- Correctif : accolade retirée ; garde-fou `tools/audit/layout.js` (vérifie que les grilles paysage ne s'appliquent pas en portrait et inversement, 5 formats). Vérifié : 9 échecs sur la version cassée, 0 sur la corrigée. Exposé entre `01ed2b0` et ce correctif : environ une heure sur la prod. sw v42.
