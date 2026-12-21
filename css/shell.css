@@ -2,8 +2,10 @@
 .pet{display:block;position:relative;line-height:0}
 .pet svg,.pet img{width:100%;height:auto;display:block;pointer-events:none}
 .petin{transform:scale(var(--ps,1));transform-origin:50% 100%}
-.pet .hat{position:absolute;left:50%;top:0;transform:translateX(-50%);width:44%;line-height:0;pointer-events:none}
-.pet .hat img{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.spr{position:relative;display:inline-flex;height:100%;max-width:100%;line-height:0;vertical-align:top}
+.pet .spr{display:block;height:auto}
+.spr .hat{position:absolute;left:var(--hx,50%);top:var(--hy,12%);transform:translate(-50%,-100%);width:var(--hw,44%);line-height:0;pointer-events:none}
+.spr .hat img{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
 .pet.sm{width:68px;flex:none}
 .pet.big{width:min(58vw,250px);margin:0 auto}
 .pet .petin{animation:breath 3.4s ease-in-out infinite}
@@ -279,3 +281,5 @@ body.land .game .praise{left:auto;right:0}
 .intro .buddy{height:min(30vh,250px);display:flex;justify-content:center;margin:6px 0}
 .intro .logo{transform:none;opacity:1}
 .intro .tag{font-size:clamp(18px,5vw,24px);font-weight:700;color:var(--brun);background:#fff8e6e6;border:3px solid #c99a5b;border-radius:18px;padding:6px 16px;text-align:center}
+/* choix du compagnon : pas de chapeau sur les cartes */
+.picks .hat{display:none}

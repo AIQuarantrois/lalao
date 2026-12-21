@@ -115,3 +115,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Non utilisés pour l'instant : `etincelle`, `coquillage`.
 - Corrigé : boucle d'animation de l'ardoise qui lançait une erreur après avoir quitté l'écran (existait avant). sw v35.
 - Décision : le découpeur automatique trouvait 13 sprites sur 16 (étincelles détachées) ; découpe par grille pour cette planche.
+
+## 2026-12-21 — Correction : compagnons plats en production
+- Cause : `tools/slice_sheet.py` écrivait `manifest.json` dans le dossier de sortie ; en découpant les icônes dans `img/`, il a écrasé `img/manifest.json` (celui que le jeu lit pour les sprites des compagnons). Depuis les commits `cb7393a` et `a69c6bc`, le jeu affichait le dessin SVG de repli au lieu des sprites peints. Mes tests ne le voyaient pas : aucun ne vérifiait le type d'image.
+- Correctif : manifeste restauré (5 compagnons × 3 stades) ; le découpeur écrit désormais `slice-last.json` quand la sortie est `img/` ; garde-fou `tools/audit/sprites.js` (échoue si un compagnon est en SVG) ; chapeaux repositionnés sur la tête des vrais sprites (`HATPOS` dans `companion.js`), masqués sur l'écran de choix. sw v36.
