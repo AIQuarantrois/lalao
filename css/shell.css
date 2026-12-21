@@ -438,3 +438,7 @@ body[data-w="plage"] .buddy::after{content:"";position:absolute;right:-6%;bottom
 .instr .wd{flex-direction:row;flex-wrap:nowrap;gap:calc(24*var(--u));padding:calc(8*var(--u)) calc(16*var(--u))}
 .instr .pet.sm2{width:calc(120*var(--u))}
 }
+/* Très petits écrans (<346 px) : 5 colonnes de 64 px ne tiennent pas (≥336 px requis) ; on resserre le cadre au maximum */
+@media (max-width:345px){
+.frame{--ep:calc(4*var(--u));gap:calc(1*var(--u));width:min(calc(100% + 32*var(--u)),calc(420*var(--u)))}
+}

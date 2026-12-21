@@ -183,3 +183,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## Consignes : démonstration agrandie
 - `.instr` a sa propre unité `--u` (plafond 3 px au lieu de 2) : panneau de démo 266→460–550 px sur tablette/bureau, jusqu'à 552 px en 1920×1080. Téléphone portrait inchangé (266 px).
 - Paysage court (≤520 px) : compagnon / démo / bouton sur une ligne ; corrige un débordement de 107 px (bouton hors écran). sw `lalao-v52`.
+
+## Cercles de comptage < 360 px
+- 5 colonnes de 64 px exigent ≥336 px de large : impossible à 320 px. Essayé : cadre en 2 colonnes de 5 → cercles 66 px mais la page défile (768 px pour 640) et les réponses sortent de l'écran : rejeté.
+- Retenu : à ≤345 px, cadre resserré (bordure 4u, écart 1u) → 62 px à 320 px (57 avant). ≥360 px : 65 px et plus. Écart de 2 px à 320 px assumé. sw `lalao-v53`.
