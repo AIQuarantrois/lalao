@@ -155,3 +155,9 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## 2026-12-21 — Sac : silhouettes à la place des « ? »
 - Les objets pas encore gagnés apparaissent en silhouette sombre (même sprite, `brightness(0)`, opacité 32 %) sur une case claire à bordure pointillée ; l'étiquette d'accessibilité « Pas encore » est conservée. Aucun mécanisme de manque ajouté : le cadeau reste inconditionnel et tiré au hasard. Restent en emoji : 🔒 sur les mondes verrouillés (pas d'icône cadenas dans les planches). sw v45.
+
+## Icônes UI 3 (cadenas, clé, flèche)
+- `assets-src/icones-ui-3.png` découpée en `img/ic-cadenas`, `ic-cadenas-ouvert`, `ic-cle`, `ic-fleche` (.webp, 256 px max).
+- Émoji 🔒 des mondes verrouillés du sac remplacé par `ic-cadenas.webp` (plus aucun émoji côté enfant).
+- Cadenas ouvert, clé et flèche : en stock, non utilisés (idée : cadenas ouvert à l'ouverture d'un monde).
+- sw `lalao-v46`. layout.js et sprites.js OK.

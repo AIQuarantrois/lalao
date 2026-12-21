@@ -160,7 +160,7 @@ body.play[data-w="plateaux"]{background-image:linear-gradient(#fff4de47,#fff4de4
 .wgrid button{aspect-ratio:3/4;border:calc(4*var(--u)) solid #8b5a1c;border-radius:calc(14*var(--u));background-size:cover;background-position:center;position:relative;min-height:calc(64*var(--u));padding:0}
 .wgrid button.on{border-color:#4caf3d;box-shadow:0 0 0 calc(3*var(--u)) #4caf3d}
 .wgrid button.lock{filter:grayscale(1) brightness(.7)}
-.wgrid button.lock::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:calc(30*var(--u))}
+.wgrid button.lock::after{content:"";position:absolute;left:50%;top:50%;width:calc(34*var(--u));height:calc(34*var(--u));transform:translate(-50%,-50%);background:url(../img/ic-cadenas.webp) center/contain no-repeat}
 .bag .pet.big{width:min(32vw,calc(130*var(--u)))}
 .bag{gap:calc(10*var(--u))}
 .bagg{gap:calc(8*var(--u))}
