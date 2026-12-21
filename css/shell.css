@@ -319,4 +319,47 @@ body:not(.l) .scene .hrow{grid-column:3;grid-row:2;align-self:start;gap:calc(6*v
 body:not(.l) .scene .foot{grid-row:3}
 }
 }
+/* Écrans de choix et de récompense en paysage */
+body:not(.l) .setup h1{font-size:calc(36*var(--u));--ep:calc(24*var(--u));padding:0 calc(20*var(--u))}
+body:not(.l) .setup .picks{max-width:calc(860*var(--u));gap:calc(20*var(--u))}
+body:not(.l) .setup .pick{max-width:calc(240*var(--u));min-height:calc(190*var(--u))}
+body:not(.l) .setup .pick.band{font-size:clamp(calc(34*var(--u)),5vw,calc(54*var(--u)))}
+body:not(.l) .setup .picks:has(.pick:nth-child(5)){display:flex;max-width:calc(900*var(--u))}
+body:not(.l) .setup .picks:has(.pick:nth-child(5)) .pick{flex:1;grid-column:auto;min-height:min(calc(230*var(--u)),38vh);max-width:calc(190*var(--u))}
+body:not(.l) .setup .picks .pick img,body:not(.l) .setup .picks .pick svg{height:min(calc(160*var(--u)),24vh)}
+body:not(.l) .intro .buddy{height:min(38vh,calc(340*var(--u)))}
+body:not(.l) .gift .wd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(24*var(--u));row-gap:calc(12*var(--u));align-content:center;justify-items:center;align-items:center}
+body:not(.l) .gift .wd>*:not(.deco){grid-column:2}
+body:not(.l) .gift .wd>#pet{grid-column:1;grid-row:1/span 6;width:min(100%,calc(430*var(--u)),50vh)}
+body:not(.l) .sleepv .pet.big{width:min(70vw,calc(560*var(--u)),80vh)}
+body:not(.l) .bag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:calc(32*var(--u));row-gap:calc(12*var(--u));align-items:start;align-content:start}
+body:not(.l) .bag>div:first-child{grid-column:1/-1;grid-row:1}
+body:not(.l) .bag .pet.big{grid-column:1;grid-row:2;width:min(100%,calc(300*var(--u)),38vh);align-self:center;justify-self:center}
+body:not(.l) .bag .wgrid{grid-column:1;grid-row:3}
+body:not(.l) .bag .bagg{grid-column:2;grid-row:2/4;gap:calc(12*var(--u));align-self:center}
+body:not(.l) .bag #swap{grid-column:1/-1;grid-row:4;justify-self:center}
+/* Départ en paysage : compagnon à gauche, titre + Jouer à droite */
+body:not(.l) .intro .wd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(24*var(--u));row-gap:calc(14*var(--u));align-content:center;justify-items:center;align-items:center}
+body:not(.l) .intro .wd>*:not(.deco){grid-column:2}
+body:not(.l) .intro .wd>#intro-buddy{grid-column:1;grid-row:1/span 4;height:min(56vh,calc(400*var(--u)));width:100%}
+body:not(.l) .intro .wd>.logo{grid-row:1;font-size:clamp(calc(40*var(--u)),min(7vw,16vh),calc(100*var(--u)))}
+body:not(.l) .intro .wd>.trio3,body:not(.l) .intro .wd>.how{grid-row:2}
+body:not(.l) .intro .wd>.okbtn{grid-row:3;width:min(24vh,calc(150*var(--u)));height:min(24vh,calc(150*var(--u)))}
+/* Choix : le pied de page (langues) suit le contenu au lieu de flotter par-dessus */
+body:not(.l) .setup .foot{position:static;margin-top:calc(10*var(--u))}
+body:not(.l) .setup .pick{min-height:min(calc(190*var(--u)),34vh)}
+body:not(.l) .gift .bubble{font-size:min(calc(26*var(--u)),5.2vh);--ep:min(calc(18*var(--u)),3.4vh);text-wrap:balance;max-width:100%}
+body:not(.l) .gift .giftbox img{width:min(calc(210*var(--u)),26vh)}
+body:not(.l) .gift .reveal{width:min(calc(280*var(--u)),30vh);height:min(calc(240*var(--u)),26vh)}
+@media (max-height:520px){
+body:not(.l) .setup h1{font-size:calc(28*var(--u));--ep:calc(16*var(--u))}
+body:not(.l) .setup .picks .pick img,body:not(.l) .setup .picks .pick svg{height:min(calc(100*var(--u)),22vh)}
+body:not(.l) .bag{grid-template-rows:auto auto 1fr auto;row-gap:calc(6*var(--u))}
+body:not(.l) .bag .pet.big{grid-row:2/5;width:min(100%,calc(220*var(--u)),44vh)}
+body:not(.l) .bag .wgrid{grid-column:2;grid-row:2}
+body:not(.l) .bag .wgrid button{aspect-ratio:auto;min-height:calc(64*var(--u));height:calc(64*var(--u))}
+body:not(.l) .bag .bagg{grid-column:2;grid-row:3;grid-template-columns:repeat(5,1fr);gap:calc(6*var(--u))}
+body:not(.l) .bag .bagg button{min-height:calc(64*var(--u))}
+body:not(.l) .bag #swap{grid-row:4;grid-column:1/-1}
+}
 }

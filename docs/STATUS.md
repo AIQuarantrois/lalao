@@ -131,3 +131,8 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Accueil en grille à deux colonnes en paysage : compagnon grand à gauche ; panneaux d'activités, bouton Jouer et rangée sac/son/aide à droite ; langues et espace parents en pied. Écrans bas (≤ 520 px de haut, téléphone couché) : trois colonnes (compagnon, panneaux, Jouer + icônes) ; bouton Jouer visible avec 5 activités. Étiquette « appui long » masquée sous 700 px de haut.
 - Mesuré à 1440×900, 1024×640, 800×360 et 844×390, pour 2-4, 5-7 et 8-10 ans : plus de défilement, sauf 7 px au pied de l'écran 800×360 (5-7 ans, cinq panneaux). sw v38.
 - Reste en colonne étroite en paysage : écrans de départ, âge, choix du compagnon, sac, cadeau, sommeil, espace parents.
+
+## 2026-12-21 — Écrans de choix et de récompense en paysage
+- Départ : compagnon à gauche, titre et bouton Jouer à droite (le bouton Jouer sortait de l'écran sur téléphone couché : corrigé). Âge et compagnon : cartes plus grandes, les cinq compagnons sur une ligne, puces de langue sous les cartes au lieu de flotter par-dessus (elles les chevauchaient sur écran bas). Cadeau : compagnon à gauche, bulle/étoiles/cadeau à droite, boîte plus grande. Sac : compagnon + mondes à gauche, objets à droite (5 colonnes, cases de 64 px sur écran bas). Sommeil : compagnon plus grand.
+- Mesuré à 1440×900, 1024×640, 844×390 : plus de défilement, sauf le sac sur téléphone couché (68 px, accepté pour garder des cibles de 64 px). sw v39.
+- Reste en colonne étroite : espace parents (barrière, suivi).
