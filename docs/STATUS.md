@@ -108,3 +108,50 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## 2026-12-20 — Barre de qualité UX et audit
 - `docs/UX-BAR.md` (22 critères, procédure), `tools/audit/` (captures 22 écrans × 3 formats + mesures), rapport `docs/AUDIT-2026-12-20.md`.
 - Constat : 8 échecs, dont mise en page « téléphone seulement » sur tablette/ordinateur, écran de départ sans identité, compagnon petit et déconnecté, cibles < 64 px. Corrections à faire dans cet ordre (voir l'audit).
+
+## 2026-12-21 — Objets du sac et boîte cadeau
+- Planche `objets-sac-1` (16 objets, fond magenta) découpée par cellules de grille en `img/obj/` : hat1-5 (haut-de-forme, chapeau de paille, nœud, hibiscus, couronne), d1-7 (palmier, papillon, arc-en-ciel, ananas, mangue, oiseau, tournesol), `cadeau`, `cadeau-ouvert`, `etincelle`, `coquillage` (284 Ko).
+- Remplacés : emoji du sac, chapeaux sur le compagnon (sprites et repli SVG), décors du monde, boîte cadeau fermée/ouverte avec l'objet qui en sort. Plus aucun emoji visible dans le jeu côté enfant.
+- Non utilisés pour l'instant : `etincelle`, `coquillage`.
+- Corrigé : boucle d'animation de l'ardoise qui lançait une erreur après avoir quitté l'écran (existait avant). sw v35.
+- Décision : le découpeur automatique trouvait 13 sprites sur 16 (étincelles détachées) ; découpe par grille pour cette planche.
+
+## 2026-12-21 — Correction : compagnons plats en production
+- Cause : `tools/slice_sheet.py` écrivait `manifest.json` dans le dossier de sortie ; en découpant les icônes dans `img/`, il a écrasé `img/manifest.json` (celui que le jeu lit pour les sprites des compagnons). Depuis les commits `cb7393a` et `a69c6bc`, le jeu affichait le dessin SVG de repli au lieu des sprites peints. Mes tests ne le voyaient pas : aucun ne vérifiait le type d'image.
+- Correctif : manifeste restauré (5 compagnons × 3 stades) ; le découpeur écrit désormais `slice-last.json` quand la sortie est `img/` ; garde-fou `tools/audit/sprites.js` (échoue si un compagnon est en SVG) ; chapeaux repositionnés sur la tête des vrais sprites (`HATPOS` dans `companion.js`), masqués sur l'écran de choix. sw v36.
+
+## 2026-12-21 — `fit()` remplacé par des unités fluides (CSS pur)
+- Supprimés : la fonction JS `fit()` (écouteurs resize/orientationchange), la propriété `zoom`, la classe `body.land`, la variable `--k`.
+- Ajouté : `--u` = `clamp(1px, min(100vw/420, 100vh/820), 2px)` (portrait) ou `min(100vw/1000, …)` en paysage (`@media (min-aspect-ratio:5/4)`). Toutes les valeurs > 2 px de `shell.css` et du `<style>` de `index.html` (≈230) sont en `calc(N * var(--u))`. Les filets de 1-2 px restent fixes. La grille paysage du jeu est dans la media query, avec la même spécificité qu'avant (`body:not(.l)`).
+- Vérifié : audit 22 écrans × 3 formats, tests g8/g57/m57/par et `sprites.js` sans erreur ; rendu identique à la version `zoom`.
+- Source : guides `responsive-design` et `form-factor-adaptation` de Modern Web Guidance (consultés en local, télémétrie coupée). Constat : `zoom` est désormais standard ; le gain réel est l'absence de JS, une mise à l'échelle sans saut, et plus de calculs de coordonnées faussés par `zoom`.
+- Restent en px fixes : quelques styles en ligne dans les gabarits JS (parents.js, world.js).
+
+## 2026-12-21 — Accueil paysage
+- Accueil en grille à deux colonnes en paysage : compagnon grand à gauche ; panneaux d'activités, bouton Jouer et rangée sac/son/aide à droite ; langues et espace parents en pied. Écrans bas (≤ 520 px de haut, téléphone couché) : trois colonnes (compagnon, panneaux, Jouer + icônes) ; bouton Jouer visible avec 5 activités. Étiquette « appui long » masquée sous 700 px de haut.
+- Mesuré à 1440×900, 1024×640, 800×360 et 844×390, pour 2-4, 5-7 et 8-10 ans : plus de défilement, sauf 7 px au pied de l'écran 800×360 (5-7 ans, cinq panneaux). sw v38.
+- Reste en colonne étroite en paysage : écrans de départ, âge, choix du compagnon, sac, cadeau, sommeil, espace parents.
+
+## 2026-12-21 — Écrans de choix et de récompense en paysage
+- Départ : compagnon à gauche, titre et bouton Jouer à droite (le bouton Jouer sortait de l'écran sur téléphone couché : corrigé). Âge et compagnon : cartes plus grandes, les cinq compagnons sur une ligne, puces de langue sous les cartes au lieu de flotter par-dessus (elles les chevauchaient sur écran bas). Cadeau : compagnon à gauche, bulle/étoiles/cadeau à droite, boîte plus grande. Sac : compagnon + mondes à gauche, objets à droite (5 colonnes, cases de 64 px sur écran bas). Sommeil : compagnon plus grand.
+- Mesuré à 1440×900, 1024×640, 844×390 : plus de défilement, sauf le sac sur téléphone couché (68 px, accepté pour garder des cibles de 64 px). sw v39.
+- Reste en colonne étroite : espace parents (barrière, suivi).
+
+## 2026-12-21 — Cercles de comptage à 64 px
+- Cadre des dix ronds : bordure 8 u au lieu de 16 u, écart 3 u, largeur = conteneur + 24 u (plafonnée à 420 u), centré. Taille mesurée des ronds : 65 px à 360 px de large, 68 px à 375, 71 px à 390, 78 à 113 px sur tablette/ordinateur. En dessous de 360 px de large (320 px : 57 px) la barre n'est pas tenue : cinq colonnes ne le permettent pas. sw v40.
+
+## 2026-12-21 — Espace parents en deux colonnes
+- À partir de 760 px de large : menu vertical (Suivi, Enfant, Voix, Données) à gauche, contenu à droite ; les lignes de progression passent sur deux colonnes ; la barrière affiche le calcul à gauche et le clavier à droite. Sous 760 px : inchangé (une colonne). `parents.js` : section `.pspace` + conteneur `.pbody`. sw v41.
+
+## 2026-12-21 — Correctif : écrans de choix et de récompense cassés en portrait
+- Cause : une accolade fermante de trop fermait la media query paysage avant le bloc « écrans de choix et de récompense » (commit `01ed2b0`). Ces règles s'appliquaient donc aussi en portrait : départ, âge, compagnon, cadeau et sac étaient en disposition paysage sur téléphone et tablette. Mes tests de ce commit ne regardaient que le paysage.
+- Correctif : accolade retirée ; garde-fou `tools/audit/layout.js` (vérifie que les grilles paysage ne s'appliquent pas en portrait et inversement, 5 formats). Vérifié : 9 échecs sur la version cassée, 0 sur la corrigée. Exposé en prod entre `01ed2b0` (08:37) et ce correctif (08:51) : 14 minutes. sw v42.
+
+## 2026-12-21 — Audit complet relancé
+- Rapport `docs/AUDIT-2026-12-21.md` : 0 cible < 64 px, 0 emoji côté enfant, 0 erreur de console ; régression portrait trouvée et corrigée (voir plus haut). Parents : deux colonnes seulement à partir de 1000 px. sw v43.
+
+## 2026-12-21 — Accueil 5-7 ans : compagnon agrandi
+- Portrait, cinq activités : panneaux compacts, compagnon à gauche (largeur ≈ 20 vh) et bouton Jouer à droite, icônes sac/son/aide puis pied de page dessous ; l'étiquette « Espace parents : appui long » passe à gauche de l'engrenage (pied de page 64 px au lieu de 90-112). Hauteur du compagnon à 390×800 : 207 px (avant : 120). Mesuré 360×740, 375×667, 390×800, 412×915, 820×1180 : aucun défilement. Paysage inchangé. `layout.js` : l'accueil 5-7 ans est désormais attendu en grille en portrait. sw v44.
+
+## 2026-12-21 — Sac : silhouettes à la place des « ? »
+- Les objets pas encore gagnés apparaissent en silhouette sombre (même sprite, `brightness(0)`, opacité 32 %) sur une case claire à bordure pointillée ; l'étiquette d'accessibilité « Pas encore » est conservée. Aucun mécanisme de manque ajouté : le cadeau reste inconditionnel et tiré au hasard. Restent en emoji : 🔒 sur les mondes verrouillés (pas d'icône cadenas dans les planches). sw v45.

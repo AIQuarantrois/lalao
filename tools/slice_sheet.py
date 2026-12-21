@@ -193,7 +193,9 @@ def main():
         path = os.path.join(a.out, name + ".webp")
         canvas.save(path, "WEBP", quality=a.quality, method=6)
         manifest.append({"name": name, "file": os.path.basename(path), "w": canvas.width, "h": canvas.height, "bytes": os.path.getsize(path)})
-    json.dump(manifest, open(os.path.join(a.out, "manifest.json"), "w"), indent=1)
+    # img/manifest.json est lu par le jeu (sprites des compagnons) : ne jamais l'écraser avec une liste de découpe.
+    name = "slice-last.json" if os.path.normpath(a.out) == "img" else "manifest.json"
+    json.dump(manifest, open(os.path.join(a.out, name), "w"), indent=1)
     print(f"{len(manifest)} sprites, {sum(m['bytes'] for m in manifest)//1024} Ko au total -> {a.out}")
 
 if __name__ == "__main__":

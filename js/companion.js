@@ -64,14 +64,17 @@ const Pet=(function(){
     <circle cx="100" cy="82" r="46" fill="${b}"/><ellipse cx="100" cy="98" rx="30" ry="24" fill="${c}"/><ellipse cx="90" cy="94" rx="3.5" ry="5" fill="${d}"/><ellipse cx="110" cy="94" rx="3.5" ry="5" fill="${d}"/>
     <g class="eyes">${eye(76,70,8,m)}${eye(124,70,8,m)}</g>${mouth(m,106)}${cheeks()}${brows(m)}</g>`;
   }
+  /* position du chapeau sur la tête du sprite : [centre x %, bas du chapeau y %, largeur %] — réglé à l'œil sur les poses idle */
+  const HATPOS={lemy:[47,16,50],cameo:[54,15,48],fosa:[50,16,50],kely:[50,17,50],zebo:[54,13,50]};
   function svg(kind,mood,hatEmoji){
-    const hat=hatEmoji?`<text x="100" y="${kind==='cameo'?30:kind==='kely'?44:36}" font-size="52" text-anchor="middle">${hatEmoji}</text>`:'';
+    const hat=hatEmoji?`<image href="${hatEmoji}" x="60" y="${kind==='cameo'?-4:kind==='kely'?10:2}" width="80" height="70"/>`:'';
     return `<svg viewBox="-10 -4 220 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${CHARS[kind].name}">${art(kind,mood)}${hat}</svg>`;
   }
   /* html(kind, stage, mood, hatEmoji) : renvoie le contenu d'un conteneur .pet */
   function html(kind,stage,mood,hatEmoji){
     const pose=MOOD_POSE[mood]||'idle', M=SPR[kind]&&(SPR[kind][stage]||SPR[kind]), sp=M&&(M[pose]||M.idle);
-    const inner=sp?`<img src="${sp}" alt="${CHARS[kind].name}" draggable="false" ${mood==='sleep'&&!M.sleep?'style="filter:brightness(.8) saturate(.8)"':''}>`+(hatEmoji?`<span class="hat">${hatEmoji}</span>`:''):svg(kind,mood,hatEmoji);
+    const hp=HATPOS[kind]||HATPOS.lemy, hs=`--hx:${hp[0]}%;--hy:${hp[1]}%;--hw:${hp[2]}%`;
+    const inner=sp?`<span class="spr"><img src="${sp}" alt="${CHARS[kind].name}" draggable="false" ${mood==='sleep'&&!M.sleep?'style="filter:brightness(.8) saturate(.8)"':''}>`+(hatEmoji?`<span class="hat" style="${hs}"><img src="${hatEmoji}" alt="" draggable="false"></span>`:'')+`</span>`:svg(kind,mood,hatEmoji);
     return `<div class="petin" style="--ps:${STAGE_SCALE[stage]||1}">${inner}</div>`;
   }
   /* mount(el, opts) : dessine le compagnon dans el; renvoie une fonction mood(m, durée) */
