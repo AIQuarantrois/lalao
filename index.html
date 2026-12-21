@@ -784,6 +784,7 @@ function renderWrite(){
   requestAnimationFrame(loop);
 }
 function tickW(now){
+  if(!$('#er')) return; /* écran déjà remplacé : ne rien dessiner */
   if(W.step==='demo'){
     let el=now-W.t0, cur=-1;
     for(let i=0;i<W.strokes.length;i++){

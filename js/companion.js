@@ -65,13 +65,13 @@ const Pet=(function(){
     <g class="eyes">${eye(76,70,8,m)}${eye(124,70,8,m)}</g>${mouth(m,106)}${cheeks()}${brows(m)}</g>`;
   }
   function svg(kind,mood,hatEmoji){
-    const hat=hatEmoji?`<text x="100" y="${kind==='cameo'?30:kind==='kely'?44:36}" font-size="52" text-anchor="middle">${hatEmoji}</text>`:'';
+    const hat=hatEmoji?`<image href="${hatEmoji}" x="60" y="${kind==='cameo'?-4:kind==='kely'?10:2}" width="80" height="70"/>`:'';
     return `<svg viewBox="-10 -4 220 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${CHARS[kind].name}">${art(kind,mood)}${hat}</svg>`;
   }
   /* html(kind, stage, mood, hatEmoji) : renvoie le contenu d'un conteneur .pet */
   function html(kind,stage,mood,hatEmoji){
     const pose=MOOD_POSE[mood]||'idle', M=SPR[kind]&&(SPR[kind][stage]||SPR[kind]), sp=M&&(M[pose]||M.idle);
-    const inner=sp?`<img src="${sp}" alt="${CHARS[kind].name}" draggable="false" ${mood==='sleep'&&!M.sleep?'style="filter:brightness(.8) saturate(.8)"':''}>`+(hatEmoji?`<span class="hat">${hatEmoji}</span>`:''):svg(kind,mood,hatEmoji);
+    const inner=sp?`<img src="${sp}" alt="${CHARS[kind].name}" draggable="false" ${mood==='sleep'&&!M.sleep?'style="filter:brightness(.8) saturate(.8)"':''}>`+(hatEmoji?`<span class="hat"><img src="${hatEmoji}" alt="" draggable="false"></span>`:''):svg(kind,mood,hatEmoji);
     return `<div class="petin" style="--ps:${STAGE_SCALE[stage]||1}">${inner}</div>`;
   }
   /* mount(el, opts) : dessine le compagnon dans el; renvoie une fonction mood(m, durée) */

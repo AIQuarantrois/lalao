@@ -108,3 +108,10 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## 2026-12-20 — Barre de qualité UX et audit
 - `docs/UX-BAR.md` (22 critères, procédure), `tools/audit/` (captures 22 écrans × 3 formats + mesures), rapport `docs/AUDIT-2026-12-20.md`.
 - Constat : 8 échecs, dont mise en page « téléphone seulement » sur tablette/ordinateur, écran de départ sans identité, compagnon petit et déconnecté, cibles < 64 px. Corrections à faire dans cet ordre (voir l'audit).
+
+## 2026-12-21 — Objets du sac et boîte cadeau
+- Planche `objets-sac-1` (16 objets, fond magenta) découpée par cellules de grille en `img/obj/` : hat1-5 (haut-de-forme, chapeau de paille, nœud, hibiscus, couronne), d1-7 (palmier, papillon, arc-en-ciel, ananas, mangue, oiseau, tournesol), `cadeau`, `cadeau-ouvert`, `etincelle`, `coquillage` (284 Ko).
+- Remplacés : emoji du sac, chapeaux sur le compagnon (sprites et repli SVG), décors du monde, boîte cadeau fermée/ouverte avec l'objet qui en sort. Plus aucun emoji visible dans le jeu côté enfant.
+- Non utilisés pour l'instant : `etincelle`, `coquillage`.
+- Corrigé : boucle d'animation de l'ardoise qui lançait une erreur après avoir quitté l'écran (existait avant). sw v35.
+- Décision : le découpeur automatique trouvait 13 sprites sur 16 (étincelles détachées) ; découpe par grille pour cette planche.

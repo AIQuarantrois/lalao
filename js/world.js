@@ -16,6 +16,8 @@ const GOODS=[
  {id:'d1',e:'🌴',kind:'deco'},{id:'d2',e:'🦋',kind:'deco'},{id:'d3',e:'🌈',kind:'deco'},{id:'d4',e:'🍍',kind:'deco'},{id:'d5',e:'🥭',kind:'deco'},{id:'d6',e:'🐦',kind:'deco'},{id:'d7',e:'🌻',kind:'deco'}
 ];
 const goodBy=id=>GOODS.find(g=>g.id===id);
+const GS=g=>'img/obj/'+g.id+'.webp';
+const GI=(g,c)=>`<img class="${c||'gi'}" src="${GS(g)}" alt="" draggable="false">`;
 const DECO_SLOTS=[[60,'33%'],[12,'46%'],[76,'46%'],[28,'24%'],[48,'20%'],[82,'30%'],[20,'38%']];
 
 const WORLDS=[['foret',0],['riziere',5],['plage',15],['plateaux',30]]; /* [id, items maîtrisés pour ouvrir] */
@@ -26,7 +28,7 @@ const applyWorld=()=>{document.body.dataset.w=curWorld()};
 function pdata(){P.owned=P.owned||[];P.sessions=P.sessions||0;return P}
 function petStage(){const n=Object.keys(P.hist).filter(mastered).length;return n>=30?3:n>=10?2:1}
 function tod(){const h=new Date().getHours();return h>=6&&h<17?'jour':h>=17&&h<20?'soir':'nuit'}
-function hatEmoji(){const g=P.hat&&goodBy(P.hat);return g?g.e:''}
+function hatEmoji(){const g=P.hat&&goodBy(P.hat);return g?GS(g):''}
 let PM=null;
 function bindPet(sel,cls,mood){
   const el=typeof sel==='string'?document.querySelector(sel):sel; if(!el||!P.pet) return null;
@@ -37,7 +39,7 @@ const petMood=(m,ms)=>{if(document.querySelector('#mate')){mood(m);if(ms)setTime
 
 function worldHtml(inner,mode){
   const owned=(P.owned||[]).map(goodBy).filter(g=>g&&g.kind==='deco').slice(0,DECO_SLOTS.length);
-  return `<div class="wd ${mode||''}">${owned.map((g,i)=>`<span class="deco" style="left:${DECO_SLOTS[i][0]}%;bottom:${DECO_SLOTS[i][1]}">${g.e}</span>`).join('')}${inner}</div>`;
+  return `<div class="wd ${mode||''}">${owned.map((g,i)=>`<span class="deco" style="left:${DECO_SLOTS[i][0]}%;bottom:${DECO_SLOTS[i][1]}">${GI(g,'gi')}</span>`).join('')}${inner}</div>`;
 }
 
 /* ---------- Accueil : boutons ajoutés au monde de l'accueil (le gabarit est dans index.html) ---------- */
@@ -91,12 +93,12 @@ function gift(){
     <div class="bois bubble">${newW?WX('newland'):WX('gift')}</div>
     <div class="stars" aria-label="${J?J.stars:0} ★">${starsHtml(J?J.stars:0)}</div>
     <div class="pet big" id="pet"></div>
-    <button class="giftbox" id="box" aria-label="${WX('tap')}">🎁</button>
+    <button class="giftbox" id="box" aria-label="${WX('tap')}"><img src="img/obj/cadeau.webp" alt="" draggable="false"></button>
     <div class="row2" id="acts" hidden></div>`)}</section>`;
   bindPet('#pet','big','cheer')('cheer',1400); setTimeout(()=>narr('gift'),500);
   $('#box').onclick=()=>{
     ctx(); const g=drawGift(); const box=$('#box');
-    box.outerHTML=g?`<div class="reveal" aria-label="${g.e}">${g.e}</div>`:`<div class="bois bubble">${WX('allin')}</div>`;
+    box.outerHTML=g?`<div class="reveal" aria-label="${g.e}"><img class="rv-open" src="img/obj/cadeau-ouvert.webp" alt="" draggable="false"><span class="rv-item">${GI(g,'gi')}</span></div>`:`<div class="bois bubble">${WX('allin')}</div>`;
     if(g){P.owned.push(g.id); if(g.kind==='hat') P.hat=g.id; save();}
     petMood('cheer',1800); try{jingle();confetti()}catch(e){}
     if(g&&g.kind==='hat') bindPet('#pet','big','cheer')('cheer',1800);
@@ -122,7 +124,7 @@ function bag(){
   app.innerHTML=`<section class="bag"><div style="display:flex;gap:12px;align-items:center;align-self:stretch"><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><h1>${WX('bag')}</h1></div>
     <div class="pet big" id="pet"></div>
     <div class="wgrid">${WORLDS.map(([id])=>`<button data-w="${id}" aria-label="${id}" class="${worldOpen(id)?(curWorld()===id?'on':''):'lock'}" style="background-image:url(img/monde-${id}-flou.webp)"></button>`).join('')}</div>
-    <div class="bagg">${GOODS.map(g=>{const has=P.owned.includes(g.id);return `<button data-id="${g.id}" class="${has?(P.hat===g.id?'on':''):'empty'}" ${has?'':'aria-label="'+WX('empty')+'"'}>${has?g.e:'?'}</button>`}).join('')}</div>
+    <div class="bagg">${GOODS.map(g=>{const has=P.owned.includes(g.id);return `<button data-id="${g.id}" class="${has?(P.hat===g.id?'on':''):'empty'}" ${has?'':'aria-label="'+WX('empty')+'"'}>${has?GI(g,'gi'):'?'}</button>`}).join('')}</div>
     <button class="big2" id="swap">${WX('swap')}</button></section>`;
   bindPet('#pet','big','idle');
   $('#back').onclick=()=>show('home');
