@@ -198,10 +198,3 @@ function armIdle(){
 }
 
 /* ---------- Adaptation à la taille de l'écran : le jeu est dessiné pour ~420x820, on l'agrandit sur tablette/ordinateur ---------- */
-function fit(){
-  const vw=innerWidth, vh=innerHeight, land=vw/vh>1.25;
-  const k=Math.max(1,Math.min(vw/(land?1000:420),vh/820,2));
-  document.documentElement.style.setProperty('--k',k.toFixed(3));
-  if(document.body) document.body.classList.toggle('land',land);
-}
-addEventListener('resize',fit); addEventListener('orientationchange',fit); addEventListener('DOMContentLoaded',fit); fit();

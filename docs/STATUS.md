@@ -119,3 +119,10 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## 2026-12-21 — Correction : compagnons plats en production
 - Cause : `tools/slice_sheet.py` écrivait `manifest.json` dans le dossier de sortie ; en découpant les icônes dans `img/`, il a écrasé `img/manifest.json` (celui que le jeu lit pour les sprites des compagnons). Depuis les commits `cb7393a` et `a69c6bc`, le jeu affichait le dessin SVG de repli au lieu des sprites peints. Mes tests ne le voyaient pas : aucun ne vérifiait le type d'image.
 - Correctif : manifeste restauré (5 compagnons × 3 stades) ; le découpeur écrit désormais `slice-last.json` quand la sortie est `img/` ; garde-fou `tools/audit/sprites.js` (échoue si un compagnon est en SVG) ; chapeaux repositionnés sur la tête des vrais sprites (`HATPOS` dans `companion.js`), masqués sur l'écran de choix. sw v36.
+
+## 2026-12-21 — `fit()` remplacé par des unités fluides (CSS pur)
+- Supprimés : la fonction JS `fit()` (écouteurs resize/orientationchange), la propriété `zoom`, la classe `body.land`, la variable `--k`.
+- Ajouté : `--u` = `clamp(1px, min(100vw/420, 100vh/820), 2px)` (portrait) ou `min(100vw/1000, …)` en paysage (`@media (min-aspect-ratio:5/4)`). Toutes les valeurs > 2 px de `shell.css` et du `<style>` de `index.html` (≈230) sont en `calc(N * var(--u))`. Les filets de 1-2 px restent fixes. La grille paysage du jeu est dans la media query, avec la même spécificité qu'avant (`body:not(.l)`).
+- Vérifié : audit 22 écrans × 3 formats, tests g8/g57/m57/par et `sprites.js` sans erreur ; rendu identique à la version `zoom`.
+- Source : guides `responsive-design` et `form-factor-adaptation` de Modern Web Guidance (consultés en local, télémétrie coupée). Constat : `zoom` est désormais standard ; le gain réel est l'absence de JS, une mise à l'échelle sans saut, et plus de calculs de coordonnées faussés par `zoom`.
+- Restent en px fixes : quelques styles en ligne dans les gabarits JS (parents.js, world.js).
