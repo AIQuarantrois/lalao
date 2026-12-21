@@ -431,3 +431,10 @@ body[data-w="plage"] .buddy::after{content:"";position:absolute;right:-6%;bottom
 .sstudio .gbtn{width:auto;align-self:flex-start;padding:0 calc(24*var(--u))}
 .adult.sstudio .pbody{display:flex;flex-direction:column}
 }
+/* Consignes : la démonstration grandit sur grands écrans (unité locale plus large, plafond 3 px) */
+.instr{--u:clamp(1px,min(100vw/420,100vh/600),3px)}
+@media (min-aspect-ratio:5/4){.instr{--u:clamp(1px,min(100vw/700,100vh/520),3px)}}
+@media (min-aspect-ratio:5/4) and (max-height:520px){
+.instr .wd{flex-direction:row;flex-wrap:nowrap;gap:calc(24*var(--u));padding:calc(8*var(--u)) calc(16*var(--u))}
+.instr .pet.sm2{width:calc(120*var(--u))}
+}

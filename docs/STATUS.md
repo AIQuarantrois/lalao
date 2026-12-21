@@ -179,3 +179,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Avant : une seule page de ~13 300 px (106 lignes d'enregistrement + tableaux). Maintenant : 4 onglets (Enfant, Voix, Suivi par son, Copie et réglages), réutilisant le gabarit de l'espace parents (onglets latéraux ≥760 px).
 - Onglet Voix : étapes repliables (`<details>`) avec compteur enregistrés/total ; seule la première étape incomplète de chaque piste est ouverte ; lignes sur une ligne ≥760 px. Hauteur 390 px : ~2 700 px ; bureau ~2 000 px.
 - Testé : onglets, tranche d'âge, déblocage, dépliage, lancement de l'enregistrement guidé. Enregistrement micro réel non testé. sw `lalao-v51`.
+
+## Consignes : démonstration agrandie
+- `.instr` a sa propre unité `--u` (plafond 3 px au lieu de 2) : panneau de démo 266→460–550 px sur tablette/bureau, jusqu'à 552 px en 1920×1080. Téléphone portrait inchangé (266 px).
+- Paysage court (≤520 px) : compagnon / démo / bouton sur une ligne ; corrige un débordement de 107 px (bouton hors écran). sw `lalao-v52`.
