@@ -370,11 +370,14 @@ body:not(.l) .bag #swap{grid-row:4;grid-column:1/-1}
 .adult.pspace>header{grid-column:1/-1}
 .adult.pspace .ptabs{grid-column:1;flex-direction:column;position:sticky;top:calc(16*var(--u))}
 .adult.pspace .ptabs button{flex:none;text-align:left;padding:0 calc(16*var(--u));font-size:calc(17*var(--u));min-height:calc(56*var(--u))}
-.adult.pspace .pbody{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(14*var(--u)) calc(18*var(--u));align-content:start}
+.adult.pspace .pbody{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr);gap:calc(14*var(--u)) calc(18*var(--u));align-content:start}
 .adult.pspace .pbody>*:not(.prow){grid-column:1/-1}
 .adult.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(40*var(--u));align-items:center;align-content:center;min-height:min(70vh,calc(560*var(--u)))}
 .adult.gate>header,.adult.gate>.note,.adult.gate>.msg{grid-column:1/-1}
 .adult.gate>.gq{grid-column:1;grid-row:3}
 .adult.gate>.gv{grid-column:1;grid-row:4}
 .adult.gate>.kp{grid-column:2;grid-row:3/span 3;justify-self:center}
+}
+@media (min-width:1000px){
+.adult.pspace .pbody{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

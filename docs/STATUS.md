@@ -145,4 +145,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## 2026-12-21 — Correctif : écrans de choix et de récompense cassés en portrait
 - Cause : une accolade fermante de trop fermait la media query paysage avant le bloc « écrans de choix et de récompense » (commit `01ed2b0`). Ces règles s'appliquaient donc aussi en portrait : départ, âge, compagnon, cadeau et sac étaient en disposition paysage sur téléphone et tablette. Mes tests de ce commit ne regardaient que le paysage.
-- Correctif : accolade retirée ; garde-fou `tools/audit/layout.js` (vérifie que les grilles paysage ne s'appliquent pas en portrait et inversement, 5 formats). Vérifié : 9 échecs sur la version cassée, 0 sur la corrigée. Exposé entre `01ed2b0` et ce correctif : environ une heure sur la prod. sw v42.
+- Correctif : accolade retirée ; garde-fou `tools/audit/layout.js` (vérifie que les grilles paysage ne s'appliquent pas en portrait et inversement, 5 formats). Vérifié : 9 échecs sur la version cassée, 0 sur la corrigée. Exposé en prod entre `01ed2b0` (08:37) et ce correctif (08:51) : 14 minutes. sw v42.
+
+## 2026-12-21 — Audit complet relancé
+- Rapport `docs/AUDIT-2026-12-21.md` : 0 cible < 64 px, 0 emoji côté enfant, 0 erreur de console ; régression portrait trouvée et corrigée (voir plus haut). Parents : deux colonnes seulement à partir de 1000 px. sw v43.
