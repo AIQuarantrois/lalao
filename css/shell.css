@@ -286,4 +286,37 @@ body:not(.l) .game .slots{grid-column:2;grid-row:5}
 body:not(.l) .game .letters,body:not(.l) .game .tiles{grid-column:2;grid-row:6}
 body:not(.l) .game .tiles{align-self:start;margin-top:calc(12*var(--u));max-width:100%}
 body:not(.l) .game .praise{left:auto;right:0}
+/* Accueil paysage : compagnon à gauche, panneaux d'activités + bouton jouer à droite, pied de page sur toute la largeur */
+body:not(.l) .scene{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto auto;align-items:center;justify-items:center;column-gap:calc(36*var(--u));row-gap:calc(10*var(--u));padding-top:calc(8*var(--u))}
+body:not(.l) .scene .buddy,body:not(.l) .scene:has(.signs.many) .buddy{grid-column:1;grid-row:1/4;height:min(66vh,calc(470*var(--u)));width:100%;align-self:center}
+body:not(.l) .scene .signs{grid-column:2;grid-row:1;align-self:end;margin:0;padding-top:0;justify-content:center;gap:calc(12*var(--u));row-gap:calc(44*var(--u))}
+body:not(.l) .scene .sign{max-width:calc(180*var(--u));min-height:min(calc(165*var(--u)),24vh)}
+body:not(.l) .scene .signs.many{row-gap:calc(14*var(--u));padding-top:0}
+body:not(.l) .scene .signs.many .sign{min-height:min(calc(150*var(--u)),14vh);margin-bottom:calc(24*var(--u))}
+body:not(.l) .scene:has(.signs.many) .playbtn{width:min(13vh,calc(150*var(--u)))}
+body:not(.l) .scene .pw{grid-column:2;grid-row:2}
+body:not(.l) .scene .playbtn,body:not(.l) .scene:has(.signs.many) .playbtn{width:min(24vh,calc(170*var(--u)))}
+body:not(.l) .scene .hrow{grid-column:2;grid-row:3}
+body:not(.l) .scene .foot{grid-column:1/-1;grid-row:4;width:100%}
+body:not(.l) .scene:has(.signs.many){gap:0;column-gap:calc(36*var(--u));row-gap:calc(10*var(--u))}
+@media (max-height:700px){
+body:not(.l) #app{padding-top:calc(8*var(--u));padding-bottom:calc(8*var(--u))}
+body:not(.l) .scene .gearwrap span{display:none}
+body:not(.l) .scene .signs.many .sign{margin-bottom:calc(14*var(--u))}
+body:not(.l) .scene .signs.many{row-gap:calc(8*var(--u))}
+}
+@media (max-height:520px){
+body:not(.l) .scene{grid-template-columns:minmax(0,.5fr) minmax(0,1.2fr) minmax(0,.7fr);grid-template-rows:auto auto auto;column-gap:calc(14*var(--u));row-gap:calc(6*var(--u));padding-top:calc(4*var(--u))}
+body:not(.l) .scene .buddy,body:not(.l) .scene:has(.signs.many) .buddy{grid-column:1;grid-row:1/3;height:min(60vh,calc(250*var(--u)))}
+body:not(.l) .scene .signs,body:not(.l) .scene .signs.many{grid-column:2;grid-row:1/3;align-self:center;gap:calc(10*var(--u));row-gap:calc(26*var(--u))}
+body:not(.l) .scene .sign{min-height:calc(88*var(--u));max-width:calc(112*var(--u));font-size:calc(32*var(--u))}
+body:not(.l) .scene .signs.many .sign{min-height:calc(56*var(--u));margin-bottom:calc(8*var(--u))}
+body:not(.l) .scene .signs,body:not(.l) .scene .signs.many{row-gap:calc(12*var(--u))}
+body:not(.l) .scene .gearwrap span{display:none}
+body:not(.l) .scene .pw{grid-column:3;grid-row:1;align-self:end}
+body:not(.l) .scene .playbtn,body:not(.l) .scene:has(.signs.many) .playbtn{width:calc(84*var(--u))}
+body:not(.l) .scene .hrow{grid-column:3;grid-row:2;align-self:start;gap:calc(6*var(--u))}
+body:not(.l) .scene .foot{grid-row:3}
+}
+}
 }

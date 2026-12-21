@@ -126,3 +126,8 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Vérifié : audit 22 écrans × 3 formats, tests g8/g57/m57/par et `sprites.js` sans erreur ; rendu identique à la version `zoom`.
 - Source : guides `responsive-design` et `form-factor-adaptation` de Modern Web Guidance (consultés en local, télémétrie coupée). Constat : `zoom` est désormais standard ; le gain réel est l'absence de JS, une mise à l'échelle sans saut, et plus de calculs de coordonnées faussés par `zoom`.
 - Restent en px fixes : quelques styles en ligne dans les gabarits JS (parents.js, world.js).
+
+## 2026-12-21 — Accueil paysage
+- Accueil en grille à deux colonnes en paysage : compagnon grand à gauche ; panneaux d'activités, bouton Jouer et rangée sac/son/aide à droite ; langues et espace parents en pied. Écrans bas (≤ 520 px de haut, téléphone couché) : trois colonnes (compagnon, panneaux, Jouer + icônes) ; bouton Jouer visible avec 5 activités. Étiquette « appui long » masquée sous 700 px de haut.
+- Mesuré à 1440×900, 1024×640, 800×360 et 844×390, pour 2-4, 5-7 et 8-10 ans : plus de défilement, sauf 7 px au pied de l'écran 800×360 (5-7 ans, cinq panneaux). sw v38.
+- Reste en colonne étroite en paysage : écrans de départ, âge, choix du compagnon, sac, cadeau, sommeil, espace parents.
