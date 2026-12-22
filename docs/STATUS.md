@@ -191,3 +191,8 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## Audit complet du 21/12 (après étincelles, flèche/clé, studio, consignes, cercles)
 - 23 écrans × 3 formats : 1 régression trouvée (roue des réglages 51×64 px sur l'accueil téléphone, écrasée par son libellé en ligne) → `#gear{flex:none;min-width:64u}`. Réaudit : 0 cible <64 px, 0 emoji, 0 texte minuscule, 0 erreur JS. layout.js et sprites.js OK. sw `lalao-v54`.
 - Limites inchangées : mesures automatiques + captures, pas d'appareil réel, pas d'enfant ; critères humains non évalués ; cercles de comptage 62 px à 320 px.
+
+## Objets des mondes (planche objets-mondes-1)
+- 16 objets découpés par cellules → `img/obj/m-<monde><1-4>.webp` (324 Ko) : forêt (fruit de baobab, fougère, champignon, gousse de tamarin), rizières (épis, grenouille, libellule, panier de riz), plage (étoile de mer, crabe, noix de coco, pirogue), plateaux (aloès, caillou, caméléon, fleur).
+- Accueil : un objet du monde courant, tiré au sort à chaque affichage (plage : + coquillage), au pied du compagnon via `--obj` (url relative à la feuille CSS : `../img/obj/…`). Décoratif, sans clic. Vérifié dans les 4 mondes, portrait + paysage sans erreur JS. sw `lalao-v55`.
+- Idée non faite : les mêmes objets comme récompenses collectables dans le sac.
