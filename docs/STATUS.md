@@ -196,3 +196,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - 16 objets découpés par cellules → `img/obj/m-<monde><1-4>.webp` (324 Ko) : forêt (fruit de baobab, fougère, champignon, gousse de tamarin), rizières (épis, grenouille, libellule, panier de riz), plage (étoile de mer, crabe, noix de coco, pirogue), plateaux (aloès, caillou, caméléon, fleur).
 - Accueil : un objet du monde courant, tiré au sort à chaque affichage (plage : + coquillage), au pied du compagnon via `--obj` (url relative à la feuille CSS : `../img/obj/…`). Décoratif, sans clic. Vérifié dans les 4 mondes, portrait + paysage sans erreur JS. sw `lalao-v55`.
 - Idée non faite : les mêmes objets comme récompenses collectables dans le sac.
+
+## Décision (22/12) : objets des mondes = décor seulement
+- Les 16 objets `m-<monde><n>` ne deviennent pas des récompenses collectables. Pas de nouvelle mécanique de collection (cohérent avec PLAN §2).
