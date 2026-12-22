@@ -40,7 +40,7 @@ function gate(){
   }
   if(!GATE) newGate();
   app.innerHTML=`<section class="adult gate">
-    <header><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><h1>${fr?'Espace parents':'Parents area'}</h1></header>
+    <header><button class="icon" id="back" aria-label="${U('home')}">${ico.home}</button><h1>${ico.cle}${fr?'Espace parents':'Parents area'}</h1></header>
     <div class="note">${fr?'Cette zone est réservée aux adultes. Pour y entrer, résolvez ce calcul :':'This area is for adults. To enter, solve this sum:'}</div>
     <div class="gq">${GATE.txt}<span> = ?</span></div>
     <div class="gv" id="gv" aria-live="polite">${GATE.val||'&nbsp;'}</div>

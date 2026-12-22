@@ -87,7 +87,7 @@ function bindSpell(){
   });
 }
 function spellWin(){
-  const t=S.target, session=S; S.lock=true; clearTimeout(S.timer); clearTimeout(S.idleT); chime();
+  const t=S.target, session=S; S.lock=true; clearTimeout(S.timer); clearTimeout(S.idleT); chime(); spark(document.querySelector('.prompt'));
   if(!S.missed){rec(t.id,true);S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
   P.rounds++; save(); S.n++; $('#prog').innerHTML=progHtml(); petMood('cheer',1500);
   $('.prompt').insertAdjacentHTML('beforeend',`<div class="bois praise" role="status">${U('bravo')}</div>`);

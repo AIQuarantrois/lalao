@@ -91,6 +91,7 @@ function gift(){
   if(newW) setTimeout(()=>narr('newland'),600);
   app.innerHTML=`<section class="gift" style="display:flex;flex-direction:column">${worldHtml(`
     <div class="bois bubble">${newW?WX('newland'):WX('gift')}</div>
+    ${newW?`<div class="wunlock" aria-hidden="true" style="background-image:url(img/monde-${P.world}-flou.webp)"><img class="lk-c" src="img/ic-cadenas.webp" alt=""><img class="lk-o" src="img/ic-cadenas-ouvert.webp" alt=""></div>`:''}
     <div class="stars" aria-label="${J?J.stars:0} ★">${starsHtml(J?J.stars:0)}</div>
     <div class="pet big" id="pet"></div>
     <button class="giftbox" id="box" aria-label="${WX('tap')}"><img src="img/obj/cadeau.webp" alt="" draggable="false"></button>
@@ -179,12 +180,23 @@ function instruct(t,cb){
    formes:`<div class="dm"><div class="dear">${ico.ear}</div><div class="dt dti"><b>${shapeSvg('carre','#2f6fb2')}</b><b class="ok">${shapeSvg('rond','#e0412a')}</b></div><span class="finger f1">${ico.main}</span></div>`}[t];
   app.innerHTML=`<section class="instr">${worldHtml(`
     <div class="pet sm2" id="pet"></div>${demo}
-    <button class="okbtn" id="go" aria-label="OK">${ico.play}</button>`)}</section>`;
+    <button class="okbtn" id="go" aria-label="OK">${ico.fleche}</button>`)}</section>`;
   bindPet('#pet','sm2','idle');
   $('#go').onclick=next;
   narr('inst_'+t).then(()=>wait(900)).then(()=>{if(my===introRun)next()});
 }
 
+/* Étincelles autour d'un élément (bonne réponse) */
+function spark(el){
+  if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const r=el.getBoundingClientRect(), n=6;
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n+Math.random()*.5, d=Math.max(r.width,r.height)*.5+14, e=document.createElement('img');
+    e.src='img/obj/etincelle.webp'; e.alt=''; e.className='spk'; e.draggable=false;
+    e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;animation-delay:${i*.03}s`;
+    document.body.appendChild(e); setTimeout(()=>e.remove(),1000);
+  }
+}
 function confetti(){
   const host=document.querySelector('.world'); if(!host||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const cols=['#e0412a','#f2b51d','#2b8a57','#2f6fb2','#fff'];

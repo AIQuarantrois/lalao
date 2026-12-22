@@ -155,3 +155,39 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## 2026-12-21 — Sac : silhouettes à la place des « ? »
 - Les objets pas encore gagnés apparaissent en silhouette sombre (même sprite, `brightness(0)`, opacité 32 %) sur une case claire à bordure pointillée ; l'étiquette d'accessibilité « Pas encore » est conservée. Aucun mécanisme de manque ajouté : le cadeau reste inconditionnel et tiré au hasard. Restent en emoji : 🔒 sur les mondes verrouillés (pas d'icône cadenas dans les planches). sw v45.
+
+## Icônes UI 3 (cadenas, clé, flèche)
+- `assets-src/icones-ui-3.png` découpée en `img/ic-cadenas`, `ic-cadenas-ouvert`, `ic-cle`, `ic-fleche` (.webp, 256 px max).
+- Émoji 🔒 des mondes verrouillés du sac remplacé par `ic-cadenas.webp` (plus aucun émoji côté enfant).
+- Cadenas ouvert, clé et flèche : en stock, non utilisés (idée : cadenas ouvert à l'ouverture d'un monde).
+- sw `lalao-v46`. layout.js et sprites.js OK.
+
+## Ouverture d'un monde : cadenas ouvert
+- Écran cadeau, quand un nouveau monde s'ouvre : vignette du monde (`monde-<id>-flou`) avec cadenas fermé qui vibre puis cadenas ouvert qui apparaît (1,6 s). Reduced-motion : cadenas ouvert direct.
+- Paysage court (≤520 px de haut) : vignette réduite (80×34) pour ne pas déborder. sw `lalao-v47`.
+
+## Coquillage dans le monde plage
+- Accueil, monde plage : `img/obj/coquillage.webp` posé au pied du compagnon (`body[data-w=plage] .buddy::after`, décoratif, sans clic). Vérifié portrait + paysage. sw `lalao-v48`.
+
+## Étincelles sur les bonnes réponses
+- `spark(el)` (world.js) : 6 étincelles (`img/obj/etincelle.webp`) jaillissent de la tuile choisie (choix) ou de l'invite (épeler). Coupé si reduced-motion. Écriture non couverte. sw `lalao-v49`.
+
+## Flèche et clé
+- `ico.fleche` sur le bouton « continuer » des consignes d'activité (remplace le triangle « jouer »). `ico.cle` devant le titre de la barrière parentale. Toutes les icônes UI de la planche 3 sont maintenant utilisées. sw `lalao-v50`.
+
+## Studio de voix refait
+- Avant : une seule page de ~13 300 px (106 lignes d'enregistrement + tableaux). Maintenant : 4 onglets (Enfant, Voix, Suivi par son, Copie et réglages), réutilisant le gabarit de l'espace parents (onglets latéraux ≥760 px).
+- Onglet Voix : étapes repliables (`<details>`) avec compteur enregistrés/total ; seule la première étape incomplète de chaque piste est ouverte ; lignes sur une ligne ≥760 px. Hauteur 390 px : ~2 700 px ; bureau ~2 000 px.
+- Testé : onglets, tranche d'âge, déblocage, dépliage, lancement de l'enregistrement guidé. Enregistrement micro réel non testé. sw `lalao-v51`.
+
+## Consignes : démonstration agrandie
+- `.instr` a sa propre unité `--u` (plafond 3 px au lieu de 2) : panneau de démo 266→460–550 px sur tablette/bureau, jusqu'à 552 px en 1920×1080. Téléphone portrait inchangé (266 px).
+- Paysage court (≤520 px) : compagnon / démo / bouton sur une ligne ; corrige un débordement de 107 px (bouton hors écran). sw `lalao-v52`.
+
+## Cercles de comptage < 360 px
+- 5 colonnes de 64 px exigent ≥336 px de large : impossible à 320 px. Essayé : cadre en 2 colonnes de 5 → cercles 66 px mais la page défile (768 px pour 640) et les réponses sortent de l'écran : rejeté.
+- Retenu : à ≤345 px, cadre resserré (bordure 4u, écart 1u) → 62 px à 320 px (57 avant). ≥360 px : 65 px et plus. Écart de 2 px à 320 px assumé. sw `lalao-v53`.
+
+## Audit complet du 21/12 (après étincelles, flèche/clé, studio, consignes, cercles)
+- 23 écrans × 3 formats : 1 régression trouvée (roue des réglages 51×64 px sur l'accueil téléphone, écrasée par son libellé en ligne) → `#gear{flex:none;min-width:64u}`. Réaudit : 0 cible <64 px, 0 emoji, 0 texte minuscule, 0 erreur JS. layout.js et sprites.js OK. sw `lalao-v54`.
+- Limites inchangées : mesures automatiques + captures, pas d'appareil réel, pas d'enfant ; critères humains non évalués ; cercles de comptage 62 px à 320 px.
