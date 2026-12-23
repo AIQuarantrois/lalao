@@ -76,7 +76,7 @@ function calcOptions(q,target){
 }
 async function speakExpr(q){
   if(!q) return;
-  for(const piece of [numWord(q.a),(OPW[LANG]||OPW.fr)[q.op],numWord(q.b)]){ if(P.mute) return; await speakTts(piece); }
+  for(const piece of [numWord(q.a),(OPW[LANG]||OPW.fr)[q.op],numWord(q.b)]){ if(P.mute||view!=='game'||S.q!==q) return; await speakTts(piece); }
 }
 /* Épeler : l'image, des cases, des lettres à toucher dans l'ordre. */
 function spellHtml(){

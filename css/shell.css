@@ -443,3 +443,49 @@ body:not(.l) .bag #swap{grid-row:4;grid-column:1/-1}
 .frame{--ep:calc(4*var(--u));gap:calc(1*var(--u));width:min(calc(100% + 32*var(--u)),calc(420*var(--u)))}
 }
 #gear{flex:none;min-width:calc(64*var(--u));min-height:calc(64*var(--u))}
+
+/* Décorations gagnées sur l'accueil (non cliquables) */
+.jmark b img{width:72%;height:72%;object-fit:contain}
+.hdeco{pointer-events:none;display:flex;justify-content:center;gap:calc(6*var(--u))}
+.hdeco i{display:block;line-height:0}
+.hdeco img{width:calc(40*var(--u));height:calc(40*var(--u));object-fit:contain;filter:drop-shadow(0 calc(3*var(--u)) 0 rgba(0,0,0,.25))}
+/* Portrait : aucune hauteur ajoutée. 3 panneaux : de part et d'autre de Jouer ; 5 panneaux : une rangée au sol (masquée sur petit écran). */
+@media (max-aspect-ratio:124/100){
+.scene:has(.signs.many) .hdeco{grid-column:1/-1;grid-row:3;align-self:start;margin-bottom:calc(74*var(--u))}
+.scene:has(.signs.many) .hdeco~.hrow{align-self:end}
+.scene:not(:has(.signs.many)) .hdeco{position:relative;width:100%;height:0;margin-top:-2vh}
+.scene:not(:has(.signs.many)) .hdeco i{position:absolute;bottom:calc(14*var(--u));left:2%}
+.scene:not(:has(.signs.many)) .hdeco i:nth-child(2){left:88%}
+.scene:not(:has(.signs.many)) .hdeco i:nth-child(3){left:18%;bottom:calc(6*var(--u))}
+.scene:not(:has(.signs.many)) .hdeco i:nth-child(4){left:72%;bottom:calc(6*var(--u))}
+.scene:not(:has(.signs.many)) .hdeco i:nth-child(5){left:9%;bottom:calc(64*var(--u))}
+.scene:not(:has(.signs.many)) .hdeco i:nth-child(6){left:81%;bottom:calc(64*var(--u))}
+.scene:not(:has(.signs.many)) .hdeco i:nth-child(7){left:2%;bottom:calc(112*var(--u))}
+}
+@media (max-aspect-ratio:124/100) and (max-height:700px){.scene:has(.signs.many) .hdeco{display:none}}
+@media (min-aspect-ratio:5/4){
+body:not(.l) .scene .hdeco{grid-column:1/-1;grid-row:4;align-self:end;margin:0}
+}
+@media (min-aspect-ratio:5/4) and (max-height:520px){
+body:not(.l) .scene .hdeco{grid-row:3}
+}
+/* Fin de série : le compagnon fête ; en paysage, il passe à gauche pour que tout tienne */
+.end .mate{height:calc(170*var(--u))}
+@media (min-aspect-ratio:5/4){
+body:not(.l) .end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:calc(36*var(--u));row-gap:min(calc(22*var(--u)),4vh);align-content:center;align-items:center;justify-items:center}
+body:not(.l) .end>*{grid-column:2}
+body:not(.l) .end .mate{grid-column:1;grid-row:1/span 5;height:min(60vh,calc(430*var(--u)))}
+}
+.end .mate{width:auto}
+.end .mate .petin,.end .mate .spr{height:100%;width:auto}
+.end .mate .spr>img{height:100%;width:auto;max-width:none}
+@media (min-aspect-ratio:5/4) and (max-height:520px){
+body:not(.l) .end{row-gap:calc(8*var(--u))}
+body:not(.l) .end h1{font-size:calc(34*var(--u));--ep:calc(16*var(--u))}
+body:not(.l) .end .again{width:calc(84*var(--u));height:calc(84*var(--u))}
+}
+@media (max-aspect-ratio:124/100) and (max-height:700px){
+.end{gap:calc(12*var(--u))}
+.end .mate{height:calc(130*var(--u))}
+.end h1{font-size:calc(38*var(--u));--ep:calc(18*var(--u))}
+}

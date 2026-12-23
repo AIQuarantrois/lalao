@@ -252,7 +252,7 @@ function build(){
   document.documentElement.lang=LANG;
 }
 
-const SESSION_LEN=10, MASTERY_MIN=3, MASTERY_ACC=0.8;
+const SESSION_LEN=10, MASTERY_MIN=4, MASTERY_MIN_FREE=3, MASTERY_ACC=0.8; /* FREE : épeler et tracer, où le hasard ne suffit pas */
 
 /* Ce que dit le compagnon, plusieurs variantes par moment. {nom} = son prénom.
    Voix de l'appareil pour l'instant ; les vraies voix viendront les remplacer. */
@@ -307,7 +307,7 @@ const ico={
   fleche:IC('fleche'),
   cle:IC('cle'),
   gearsvg:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#587267" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
-  star:IC('etoile'),gear:IC('reglages'),main:IC('main'),oeil:IC('oeil'),crayon:IC('crayon'),accueil:IC('accueil'),sac:IC('sac'),aide:IC('aide'),son:IC('ecoute'),muet:IC('muet'),passer:IC('passer')
+  star:IC('etoile-or'),gear:IC('reglages'),main:IC('main'),oeil:IC('oeil'),crayon:IC('crayon'),accueil:IC('accueil'),sac:IC('sac'),aide:IC('aide'),son:IC('ecoute'),muet:IC('muet'),passer:IC('passer')
 };
 
 Object.assign(ico,{
@@ -324,6 +324,10 @@ try{const s=JSON.parse(localStorage.getItem('jm.p')||'null'); if(s&&s.hist) P=s;
 P.rounds=P.rounds||0;
 if(!P.v){ /* migration : les anciennes clés (sans langue) étaient du malagasy */
   const h={}; for(const k of Object.keys(P.hist)) h[k.includes('/')?k:'mg/'+k]=P.hist[k]; P.hist=h; P.v=2;
+}
+if(P.v<3){ /* règle de maîtrise plus stricte : on ne retire rien de ce qui était acquis */
+  for(const h of Object.values(P.hist)) if(h&&h.last&&h.last.length>=3&&h.last.reduce((a,b)=>a+b,0)/h.last.length>=.8) h.m=1;
+  P.v=3;
 }
 if(P.lang&&LANGS[P.lang]&&LANGS[P.lang].enabled!==false) LANG=P.lang;
 function save(){try{localStorage.setItem('jm.p',JSON.stringify(P))}catch(e){}}
@@ -383,7 +387,9 @@ function rec(id,ok){
   h.n++; if(ok) h.ok++; h.last.push(ok?1:0); if(h.last.length>5) h.last.shift(); save();
 }
 function acc(id){const h=P.hist[id]; return h&&h.last.length? h.last.reduce((a,b)=>a+b,0)/h.last.length : null}
-function mastered(id){const h=P.hist[id]; return !!(h&&h.last.length>=MASTERY_MIN&&acc(id)>=MASTERY_ACC)}
+/* h.m = acquis avant la règle du 23/12 : conservé tant que l'enfant ne se trompe pas souvent dessus. */
+const masteryMin=id=>/\/(w|sp):/.test(id)?MASTERY_MIN_FREE:MASTERY_MIN;
+function mastered(id){const h=P.hist[id]; return !!(h&&((h.last.length>=masteryMin(id)&&acc(id)>=MASTERY_ACC)||(h.m&&acc(id)>=.6)))}
 function stageMastered(t,si){return TR[t].stages[si].items.every(i=>mastered(i.id))}
 function unlocked(t){
   const L=Math.min(TR[t].stages.length,maxStages(t)); if(P.unlockAll) return L;
@@ -420,9 +426,8 @@ function speakTts(text){
     const cf=CLIPS[LANG]&&CLIPS[LANG][text];
     if(cf){
       try{
-        try{speechSynthesis.cancel()}catch(e){}
-        try{if(window.curA)curA.pause()}catch(e){}
-        const a=new Audio('audio/'+cf); window.curA=a; let d=false; const fin=ok=>{if(!d){d=true;if(ok)res(true);else speakDevice(text).then(res)}};
+        hush();
+        const a=new Audio('audio/'+cf); window.curA=a; let d=false; const fin=ok=>{if(!d){d=true;if(ok||a._stop)res(true);else speakDevice(text).then(res)}};
         a.onended=()=>fin(true); a.onerror=()=>fin(false);
         const p=a.play(); if(p&&p.catch) p.catch(()=>fin(false));
         return;
@@ -451,8 +456,8 @@ function play(id){
     if(sons[id]){
       try{
         const u=urls[id]||(urls[id]=URL.createObjectURL(sons[id]));
-        const a=new Audio(u); a.onended=()=>res(); a.onerror=()=>tone(id).then(res);
-        const p=a.play(); if(p&&p.catch) p.catch(()=>tone(id).then(res));
+        hush(); const a=new Audio(u); window.curA=a; const ko=()=>a._stop?res():tone(id).then(res); a.onended=()=>res(); a.onerror=ko;
+        const p=a.play(); if(p&&p.catch) p.catch(ko);
       }catch(e){tone(id).then(res)}
       return;
     }
@@ -462,7 +467,8 @@ function play(id){
   });
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+/* Coupe tout : voix de l'appareil ET fichiers audio. _stop évite qu'un son coupé avant de démarrer soit relu par la voix de l'appareil. */
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){} try{if(window.curA){curA._stop=true;curA.pause()}}catch(e){}};
 const lastSaid={};
 /* Dit une phrase du compagnon, jamais la même variante deux fois de suite. */
 function say(m){
@@ -555,6 +561,7 @@ function home(){
     </div>
     <div class="buddy" role="img" aria-label="${PETS[P.pet]}" id="buddy">${petHtml(P.pet)}</div>
     <div class="pw"><button class="playbtn hop" id="play" aria-label="${WX('play')}">${ico.play}</button>${first?'<span class="finger fp">'+ico.main+'</span>':''}</div>
+    ${homeDecos()}
     <div class="hrow"><button class="icon" id="bagb" aria-label="${WX('bag')}">${ico.sac}</button><button class="icon" id="mutehome" aria-label="Son">${P.mute?ico.muet:ico.son}</button><button class="icon" id="replay" aria-label="?">${ico.aide}</button></div>
     <div class="foot">
       ${langChips()}
@@ -588,22 +595,23 @@ function pickTarget(t){
   for(let k=0;k<cand.length;k++){r-=w[k]; if(r<=0){target=cand[k];break}}
   return {target,pool};
 }
-function hintTile(){
+/* Montrer la réponse = aide : la question ne compte plus pour la maîtrise (demo = tout premiers tours, l'étoile reste). */
+function hintTile(demo){
   const b=document.querySelector('.tile[data-id="'+S.target.id+'"]');
-  if(b&&!S.lock&&view==='game') b.classList.add('hint');
+  if(b&&!S.lock&&view==='game'){b.classList.add('hint'); S.helped=true; if(demo===true) S.demo=true}
 }
 function nextRound(){
   clearTimeout(S.timer);
   if(S.n>=S.len) return finishSession();
   const {target,pool}=pickTarget(S.track);
-  const distr=shuffle(pool.filter(i=>i!==target)).slice(0,(S.track==='trouver'||S.track==='formes')&&unlocked(S.track)===1?1:2); /* 2 images pour les tout-petits */
-  S.target=target; S.last=target.id; S.missed=false; S.wrongs=0; S.lock=false; S.counted=0; S.options=shuffle([target,...distr]);
+  const distr=shuffle(pool.filter(i=>i!==target)).slice(0,(S.track==='trouver'||S.track==='formes')&&unlocked(S.track)===1&&!((P.hist[target.id]||{}).ok>=2)?1:2); /* 2 images pour les tout-petits */
+  S.target=target; S.last=target.id; S.missed=false; S.helped=false; S.demo=false; S.wrongs=0; S.lock=false; S.counted=0; S.options=shuffle([target,...distr]);
   if(S.track==='calcul'){S.q=makeQ(target.skill);S.options=calcOptions(S.q,target);target.praise=S.q.ans<=20?numWord(S.q.ans):''}
   if(S.track==='epeler'){S.options=[];S.spell=null}
   show('game');
   const session=S, compte=S.track==='compter';
   setTimeout(()=>{ if(compte) presente(session,target); else if(view==='game'&&S.target===target) play(target.id) },350);
-  if(P.rounds<2) S.timer=setTimeout(compte?appelRonds:hintTile,2200); /* démonstration pour les tout premiers tours */
+  if(P.rounds<2) S.timer=setTimeout(compte?appelRonds:()=>hintTile(true),2200); /* démonstration pour les tout premiers tours */
   if(!compte) armIdle();
 }
 function progHtml(){return `<i style="width:${Math.round(100*S.n/S.len)}%"></i>`}
@@ -635,7 +643,8 @@ function choose(btn){
     S.lock=true; clearTimeout(S.timer); clearTimeout(S.idleT);
     document.querySelectorAll('.tile.hint').forEach(x=>x.classList.remove('hint'));
     btn.classList.add('right'); chime(); spark(btn);
-    if(!S.missed){rec(target.id,true);S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
+    if(!S.missed&&!S.helped) rec(target.id,true);
+    if(!S.missed&&(!S.helped||S.demo)){S.stars++;S.flags[S.n]='s'} else S.flags[S.n]='d';
     P.rounds++; save();
     S.n++; $('#prog').innerHTML=progHtml();
     mood('cheer'); $('.prompt').insertAdjacentHTML('beforeend',`<div class="bois praise" role="status">${U('bravo')}</div>`);
@@ -653,14 +662,14 @@ function choose(btn){
       if(S.wrongs>1) S.timer=setTimeout(hintTile,1400);
       return;
     }
-    setTimeout(()=>play(target.id),450);
+    setTimeout(()=>{if(view==='game'&&S.target===target&&!S.lock) play(target.id)},450);
     S.timer=setTimeout(hintTile,1400); /* indice après une erreur */
   }
 }
 function end(){
   const t=S.track, fresh=ITEMS.filter(i=>i.track===t&&mastered(i.id)&&!S.m0.has(i.id));
   app.innerHTML=`<section class="end ${t}">
-    ${t==='compter'?'<div class="mate fete" id="mate">'+petHtml(P.pet,'cheer')+'</div>':''}
+    <div class="mate fete" id="mate">${petHtml(P.pet,'cheer')}</div>
     <h1>${U('bravo')}</h1>
     <div class="stars" aria-label="${S.stars} étoiles">${starsHtml(S.stars)}</div>
     ${fresh.length?`<div class="fresh">${U('new')}<div class="mrow">${fresh.map(i=>`<span class="mc done">${i.text}</span>`).join('')}</div></div>`:''}
@@ -736,7 +745,7 @@ function finishStroke(){
 }
 function glyphDone(){
   const it=W.item, my=W, g=it.glyph; W.locked=true; chime(); rec(it.id,W.errors===0);
-  setTimeout(()=>{ const L=LANGS[LANG]; if(/^[1-9]$/.test(g)) play(LANG+'/n'+g); else if(g==='0') speakTts(L.zero||'0'); else { const r=byId[LANG+'/'+g]; if(r&&sons[r.id]) play(r.id); else speakTts(g) } },300);
+  setTimeout(()=>{ if(W!==my||view!=='write') return; const L=LANGS[LANG]; if(/^[1-9]$/.test(g)) play(LANG+'/n'+g); else if(g==='0') speakTts(L.zero||'0'); else { const r=byId[LANG+'/'+g]; if(r&&sons[r.id]) play(r.id); else speakTts(g) } },300);
   setTimeout(()=>{ if(W!==my||view!=='write') return; W.step='copy'; W.locked=false; W.ink=[]; },1500);
 }
 function renderWrite(){
@@ -771,7 +780,7 @@ function renderWrite(){
   });
   const up=()=>{ if(W!==my) return; if(W.step==='trace'&&W.active){W.active=false;W.prog=0} W.curInk=null };
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-  bindBar(); $('#back').onclick=()=>show('home');
+  bindBar(); $('#back').onclick=()=>{hush();show('home')};
   $('#rp').onclick=()=>{ if(W.step!=='trace'||W.locked) return; W.step='demo'; W.t0=performance.now(); W.k=0; W.prog=0; W.active=false };
   $('#er').onclick=()=>{ if(W.step==='copy') W.ink=[] };
   $('#ok').onclick=()=>{
@@ -879,7 +888,7 @@ function studio(){
     ${sec('lire','Lire : sons des lettres')}
     ${sec('compter','Compter : nombres')}`,
    suivi:`<h2>Suivi par son</h2><div class="tw"><table><thead><tr><th>Son</th><th>Essais</th><th>1er coup</th><th>5 derniers</th></tr></thead><tbody>${trows}</tbody></table></div>
-    <div class="note">Un son passe à l'étape suivante quand chaque son de l'étape a été joué au moins ${MASTERY_MIN} fois avec ${Math.round(MASTERY_ACC*100)} % de réussite sur les 5 derniers essais.</div>`,
+    <div class="note">Un son passe à l'étape suivante quand chaque son de l'étape a été joué au moins ${MASTERY_MIN} fois (${MASTERY_MIN_FREE} pour l'écriture) avec ${Math.round(MASTERY_ACC*100)} % de réussite sur les 5 derniers essais. Une réponse donnée après l'aide ne compte pas.</div>`,
    donnees:`<h2>Voix : copier vers un autre téléphone</h2>
     <div class="note">Les voix restent dans le téléphone où vous les avez enregistrées. Pour les autres appareils : exportez un pack, envoyez le fichier (WhatsApp, Bluetooth), puis importez-le sur l'autre appareil.</div>
     <div class="packs">

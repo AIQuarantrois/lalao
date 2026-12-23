@@ -3,10 +3,10 @@
    appelées plus tard (accès aux globales P, LANG, app, show, startSession… au moment de l'appel). */
 const WT={
  fr:{play:'Jouer',choose:'Choisis ton ami !',friend:"C'est mon ami",hi:n=>`Salut ! Moi, c'est ${n} !`,back:n=>`Coucou ! ${n} t'attendait !`,
-     go_lire:'On va lire !',go_compter:'On va compter !',go_ecrire:'On va écrire !',gift:'Un cadeau pour toi !',tap:'Touche le cadeau',
+     go_lire:'On va lire !',go_compter:'On va compter !',go_ecrire:'On va écrire !',go_trouver:'On va chercher !',go_formes:'Les formes !',go_mots:'On va lire des mots !',go_epeler:'On va écrire des mots !',go_calcul:'On va calculer !',gift:'Un cadeau pour toi !',tap:'Touche le cadeau',
      tomorrow:'À demain',newland:'Un nouveau pays t\'attend !',more:'Encore une fois',bag:'Mon sac',empty:'Pas encore',coucou:'Coucou !',swap:'Changer d\'ami',bravo:'Bravo !',allin:'Ton sac est plein !'},
  en:{play:'Play',choose:'Pick your friend!',friend:'This is my friend',hi:n=>`Hi! I'm ${n}!`,back:n=>`Hello! ${n} was waiting for you!`,
-     go_lire:"Let's read!",go_compter:"Let's count!",go_ecrire:"Let's write!",gift:'A gift for you!',tap:'Tap the gift',
+     go_lire:"Let's read!",go_compter:"Let's count!",go_ecrire:"Let's write!",go_trouver:"Let's find!",go_formes:'Shapes!',go_mots:"Let's read words!",go_epeler:"Let's spell!",go_calcul:"Let's do maths!",gift:'A gift for you!',tap:'Tap the gift',
      tomorrow:'See you tomorrow',newland:'A new land is waiting for you!',more:'Once more',bag:'My bag',empty:'Not yet',coucou:'Hello!',swap:'Change friend',bravo:'Great!',allin:'Your bag is full!'}
 };
 const WX=k=>{const t=WT[LANG]&&WT[LANG][k]!==undefined?WT[LANG][k]:WT.fr[k];return t};
@@ -40,6 +40,12 @@ const petMood=(m,ms)=>{if(document.querySelector('#mate')){mood(m);if(ms)setTime
 function worldHtml(inner,mode){
   const owned=(P.owned||[]).map(goodBy).filter(g=>g&&g.kind==='deco').slice(0,DECO_SLOTS.length);
   return `<div class="wd ${mode||''}">${owned.map((g,i)=>`<span class="deco" style="left:${DECO_SLOTS[i][0]}%;bottom:${DECO_SLOTS[i][1]}">${GI(g,'gi')}</span>`).join('')}${inner}</div>`;
+}
+
+/* Décorations gagnées, posées sur l'accueil */
+function homeDecos(){
+  const o=(P.owned||[]).map(goodBy).filter(g=>g&&g.kind==='deco');
+  return o.length?`<div class="hdeco" aria-hidden="true">${o.map(g=>`<i>${GI(g,'gi')}</i>`).join('')}</div>`:'';
 }
 
 /* ---------- Accueil : boutons ajoutés au monde de l'accueil (le gabarit est dans index.html) ---------- */
@@ -78,7 +84,7 @@ function bindBar(){
   h.onclick=()=>{ctx();narr('inst_'+S.track)};
   m.onclick=()=>{P.mute=!P.mute;save();m.innerHTML=P.mute?ico.muet:ico.son;stopSay()};
 }
-function journeyMarks(){return !S||!S.journey||!J?'':`<div class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<b class="${k<J.i?'ok':k===J.i?'now':''}">${k<J.i?'✓':({lire:'a',compter:'1',ecrire:'✎',trouver:'🍌',formes:'▲',mots:'Ab',epeler:'✎',calcul:'+'})[s[0]]}</b>`).join('<em></em>')}</div>`}
+function journeyMarks(){return !S||!S.journey||!J?'':`<div class="jmark" aria-hidden="true">${JSTOPS.map((s,k)=>`<b class="${k<J.i?'ok':k===J.i?'now':''}">${k<J.i?IC('valider'):({lire:'a',compter:'1',ecrire:ico.crayon,trouver:'<img src="img/mot-banane.webp" alt="">',formes:'▲',mots:'Ab',epeler:ico.crayon,calcul:'+'})[s[0]]}</b>`).join('<em></em>')}</div>`}
 
 /* ---------- Cadeau ---------- */
 function drawGift(){

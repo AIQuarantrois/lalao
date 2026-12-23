@@ -201,8 +201,17 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - Les 16 objets `m-<monde><n>` ne deviennent pas des récompenses collectables. Pas de nouvelle mécanique de collection (cohérent avec PLAN §2).
 
 ## Mots lot 2 (16 nouveaux mots)
-- Planche `mots-grands-2` découpée en `img/mot-<id>.webp` (16 fichiers). Ajoutés à `MOTS` (petits.js), `MOTS8` (grands.js), 4 paliers « Trouve » et 4 paliers « Mots/Écris » ; FR + EN. Les 16 mots vus en jeu (test automatique), 5–7 ans inchangés, g57 et layout OK. sw `lalao-v56`.
-- Limites : voix provisoires (synthèse appareil) ; pas de test enfant ; l'ordre de difficulté des nouveaux paliers (tri par longueur) n'est pas validé ; l'enregistrement guidé compte maintenant plus de sons.
+- Planche `mots-grands-2` découpée en `img/mot-<id>.webp` (16 fichiers). Ajoutés à `MOTS` (petits.js), `MOTS8` (grands.js), 4 paliers « Trouve » et 4 paliers « Mots/Écris » ; FR + EN. [Corrigé le 23/12 : le test a vu 14 questions du lot 2 toutes activités confondues, il ne prouve pas que les 16 mots sont passés en jeu.] 5–7 ans inchangés, g57 et layout OK. sw `lalao-v56`.
+- Limites : aucun fichier audio pour ces mots (voix de l'appareil), alors que le lot 1 a des clips : la voix change en cours de jeu ; pas de test enfant ; l'ordre de difficulté des nouveaux paliers (tri par longueur) n'est pas validé ; l'enregistrement guidé compte maintenant plus de sons.
 
 ## Confettis illustrés
 - Planche `confettis-1` (pétales, feuilles, étoiles, papillon, plume, cœur, perle) → `img/obj/cf1..16.webp` (64 px, 64 Ko). `confetti()` les utilise à la place des carrés de couleur ; arrêt « réduire les animations » inchangé. sw `lalao-v57`.
+
+## Lot 1 « fiabiliser » (après la revue UI/UX du 23/12)
+- **Maîtrise honnête** : dès que la réponse est montrée (attente de 9 s, aide), la question ne compte plus et ne donne pas d'étoile (sauf les 2 premières questions guidées : étoile oui, maîtrise non). Il faut 4 réussites au lieu de 3 (3 pour épeler/tracer). Images : 3 choix au lieu de 2 dès 2 réussites sur un mot. Acquis antérieurs conservés (`h.m`, migration `P.v=3`).
+- **Voix** : `hush()` coupe aussi les fichiers audio (avant : seulement la voix de l'appareil) ; plus de voix sur l'accueil après avoir quitté.
+- **Étoiles** dorées (`ic-etoile-or.webp`) ; **compagnon** sur toutes les fins de série, mise en page paysage.
+- **Décorations gagnées visibles sur l'accueil** (`.hdeco`). Exception : 5–7 ans sur téléphone de moins de 700 px de haut (pas la place).
+- Trouvés en route : l'interlude affichait « undefined » pour Trouve/Formes/Mots/Écris/Calcul ; emojis 🍌 ✎ ✓ dans le fil du parcours (non couvert par audit.js, le « 0 emoji » des rapports était donc incomplet). Corrigés.
+- Garde ajoutée : `tools/audit/regles.js`. sw `lalao-v58`.
+- Reste : voix des 28 phrases de « Compter » et du lot 2 de mots (lot suivant) ; léger défilement de l'accueil à 360×640 (79 px en 2-4 ans, 17 px en 5-7 ans), antérieur à ce lot.
