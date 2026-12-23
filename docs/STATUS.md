@@ -199,3 +199,7 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 
 ## Décision (22/12) : objets des mondes = décor seulement
 - Les 16 objets `m-<monde><n>` ne deviennent pas des récompenses collectables. Pas de nouvelle mécanique de collection (cohérent avec PLAN §2).
+
+## Mots lot 2 (16 nouveaux mots)
+- Planche `mots-grands-2` découpée en `img/mot-<id>.webp` (16 fichiers). Ajoutés à `MOTS` (petits.js), `MOTS8` (grands.js), 4 paliers « Trouve » et 4 paliers « Mots/Écris » ; FR + EN. Les 16 mots vus en jeu (test automatique), 5–7 ans inchangés, g57 et layout OK. sw `lalao-v56`.
+- Limites : voix provisoires (synthèse appareil) ; pas de test enfant ; l'ordre de difficulté des nouveaux paliers (tri par longueur) n'est pas validé ; l'enregistrement guidé compte maintenant plus de sons.

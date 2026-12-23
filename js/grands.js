@@ -8,11 +8,28 @@ const MOTS8={ /* id:[image, mot FR, mot EN] — même banque que les 2-4 ans */
   papaye:['img/mot-papaye.webp','papaye','papaya'],litchi:['img/mot-litchi.webp','litchi','lychee'],tortue:['img/mot-tortue.webp','tortue','tortoise'],
   orange:['img/mot-orange.webp','orange','orange'],poisson:['img/mot-poisson.webp','poisson','fish'],abeille:['img/mot-abeille.webp','abeille','bee'],
   grenouille:['img/mot-grenouille.webp','grenouille','frog'],papillon:['img/mot-papillon.webp','papillon','butterfly'],
-  cameleon:['img/mot-cameleon.webp','caméléon','chameleon'],lemurien:['img/mot-lemurien.webp','lémurien','lemur']
+  cameleon:['img/mot-cameleon.webp','caméléon','chameleon'],lemurien:['img/mot-lemurien.webp','lémurien','lemur'],
+  fraise:['img/mot-fraise.webp','fraise','strawberry'],
+  peche:['img/mot-peche.webp','pêche','peach'],
+  poire:['img/mot-poire.webp','poire','pear'],
+  abricot:['img/mot-abricot.webp','abricot','apricot'],
+  chat:['img/mot-chat.webp','chat','cat'],
+  chien:['img/mot-chien.webp','chien','dog'],
+  poule:['img/mot-poule.webp','poule','hen'],
+  canard:['img/mot-canard.webp','canard','duck'],
+  soleil:['img/mot-soleil.webp','soleil','sun'],
+  lune:['img/mot-lune.webp','lune','moon'],
+  fleur:['img/mot-fleur.webp','fleur','flower'],
+  arbre:['img/mot-arbre.webp','arbre','tree'],
+  maison:['img/mot-maison.webp','maison','house'],
+  bateau:['img/mot-bateau.webp','bateau','boat'],
+  ballon:['img/mot-ballon.webp','ballon','ball'],
+  livre:['img/mot-livre.webp','livre','book']
 };
+const MOTS8_NEW=['fraise','peche','poire','abricot','chat','chien','poule','canard','soleil','lune','fleur','arbre','maison','bateau','ballon','livre']; /* lot 2 : paliers ajoutés après les 4 premiers */
 const NUMW={fr:['onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'],en:['eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']};
 const OPW={fr:{'+':'plus','−':'moins','×':'fois'},en:{'+':'plus','−':'minus','×':'times'}};
-const mots8Stages=l=>{const k=l==='fr'?1:2;const a=Object.keys(MOTS8).sort((x,y)=>MOTS8[x][k].length-MOTS8[y][k].length||MOTS8[x][k].localeCompare(MOTS8[y][k]));return [0,1,2,3].map(i=>a.slice(i*4,i*4+4))};
+const mots8Stages=l=>{const k=l==='fr'?1:2;const srt=a=>a.sort((x,y)=>MOTS8[x][k].length-MOTS8[y][k].length||MOTS8[x][k].localeCompare(MOTS8[y][k]));const grp=a=>[0,1,2,3].map(i=>a.slice(i*4,i*4+4));return grp(srt(Object.keys(MOTS8).filter(x=>!MOTS8_NEW.includes(x)))).concat(grp(srt([...MOTS8_NEW])))};
 const CALC_STAGES=[['add5','sub5'],['add10','sub10'],['add20','sub20'],['mul2','mul5','mul10'],['mul34','mul6789']];
 const CALC_LABELS={fr:{add5:'additions jusqu’à 5',sub5:'soustractions jusqu’à 5',add10:'additions jusqu’à 10',sub10:'soustractions jusqu’à 10',add20:'additions jusqu’à 20',sub20:'soustractions jusqu’à 20',mul2:'table de 2',mul5:'table de 5',mul10:'table de 10',mul34:'tables de 3 et 4',mul6789:'tables de 6 à 9'},
  en:{add5:'adding up to 5',sub5:'subtracting up to 5',add10:'adding up to 10',sub10:'subtracting up to 10',add20:'adding up to 20',sub20:'subtracting up to 20',mul2:'2 times table',mul5:'5 times table',mul10:'10 times table',mul34:'3 and 4 times tables',mul6789:'6 to 9 times tables'}};
@@ -24,7 +41,7 @@ function buildGrands(L,ITEMS,TR){
   const push=(key,stages,labels,make)=>{
     TR[key]={key,stages:stages.map((arr,si)=>({label:labels[si],items:arr.map(v=>{const it=make(v);it.track=key;it.stage=si;ITEMS.push(it);return it})}))};
   };
-  const lab=['mots courts','mots moyens','mots longs','mots difficiles'];
+  const lab=['mots courts','mots moyens','mots longs','mots difficiles','mots courts 2','mots moyens 2','mots longs 2','mots difficiles 2'];
   push('mots',mots8Stages(L),lab,id=>{const m=MOTS8[id];return {id:L+'/mw:'+id,text:m[k],img:m[0],spk:m[k],praise:m[k],say:'« '+m[k]+' »'}});
   push('epeler',mots8Stages(L),lab,id=>{const m=MOTS8[id];return {id:L+'/sp:'+id,text:m[k],img:m[0],word:m[k],spk:m[k],praise:m[k],say:'« '+m[k]+' »'}});
   push('calcul',CALC_STAGES,CALC_STAGES.map((_,i)=>'calcul '+(i+1)),id=>{

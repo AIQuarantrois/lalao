@@ -9,10 +9,27 @@ const MOTS={ /* id:[image, nom FR, nom EN] */
   orange:['img/mot-orange.webp',"l'orange",'the orange'],papaye:['img/mot-papaye.webp','la papaye','the papaya'],
   litchi:['img/mot-litchi.webp','le litchi','the lychee'],zebu:['img/zebo1/oops.webp','le zébu','the zebu'],
   abeille:['img/mot-abeille.webp',"l'abeille",'the bee'],coco:['img/mot-coco.webp','la noix de coco','the coconut'],
-  cameleon:['img/cameo1/idle.webp','le caméléon','the chameleon'],lemurien:['img/lemy1/idle.webp','le lémurien','the lemur']
+  cameleon:['img/cameo1/idle.webp','le caméléon','the chameleon'],lemurien:['img/lemy1/idle.webp','le lémurien','the lemur'],
+  fraise:['img/mot-fraise.webp',"la fraise",'the strawberry'],
+  peche:['img/mot-peche.webp',"la pêche",'the peach'],
+  poire:['img/mot-poire.webp',"la poire",'the pear'],
+  abricot:['img/mot-abricot.webp',"l'abricot",'the apricot'],
+  chat:['img/mot-chat.webp',"le chat",'the cat'],
+  chien:['img/mot-chien.webp',"le chien",'the dog'],
+  poule:['img/mot-poule.webp',"la poule",'the hen'],
+  canard:['img/mot-canard.webp',"le canard",'the duck'],
+  soleil:['img/mot-soleil.webp',"le soleil",'the sun'],
+  lune:['img/mot-lune.webp',"la lune",'the moon'],
+  fleur:['img/mot-fleur.webp',"la fleur",'the flower'],
+  arbre:['img/mot-arbre.webp',"l'arbre",'the tree'],
+  maison:['img/mot-maison.webp',"la maison",'the house'],
+  bateau:['img/mot-bateau.webp',"le bateau",'the boat'],
+  ballon:['img/mot-ballon.webp',"le ballon",'the ball'],
+  livre:['img/mot-livre.webp',"le livre",'the book']
 };
-const TROUVER_STAGES=[['banane','mangue','pomme','poisson'],['ananas','papillon','tortue','grenouille'],['orange','papaye','litchi','zebu'],['abeille','coco','cameleon','lemurien']];
-const TROUVER_LABELS=['fruits et animaux 1','fruits et animaux 2','fruits et animaux 3','fruits et animaux 4'];
+const TROUVER_STAGES=[['banane','mangue','pomme','poisson'],['ananas','papillon','tortue','grenouille'],['orange','papaye','litchi','zebu'],['abeille','coco','cameleon','lemurien'],
+  ['fraise','peche','poire','abricot'],['chat','chien','poule','canard'],['soleil','lune','fleur','arbre'],['maison','bateau','ballon','livre']];
+const TROUVER_LABELS=['fruits et animaux 1','fruits et animaux 2','fruits et animaux 3','fruits et animaux 4','fruits 2','animaux de la maison','nature','objets'];
 
 const COL={rouge:['#e0412a','red'],bleu:['#2f6fb2','blue'],jaune:['#f2b51d','yellow'],vert:['#2b8a57','green'],orange:['#f08a24','orange'],violet:['#8a4fb0','purple']};
 const FORM={rond:['circle'],carre:['square'],triangle:['triangle']};
