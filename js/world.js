@@ -49,6 +49,8 @@ function bindHome(first){
   $('#bagb').onclick=()=>show('bag');
   $('#replay').onclick=()=>{P.introDone=false;save();show('intro')};
   $('#mutehome').onclick=()=>{P.mute=!P.mute;save();$('#mutehome').innerHTML=P.mute?ico.muet:ico.son;stopSay()};
+  /* un petit objet du monde au pied du compagnon (tiré au sort à chaque accueil) */
+  {const ws=curWorld(),pool=[1,2,3,4].map(k=>`m-${ws}${k}`).concat(ws==='plage'?['coquillage']:[]);$('#buddy').style.setProperty('--obj',`url(../img/obj/${pool[Math.floor(Math.random()*pool.length)]}.webp)`)}
   $('#buddy').onclick=()=>{ctx();anim('fete');try{chime()}catch(e){}};
   if(first) setTimeout(()=>{if(document.querySelector('#play'))narr('tap_play')},900);
   window.homeIdle=setTimeout(()=>{ if(!document.querySelector('#play'))return; const pw=document.querySelector('.pw'); if(pw&&!pw.querySelector('.finger')) pw.insertAdjacentHTML('beforeend','<span class="finger fp">'+ico.main+'</span>'); anim('salue'); narr('tap_play') },10000);
