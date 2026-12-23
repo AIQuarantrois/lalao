@@ -203,3 +203,6 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 ## Mots lot 2 (16 nouveaux mots)
 - Planche `mots-grands-2` découpée en `img/mot-<id>.webp` (16 fichiers). Ajoutés à `MOTS` (petits.js), `MOTS8` (grands.js), 4 paliers « Trouve » et 4 paliers « Mots/Écris » ; FR + EN. Les 16 mots vus en jeu (test automatique), 5–7 ans inchangés, g57 et layout OK. sw `lalao-v56`.
 - Limites : voix provisoires (synthèse appareil) ; pas de test enfant ; l'ordre de difficulté des nouveaux paliers (tri par longueur) n'est pas validé ; l'enregistrement guidé compte maintenant plus de sons.
+
+## Confettis illustrés
+- Planche `confettis-1` (pétales, feuilles, étoiles, papillon, plume, cœur, perle) → `img/obj/cf1..16.webp` (64 px, 64 Ko). `confetti()` les utilise à la place des carrés de couleur ; arrêt « réduire les animations » inchangé. sw `lalao-v57`.

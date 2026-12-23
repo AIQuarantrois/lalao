@@ -201,8 +201,7 @@ function spark(el){
 }
 function confetti(){
   const host=document.querySelector('.world'); if(!host||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const cols=['#e0412a','#f2b51d','#2b8a57','#2f6fb2','#fff'];
-  for(let i=0;i<36;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.4}s;animation-duration:${1.6+Math.random()*1.2}s`;host.appendChild(c);setTimeout(()=>c.remove(),3400)}
+  for(let i=0;i<36;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;background-image:url(img/obj/cf${1+i%16}.webp);animation-delay:${Math.random()*.4}s;animation-duration:${1.6+Math.random()*1.2}s`;host.appendChild(c);setTimeout(()=>c.remove(),3400)}
 }
 
 /* Si l'enfant ne touche plus : on rejoue le son, on montre la bonne tuile, le compagnon fait signe. */
