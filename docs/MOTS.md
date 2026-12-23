@@ -50,3 +50,11 @@ Les six étapes actuelles de « Lire » (a i o u, puis ma, pa, sa, mi, li) ne su
 ## À enregistrer pour le lot 1
 
 16 mots × 2 phrases (le nom, « Où est… ? ») × 2 langues = **64 sons**.
+
+
+## Lot 2 — intégré le 23/12 (planche `mots-grands-2`)
+fraise, pêche, poire, abricot · chat, chien, poule, canard · soleil, lune, fleur, arbre · maison, bateau, ballon, livre (EN : strawberry, peach, pear, apricot, cat, dog, hen, duck, sun, moon, flower, tree, house, boat, ball, book).
+- « Trouve » (2–4 ans) : 4 paliers ajoutés (fruits 2, animaux de la maison, nature, objets) → 8 paliers.
+- « Mots » / « Écris » (8–10 ans) : 4 paliers ajoutés après les 4 premiers (même tri par longueur) → 8 paliers ; les 5–7 ans gardent 2 paliers de « Mots ». Les identifiants et paliers du lot 1 sont inchangés (la progression existante est conservée).
+- Abricot gardé faute d'avis contraire : à remplacer si jugé peu familier.
+- Voix : synthèse de l'appareil (provisoire), comme le lot 1.
