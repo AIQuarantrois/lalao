@@ -57,4 +57,4 @@ fraise, pêche, poire, abricot · chat, chien, poule, canard · soleil, lune, fl
 - « Trouve » (2–4 ans) : 4 paliers ajoutés (fruits 2, animaux de la maison, nature, objets) → 8 paliers.
 - « Mots » / « Écris » (8–10 ans) : 4 paliers ajoutés après les 4 premiers (même tri par longueur) → 8 paliers ; les 5–7 ans gardent 2 paliers de « Mots ». Les identifiants et paliers du lot 1 sont inchangés (la progression existante est conservée).
 - Abricot gardé faute d'avis contraire : à remplacer si jugé peu familier.
-- Voix : synthèse de l'appareil (provisoire), comme le lot 1.
+- Voix : clips Piper (provisoires), comme le lot 1, depuis le 24/12.

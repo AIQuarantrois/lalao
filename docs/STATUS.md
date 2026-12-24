@@ -214,4 +214,11 @@ Remplace les « Reste » et « Attention » plus bas (`assets-src/` n'est plus v
 - **Décorations gagnées visibles sur l'accueil** (`.hdeco`). Exception : 5–7 ans sur téléphone de moins de 700 px de haut (pas la place).
 - Trouvés en route : l'interlude affichait « undefined » pour Trouve/Formes/Mots/Écris/Calcul ; emojis 🍌 ✎ ✓ dans le fil du parcours (non couvert par audit.js, le « 0 emoji » des rapports était donc incomplet). Corrigés.
 - Garde ajoutée : `tools/audit/regles.js`. sw `lalao-v58`.
-- Reste : voix des 28 phrases de « Compter » et du lot 2 de mots (lot suivant) ; léger défilement de l'accueil à 360×640 (79 px en 2-4 ans, 17 px en 5-7 ans), antérieur à ce lot.
+- Reste : léger défilement de l'accueil à 360×640 (79 px en 2-4 ans, 17 px en 5-7 ans), antérieur à ce lot.
+
+## Lot 2 « une seule voix » (24/12)
+- 192 clips Piper ajoutés (98 FR, 94 EN) : phrases du compagnon dans « Compter », 16 mots du lot 2 (question, félicitation, mot), annonces d'interlude, question de l'âge. Toutes les phrases recensées ont un clip.
+- L'écran de l'âge parle (`narr('age')`). « Bravo, champion ! » devient « Bravo, bien joué ! » (neutre pour tous les enfants).
+- Outils : `tools/voix/liste.js` (garde : échoue s'il manque un clip ; à relancer après tout ajout de texte) et `tools/voix/generer.py`.
+- Voix toujours provisoires : contrôle par transcription automatique seulement, aucune écoute humaine. 30 clips mal reconnus ont été refaits. Encore douteux en FR : « chat », « chien », « pêche » isolés et « Youpi ! » (à enregistrer en premier).
+- sw `lalao-v59`.

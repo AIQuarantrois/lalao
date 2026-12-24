@@ -261,7 +261,7 @@ const PHRASES={
     hello:['Salut ! Moi, c’est {nom}. On joue ?','Coucou ! C’est {nom}. Tu viens compter avec moi ?','Bonjour ! Je suis {nom}. On y va ?','Te voilà ! {nom} veut jouer avec toi !'],
     ask:['Touche les ronds et compte avec moi !','Compte les ronds, puis touche le bon nombre.','Combien de ronds ? Touche-les un par un.','À toi ! Compte les ronds.'],
     next:['Et là, combien ?','Combien, cette fois ?','Regarde bien. Combien ?','On compte encore !'],
-    praise:['Youpi !','Bravo, champion !','Tu as trouvé !','Super !'],
+    praise:['Youpi !','Bravo, bien joué !','Tu as trouvé !','Super !'],
     retry:['Presque ! Essaie encore.','Oups ! On recompte ensemble ?','Pas tout à fait. Touche les ronds.','Encore un essai, tu vas y arriver !'],
     help:['Regarde, c’est celui qui brille.','Je t’aide : touche celui qui brille.','Le voilà, il brille !','Suis la lumière !'],
     end:['Tu as fini ! Bravo !','Quelle belle partie !','Merci d’avoir joué avec moi !','Fini ! Bravo à toi !']
@@ -270,7 +270,7 @@ const PHRASES={
     hello:['Hi! I’m {nom}. Shall we play?','Hello! It’s {nom}. Come and count with me!','Hey there! I’m {nom}. Ready?','There you are! {nom} wants to play!'],
     ask:['Touch the dots and count with me!','Count the dots, then touch the right number.','How many dots? Touch them one by one.','Your turn! Count the dots.'],
     next:['And now, how many?','How many this time?','Look closely. How many?','Let’s count again!'],
-    praise:['Yay!','Well done, champion!','You found it!','Super!'],
+    praise:['Yay!','Well done!','You found it!','Super!'],
     retry:['Almost! Try again.','Oops! Shall we count together?','Not quite. Touch the dots.','One more try, you can do it!'],
     help:['Look, it’s the shiny one.','Let me help: touch the shiny one.','There it is, shining!','Follow the light!'],
     end:['All done! Well done!','What a great game!','Thanks for playing with me!','Finished! Good for you!']
@@ -512,7 +512,7 @@ function setup(){
     save(); ctx(); chime(); show('home');
   });
   bindLang();
-  if(!age) setTimeout(()=>{if(document.querySelector('.setup'))narr('choose')},500);
+  setTimeout(()=>{if(document.querySelector('.setup'))narr(age?'age':'choose')},500);
 }
 
 /* ---------- Accueil : le monde ---------- */
